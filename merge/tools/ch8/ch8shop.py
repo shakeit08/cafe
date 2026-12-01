@@ -74,6 +74,77 @@ def winsigns(k):
     wc=tcells(G+f'ws_{k}.png',2,2); return [wc[0],wc[1]],[biggest(wc[2]),biggest(wc[3])]
 
 
+# 잠수정 정거장 마을 누끼: 세 단계 그림 차이 + 테두리 세로 채우기 + 바닥 단 가로 채우기
+def maskcol(A,base,thr=120,minpx=150,frac=.5):
+    bar=A.mean(2)<thr
+    near=ndimage.binary_dilation(base,iterations=6)
+    lab,n=ndimage.label(bar,structure=np.ones((3,3)))
+    out=np.zeros_like(bar)
+    for j in range(1,n+1):
+        cm=lab==j; k=cm.sum()
+        if k<minpx or (cm&near).sum()<k*frac: continue
+        ys,xs=np.where(cm)
+        for x in np.unique(xs):
+            yy=ys[xs==x]; out[yy.min():yy.max()+1,x]=True
+    out=ndimage.binary_closing(out,iterations=3)
+    out=ndimage.binary_fill_holes(out|base)
+    return ndimage.binary_dilation(out,iterations=1)
+def maskdiff(arrs,thr=40,keep=.02):
+    a=[x.astype(int) for x in arrs]
+    d=np.maximum(np.abs(a[0]-a[1]).max(2),np.abs(a[1]-a[2]).max(2))
+    d=ndimage.uniform_filter(d.astype(float),5)
+    m=d>thr
+    m=ndimage.binary_opening(m,iterations=3)
+    lab,n=ndimage.label(m); sz=ndimage.sum(m,lab,range(1,n+1))
+    m=np.isin(lab,[j+1 for j in range(n) if sz[j]>=sz.max()*keep])
+    m=ndimage.binary_closing(m,iterations=4)
+    m=ndimage.binary_fill_holes(m)
+    return m
+def masksub(arrs,bases,yP=385):
+    D=maskdiff(arrs); out=[]
+    for i,A in enumerate(arrs):
+        c=maskcol(A.astype(float),bases[i]); m=bases[i]|D
+        low=c|m; low[:yP]=False
+        for y in range(yP,low.shape[0]):
+            xs=np.where(low[y])[0]
+            if len(xs): m[y,xs.min():xs.max()+1]=True
+        m=ndimage.binary_closing(m,iterations=3); m=ndimage.binary_fill_holes(m)
+        out.append(ndimage.binary_dilation(m,iterations=1))
+    return out
+def trimfringe(A,m,thr=120,maxpx=2500):
+    bar=ndimage.binary_dilation(A.astype(float).mean(2)<thr,iterations=1)
+    R=m&~bar; lab,n=ndimage.label(R)
+    ring=ndimage.binary_dilation(~m,iterations=1)&m
+    sz=ndimage.sum(R,lab,range(1,n+1)); touch=set(np.unique(lab[ring&R]))-{0}
+    core=set(np.unique(lab[ndimage.binary_erosion(R,iterations=4)]))-{0}
+    kill=[j for j in touch if sz[j-1]<maxpx or j not in core]
+    m=m&~np.isin(lab,kill)
+    m=ndimage.binary_opening(m,iterations=1)
+    return ndimage.binary_dilation(m,iterations=1)
+def cutbottom(A,m,yP=385,thr=120,pad=2):
+    dk=(A.astype(float).mean(2)<thr)&m; m=m.copy(); W=m.shape[1]
+    has=m[yP:].any(0); bot=np.full(W,np.nan)
+    for x in range(W):
+        col=np.where(dk[yP:,x])[0]
+        if has[x] and len(col): bot[x]=yP+col.max()
+    xs=np.where(has)[0]; ok=~np.isnan(bot)
+    if ok.sum()<2: return m
+    from scipy.ndimage import median_filter
+    b=np.interp(np.arange(W),np.where(ok)[0],bot[ok])
+    from scipy.ndimage import maximum_filter
+    b=maximum_filter(b,size=41)
+    for x in xs: m[int(b[x])+pad+1:,x]=False
+    return m
+
+def maskimg3(A,thr=95,it=3,fin=2):
+    # 테두리를 두껍게 이어 막은 뒤 채움(지붕 깨진 틈으로 배경이 새는 그림용)
+    bar=A.mean(2)<thr; bar=ndimage.binary_dilation(bar,iterations=it)
+    lab,n=ndimage.label(~bar); edge=set(np.unique(np.concatenate([lab[0],lab[-1],lab[:,0],lab[:,-1]])))-{0}
+    m=~np.isin(lab,list(edge)); lab2,n2=ndimage.label(m); sz=ndimage.sum(m,lab2,range(1,n2+1))
+    m=np.isin(lab2,[j+1 for j in range(n2) if sz[j]>=sz.max()*.03])
+    m=ndimage.binary_fill_holes(m); return ndimage.binary_dilation(m,iterations=fin)
+MASK3={'pearl':[0]}
+
 # 마을 누끼: 칠한 단계 지붕이 배경과 이어져 빠지는 가게는 2단계 모양을 합침
 MASKU={'jelly'}
 SQUEEZE={'jelly':.86}
@@ -179,6 +250,10 @@ def build(k,gx,gh=.17):
     if k in TUNE: TUNE[k](P,dict(bm=bm,ob=ob,S=S,W=W,H=H,base_y=base_y,g=g,grc=grc,pw=pw,ph=ph))
     P['_bases']=[Image.fromarray(ps[i].astype(np.uint8)) for i in range(3)]; P['_bm']=[maskimg(ps[i]) for i in range(3)]
     if k in MASKU: P['_bm'][2]=P['_bm'][2]|P['_bm'][1]
+    for i in MASK3.get(k,[]): P['_bm'][i]=maskimg3(np.array(P['_bases'][i]).astype(float))
+    if k=='sub':
+        A3=[np.array(P['_bases'][i]) for i in range(3)]
+        P['_bm']=[cutbottom(A3[i],x) for i,x in enumerate(masksub(A3,P['_bm']))]
     P['_sb']=(sx,sy,sw,sh); P['_ob']=ob
     return P
 def preview(P,lv):

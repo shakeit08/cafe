@@ -4410,6 +4410,10 @@ function renderTown(first) {
       foot.push([cx - RX, cy - RY, cx + RX, cy + RY]); bodies.push([cx - RX * .8, cy - o.up * u, cx + RX * .8, cy + RY]);
     } else {
       const o = s.o, Z = SHOPZ, wz = w * Z, x = cx - wz / 2, hh = o.hf * u * Z;
+      if (o.A.k === 'sub' && o.open) { // 잠수정 정거장 뒤 물(위쪽 배경띠 위로 올라오게 건물 바로 뒤 층에 그림)
+        const px = cx + wz * .2, py = y - .14 * u, rx = wz * .48, ry = .09 * u; foot.push([px - rx, py - ry, px + rx, py + ry]);
+        objs.push({ h: `<svg class="tw-dc" style="left:${(px - rx - 3).toFixed(1)}px;top:${(py - ry - 3).toFixed(1)}px;width:${(rx * 2 + 6).toFixed(1)}px;height:${(ry * 2 + 6).toFixed(1)}px;z-index:${Math.round((Y[L - 1] - .12 * U[L - 1]) * 10) - 1}" viewBox="${(px - rx - 3).toFixed(1)} ${(py - ry - 3).toFixed(1)} ${(rx * 2 + 6).toFixed(1)} ${(ry * 2 + 6).toFixed(1)}"><ellipse cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="url(#tw-pw)" stroke="#5b3a32" stroke-width="1.6"/></svg>` });
+      }
       if ((o.A.k === 'teahouse' || o.A.k === 'dock') && o.open) pads += `<ellipse cx="${cx.toFixed(1)}" cy="${(y - .05 * u).toFixed(1)}" rx="${(wz * .56).toFixed(1)}" ry="${(.1 * u).toFixed(1)}" fill="url(#tw-pw)" stroke="#5b3a32" stroke-width="3"/>`;
       objs.push({ h: `<button class="tw-lot ${o.open ? '' : 'lk'}" data-tw="lot" data-i="${o.i}" style="left:${x.toFixed(1)}px;top:${(y - o.up * u * Z).toFixed(1)}px;width:${wz.toFixed(1)}px;height:${hh.toFixed(1)}px;z-index:${Math.round(y * 10)}">${o.svg}</button>` });
       foot.push([x + wz * .06, y - .42 * u, x + wz * .94, y + .03 * u]);
