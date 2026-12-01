@@ -73,6 +73,9 @@ def winsigns(k):
         b=blobs(G+f'ws_{k}.png'); assert len(b)==4,(k,len(b)); return b[:2],[biggest(b[2]),biggest(b[3])]
     wc=tcells(G+f'ws_{k}.png',2,2); return [wc[0],wc[1]],[biggest(wc[2]),biggest(wc[3])]
 
+
+# 마을 누끼: 칠한 단계 지붕이 배경과 이어져 빠지는 가게는 2단계 모양을 합침
+MASKU={'jelly'}
 SQUEEZE={'jelly':.86}
 CART='A'
 # ---- 바닥 소품 손보기 (사용자 요청) ----
@@ -175,6 +178,7 @@ def build(k,gx,gh=.17):
             P['rect'].setdefault(sp,{})[lv]=[round(cxj-w/2,1),round(base_y-h,1),round(w,1),round(h,1)]; P['p'][lv][sp]=im
     if k in TUNE: TUNE[k](P,dict(bm=bm,ob=ob,S=S,W=W,H=H,base_y=base_y,g=g,grc=grc,pw=pw,ph=ph))
     P['_bases']=[Image.fromarray(ps[i].astype(np.uint8)) for i in range(3)]; P['_bm']=[maskimg(ps[i]) for i in range(3)]
+    if k in MASKU: P['_bm'][2]=P['_bm'][2]|P['_bm'][1]
     P['_sb']=(sx,sy,sw,sh); P['_ob']=ob
     return P
 def preview(P,lv):

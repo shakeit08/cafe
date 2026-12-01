@@ -1266,7 +1266,7 @@ function openWardrobe() {
 function renderPassBtn() {
   const b = $('.mc-passb'); if (!b || !S) return;
   const on = evOn() && !S.onEv; b.style.display = on ? '' : 'none';
-  if (on && !b._ic) { b._ic = 1; b.querySelector('i').innerHTML = iconAnimal(44); }
+  if (on && !b._ic) { b._ic = 1; b.querySelector('i').innerHTML = iconAnimal(50); }
   if (on) b.querySelector('.dot').style.display = passReady() ? '' : 'none';
   $('.tw-pass')?.classList.toggle('new', evOn() && passReady());
 }
@@ -4102,7 +4102,7 @@ function openTown() {
   townCh = (AREAS[defaultArea()] && AREAS[defaultArea()].ch) || 1;
   v.innerHTML = `<div class="tw-hud"><div class="mc-pill tw-en" data-tw="shop"><span class="ic">${UI.bolt}</span><span class="v"></span><span class="pl">${ICO.plus}</span></div><div class="mc-pill tw-co" data-tw="shop"><span class="ic">${UI.coin}</span><span class="v"></span></div><div class="mc-sp"></div><div class="mc-pill cf-st"><span class="ic">${UI.star}</span><span class="v"></span>&nbsp;</div></div>
     <div class="tw-wrap"><div class="tw-scroll"><div class="tw-street"></div></div><div class="cf-ti tw-ti"></div>
-      <div class="tw-side l"><button class="tw-spin" data-tw="spin" title="오늘의 룰렛">${WHEEL ? `<img src="${WHEEL.btn}" alt="" draggable="false">` : '🎡'}<span class="dot"></span><span class="lb">룰렛</span></button><button class="tw-spin tw-draw" data-tw="draw" title="행운 뽑기">${DRAW_ICON()}<span class="lb">뽑기</span></button><button class="tw-spin tw-ward" data-tw="ward" title="옷장"><span class="wi">${WHEEL && WHEEL.ward ? `<img src="${WHEEL.ward}" alt="" draggable="false">` : iconAnimal(44)}</span><span class="lb">옷장</span></button>${evOn() ? `<button class="tw-spin tw-pass" data-tw="pass" title="시즌 패스">${iconAnimal(44)}<span class="dot"></span><span class="lb">패스</span></button>` : ''}</div>
+      <div class="tw-side l"><button class="tw-spin" data-tw="spin" title="오늘의 룰렛">${WHEEL ? `<img src="${WHEEL.btn}" alt="" draggable="false">` : '🎡'}<span class="dot"></span><span class="lb">룰렛</span></button><button class="tw-spin tw-draw" data-tw="draw" title="행운 뽑기">${DRAW_ICON()}<span class="lb">뽑기</span></button><button class="tw-spin tw-ward" data-tw="ward" title="옷장"><span class="wi">${WHEEL && WHEEL.ward ? `<img src="${WHEEL.ward}" alt="" draggable="false">` : iconAnimal(50)}</span><span class="lb">옷장</span></button>${evOn() ? `<button class="tw-spin tw-pass" data-tw="pass" title="시즌 패스">${iconAnimal(50)}<span class="dot"></span><span class="lb">패스</span></button>` : ''}</div>
       <div class="tw-side r"><button class="tw-spin tw-alb" data-tw="album" title="이야기 앨범">${ALBUM_ICON()}<span class="lb">앨범</span></button><button class="tw-spin tw-lst" data-tw="list" title="목록">${ICO.book}<span class="lb">목록</span></button></div>
       <button class="tw-spin tw-mail" data-tw="mail" title="우편함">${MAIL_ICON()}<span class="lb">우편함</span></button>
       <button class="tw-arr l" data-tw="arrL">‹</button><button class="tw-arr r" data-tw="arrR">›</button></div>
@@ -4463,12 +4463,29 @@ function renderTown(first) {
   for (let k = 0; k < nS; k++) deco(SEAM[k % SEAM.length], (k + rnd(k, 1) * .4 - .2) * cw / (nS - 1), seamY + (.02 + rnd(k, 2) * .05) * U[L - 1], U[L - 1] * .85);
   const TREES = c8 ? [0, 1, 3, 0, 1] : c7 ? [0, 1, 2, 0, 1] : c6 ? [0, 1, 2, 0, 3] : c5 ? [0, 2, 1, 0, 2] : c4 ? [0, 2, 1, 0, 2] : c3 ? [0, 2, 1, 3, 2] : c2 ? [0, 15, 1, 15, 0] : [0, 2, 1, 0, 2], SMALL = c8 ? [2, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] : c7 ? [3, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] : c6 ? [4, 5, 8, 9, 10, 11, 12, 13, 14, 15] : c5 ? [3, 4, 5, 7, 9, 10, 11, 12, 13, 14] : c4 ? [3, 4, 6, 7, 9, 10, 12, 13, 14, 5] : c3 ? [7, 11, 9, 14, 5, 10, 13, 6, 8, 12] : c2 ? [8, 9, 13, 12, 6, 7, 4, 14, 2] : [3, 9, 15, 4, 10, 5, 8, 14, 7, 11, 13];
   let nt = 0, ns = 0;
-  for (let k = 0; k < 70; k++) {
+  const NT = c8 ? 8 : 6, NSM = c8 ? 22 : 12;
+  for (let k = 0; k < (c8 ? 160 : 70); k++) {
     const y = seamY + .25 * U[L - 1] + rnd(k, 11) * (HT - seamY - .25 * U[L - 1]), u = uAt(y);
     const edge = rnd(k, 12) < .55, x = edge ? (rnd(k, 13) < .5 ? rnd(k, 14) * .14 * cw : cw - rnd(k, 14) * .14 * cw) : rnd(k, 15) * cw;
-    if (edge && nt < 6) { if (deco(TREES[nt % TREES.length], x, y, u, true)) nt++; }
-    else if (ns < 12) { if (deco(SMALL[ns % SMALL.length], x, y, u, true)) ns++; }
+    if (edge && nt < NT) { if (deco(TREES[nt % TREES.length], x, y, u, true)) nt++; }
+    else if (ns < NSM) { if (deco(SMALL[ns % SMALL.length], x, y, u, true)) ns++; }
   }
+  if (c8) { // 조개빵 가게 위 빈터
+    const lo = lotsSeq.find(o => o.A.k === 'shellbun'), c = lo && centers[lo.i];
+    if (c) [[3, -.16, -.74], [12, -.68, -.565], [10, -.445, -.9], [15, -.73, -.92]].forEach(([d, dx, dy]) => deco(d, c.cx + dx * c.u, c.base + dy * c.u, c.u, true));
+  }
+  if (c8) { // 빈 땅 메우기: 격자로 훑어서 주변이 빈 곳에 소품(아주 넓게 빈 곳엔 큰 바위·산호)
+    const g0 = .45 * Ub;
+    let q = 0;
+    for (let pass = 0; pass < 2; pass++) for (let gy = seamY + .35 * U[L - 1]; gy < HT - .05 * Ub; gy += g0 * .8) for (let gx = g0 * .5; gx < cw - g0 * .3; gx += g0) {
+      const x = gx + (rnd(q, 21) - .5) * g0 * .5, y = gy + (rnd(q, 22) - .5) * g0 * .4, u = uAt(y); q++;
+      const near = foot.reduce((m, f) => Math.min(m, Math.hypot((f[0] + f[2]) / 2 - x, (f[3] - y) * 1.3)), 1e9);
+      if (pass === 0 ? near < .75 * Ub : near < .38 * Ub) continue;
+      if (bodies.some(b => x > b[0] - .15 * Ub && x < b[2] + .15 * Ub && y > b[1] && y < b[3] + .25 * Ub)) continue;
+      if (pass === 0) deco(TREES[(q * 3) % TREES.length], x, y, u * .85, true); else deco(SMALL[(q * 7) % SMALL.length], x, y, u, true);
+    }
+  }
+
   const tg = .9 * Ub, tc = .36 * Ub, td = .5 * Ub;
   const rdO = paths.map(p => `<path d="${p.d}" stroke="#5b3a32" stroke-width="${(p.w + 6).toFixed(1)}"/>`).join('') + paths.map(p => `<path d="${p.d}" stroke="#f7e6cf" stroke-width="${(p.w + 1).toFixed(1)}"/>`).join('');
   const rdF = paths.map(p => `<path d="${p.d}" stroke="url(#tw-pc)" stroke-width="${(p.w - 3).toFixed(1)}"/>`).join('');
