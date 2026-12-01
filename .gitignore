@@ -6,3 +6,5 @@ merge/.cache_c.json
 merge/.cache_c2.json
 merge/.cache_c3.json
 __pycache__/
+merge/paint.json
+merge/paint.json.tmp

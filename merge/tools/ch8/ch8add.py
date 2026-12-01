@@ -9,6 +9,7 @@ def boxes(rects,W):
         x0,y0,x1,y1=min(xs),min(ys),max(xe),max(ye); s=max(x1-x0,y1-y0)*1.12; cx=(x0+x1)/2; cy=(y0+y1)/2
         out[sp]=' '.join(f'{v/K:.1f}' for v in (cx-s/2,cy-s/2,s,s))
     return out
+import subprocess; subprocess.run(['python3','-I','paintio.py','join'],check=True)  # 장별 paint/ -> paint.json
 PJ=json.load(open('paint.json'))
 for k in [k for k in SEED if not k.startswith("_")]:
     P=build(k,GX[k]); W,H=P['W'],P['H']; S=2
@@ -31,3 +32,4 @@ for k in [k for k in SEED if not k.startswith("_")]:
     E['lot']=[F(min(xs)),F(min(ys)),F(max(xe)-min(xs)),F(max(ye)-min(ys))]; E['gy']=F(max(c['y']+c['h'] for c in cuts))
     PJ[k]=E; print(k,flush=True)
 s=json.dumps(PJ); open('paint.json.tmp','w').write(s); os.replace('paint.json.tmp','paint.json'); print('saved')
+import subprocess; subprocess.run(['python3','-I','paintio.py','split'],check=True)  # 저장소에는 장별 paint/ 로 올림
