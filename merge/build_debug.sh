@@ -1,5 +1,5 @@
 #!/bin/sh
-# 디버그용 웹앱 (다 깬 저장 상태) -> /home/claude/webapp_debug  (build_app.sh 먼저 실행)
+# 디버그용 웹앱 (다 깬 저장 상태, 8장까지) -> /home/claude/webapp_debug  (build_app.sh 먼저 실행)
 set -e
 VER=$(grep '^VER=' build.sh | cut -d= -f2)
 O=/home/claude/webapp_debug; A=/home/claude/webapp
@@ -17,7 +17,7 @@ src = _re.sub(r'(\.[0-9a-f]{10}\.bin)"', r'\1.webp"', src)
 N = 3; L = len(src); parts = []
 for i in range(N):
     fn = f'game{i + 1}.txt'; open(f'{out}/{fn}', 'w', encoding='utf-8').write(src[i * L // N:(i + 1) * L // N]); parts.append(fn)
-maxed = subprocess.check_output(['python3', '-I', '/home/claude/work/merge/tools/ch7/max7.py', ver]).decode()
+maxed = subprocess.check_output(['python3', '-I', '/home/claude/work/merge/tools/ch8/max8.py', ver]).decode()
 h = open('app_debug.html', encoding='utf-8').read().replace('__MAXED__', maxed.strip()).replace('__PARTS__', json.dumps(parts))
 open(f'{out}/index.html', 'w', encoding='utf-8').write(h)
 PY

@@ -1,0 +1,58 @@
+# 8장 다시 뽑을 그림 (4장)
+
+순서: 1-1·1-4 바탕 시트를 먼저 뽑고, 그 시트를 레퍼런스로 2-1·2-4를 뽑습니다.
+
+- 1-1, 1-4 레퍼런스: ref_A
+- 2-1, 2-4 레퍼런스: 방금 뽑은 그 가게 바탕 시트 + ref_B
+
+
+### 1-1. 둥실 바다 젤리 가게
+```
+Cute cozy kawaii mobile game art in the exact style of the reference image: thick dark brown outlines (#5b3a32), soft pastel colors, flat cel shading with one soft shade per color and small soft highlights, clean simple rounded shapes, no texture, no grain.
+A 2x2 grid sheet of four equal panels. All four panels show the exact same building, a small open-front jelly stall under a big soft rounded jelly dome roof with a wavy scalloped edge, the whole front open as one wide counter opening with a flat counter top and a low solid counter wall below, two short round posts at the sides holding up the dome, from the exact same straight front view, at the exact same position and size, with the same camera, centered and filling about 60% of the panel width, standing on the sand path. Only the building changes between panels.
+Panel 1 (top left): abandoned and ruined: faded grey cracked counter wall and posts, a dull deflated-looking dome roof with cracks and a torn scalloped edge, a dusty broken empty counter opening, a fallen broken shutter board, dry seaweed piled at the counter wall.
+Panel 2 (top right): repaired: a clean pale cream counter wall and posts, a neat plain smooth dome roof, the counter opening empty and dark. No sign, no decorations, no props.
+Panel 3 (bottom left): finished: a soft pastel pink counter wall and posts with pale aqua trim, a glossy light pink dome roof with a row of small round pearl dots along the scalloped edge, a small jellyfish emblem on the front of the counter wall, the counter opening still empty and dark. No sign, no decorations, no props.
+Panel 4 (bottom right): the same as panel 3, plus the window filled with its decorated version (a counter full of round jelly cups in pink, aqua and lemon with little shell spoons, a tall jelly tower on a stand and a string of tiny round bubble lights along the top), and a sign hanging under the dome edge at the top center, above the counter opening: a long board painted pale aqua with a pink scalloped border, the same Korean word, and a tiny round jelly cup on the right end.
+IMPORTANT: the window opening is a plain straight rectangle, about 5 to 2 (two and a half times as wide as tall), with a simple frame and a flat sill, and it has the exact same shape, size and position in every panel. This is an open-front stall like a street food stand: the whole front below the roof is one wide open counter opening (this is the window), with no door and no other window. The counter opening starts a little above the ground, with a low solid counter wall under it.
+Background, identical in all four panels: a bright, cozy pastel sea cave village (not dark, not scary). Big smooth rounded cave walls in soft lilac and pale blue stone, a wide round cave opening far behind the building showing a sliver of calm blue sea and soft daylight, a few rounded pastel stalactites hanging from the top edge, small patches of softly glowing mint moss and a few pink seashells set into the walls, a calm glowing aqua water pool at the far left and right edges, and a pale warm sand strip with a row of pale pink rounded paving stones running horizontally across the bottom of every panel.
+No characters, no animals, no extra objects in front of the building. The sign in panel 4 shows exactly the same Korean word as written above and no other letters. No watermark, no frame lines between panels other than the clean split of the grid.
+```
+
+
+### 1-4. 프릴 빛이끼 온실
+```
+Cute cozy kawaii mobile game art in the exact style of the reference image: thick dark brown outlines (#5b3a32), soft pastel colors, flat cel shading with one soft shade per color and small soft highlights, clean simple rounded shapes, no texture, no grain.
+A 2x2 grid sheet of four equal panels. All four panels show the exact same building, a small round glass greenhouse with a rounded white frame dome roof and a solid low stone base, a round-topped glass door in the exact center, and two identical low wide rectangular planter windows, one on the left and one on the right of the door, from the exact same straight front view, at the exact same position and size, with the same camera, centered and filling about 60% of the panel width, standing on the sand path. Only the building changes between panels.
+Panel 1 (top left): abandoned and ruined: cracked dusty grey glass panes, a bent faded frame, two cracked empty windows, a cracked glass door, wilted grey moss pots tipped over at the door.
+Panel 2 (top right): repaired: a clean white frame, clear clean glass panes, a plain glass door, both windows empty and dark. No sign, no decorations, no props.
+Panel 3 (bottom left): finished: a soft pastel pink frame with mint trim, clear glass panes with a faint mint shine, a mint glass door, a small leaf emblem above the door, both windows still empty and dark. No sign, no decorations, no props.
+Panel 4 (bottom right): the same as panel 3, plus both windows filled with its decorated version (a shelf with many pots of softly glowing mint and aqua moss, a little watering can, glowing mushrooms and a few hanging moss balls at the top), and a sign hanging under the dome edge at the top center, above the door and the leaf emblem: a leaf-shaped board painted mint with a pink border, the same Korean word, and a tiny glowing moss ball on the tip.
+IMPORTANT: the window opening is a plain straight rectangle, about 2 to 1 (twice as wide as tall), with a simple frame and a flat sill, and it has the exact same shape, size and position in every panel. This building has TWO windows, one on each side of the door, and both windows are exactly the same: the same shape, the same size and the same height, mirrored left and right. In panel 4 both windows are filled with the same decorated view.
+Background, identical in all four panels: a bright, cozy pastel sea cave village (not dark, not scary). Big smooth rounded cave walls in soft lilac and pale blue stone, a wide round cave opening far behind the building showing a sliver of calm blue sea and soft daylight, a few rounded pastel stalactites hanging from the top edge, small patches of softly glowing mint moss and a few pink seashells set into the walls, a calm glowing aqua water pool at the far left and right edges, and a pale warm sand strip with a row of pale pink rounded paving stones running horizontally across the bottom of every panel.
+No characters, no animals, no extra objects in front of the building. The sign in panel 4 shows exactly the same Korean word as written above and no other letters. No watermark, no frame lines between panels other than the clean split of the grid.
+```
+
+
+### 2-1. 둥실 바다 젤리 가게
+```
+Cute cozy kawaii mobile game art in the exact style of the reference image: thick dark brown outlines (#5b3a32), soft pastel colors, flat cel shading with one soft shade per color and small soft highlights, clean simple rounded shapes, no texture, no grain.
+Use the attached base sheet of this shop as the exact reference. Draw four separate parts, arranged in a 2x2 grid with clear space between them, each part complete and not cut off.
+Top left: window level 1 inside view. Draw only what is seen through the empty window opening of panel 3, as a flat rectangular picture with no window frame, no sill, no posts and no outline border around it, filled edge to edge, with the same width-to-height ratio as that opening. IMPORTANT: this picture must be about 7 to 2 (three and a half times as wide as tall, a long low strip), exactly matching the window opening of this building in the base sheet. It will be shown very small, so use only two or three large simple objects with big clear shapes, a plain flat dark back wall and no small details: a simple counter with three plain round cups of clear jelly.
+Top right: window level 2 inside view, the exact same size and ratio as top left (about 7 to 2 (three and a half times as wide as tall, a long low strip)), also with no frame and no border, the same large simple shapes plus a few more decorations: the same counter full of round jelly cups in pink, aqua and lemon with little shell spoons, a tall jelly tower on a stand and a string of tiny round bubble lights along the top.
+Bottom left: sign level 1, a plain long wooden board with the Korean word "젤리" in dark brown, with two short rope loops on top only. It goes hanging under the dome edge at the top center, above the counter opening, so it must fit that spot on the building in the base sheet and must not repeat any emblem the building already has.
+Bottom right: sign level 2, the exact same outline, size and mounting as bottom left (two short rope loops on top only): the same long board painted pale aqua with a pink scalloped border, the same Korean word, and a tiny round jelly cup on the right end.
+Front view, no shadows on the ground, no background scenery. Transparent background (PNG with a real alpha channel), no background color, no white box behind the objects. The signs show exactly the Korean word given above and no other letters. No watermark, no frame or border.
+```
+
+
+### 2-4. 프릴 빛이끼 온실
+```
+Cute cozy kawaii mobile game art in the exact style of the reference image: thick dark brown outlines (#5b3a32), soft pastel colors, flat cel shading with one soft shade per color and small soft highlights, clean simple rounded shapes, no texture, no grain.
+Use the attached base sheet of this shop as the exact reference. Draw four separate parts, arranged in a 2x2 grid with clear space between them, each part complete and not cut off.
+Top left: window level 1 inside view. Draw only what is seen through the empty window opening of panel 3, as a flat rectangular picture with no window frame, no sill, no posts and no outline border around it, filled edge to edge, with the same width-to-height ratio as that opening. IMPORTANT: this picture must be about 2 to 1 (twice as wide as tall), exactly matching the window opening of this building in the base sheet. This one picture is used for both windows of this building. It will be shown very small, so use only two or three large simple objects with big clear shapes, a plain flat dark back wall and no small details: a simple shelf with two plain pots of green moss.
+Top right: window level 2 inside view, the exact same size and ratio as top left (about 2 to 1 (twice as wide as tall)), also with no frame and no border, the same large simple shapes plus a few more decorations: the same shelf with many pots of softly glowing mint and aqua moss, a little watering can, glowing mushrooms and a few hanging moss balls at the top.
+Bottom left: sign level 1, a plain wooden board shaped like a small leaf with the Korean word "온실" in dark brown, with two short rope loops on top only. It goes hanging under the dome edge at the top center, above the door and the leaf emblem, so it must fit that spot on the building in the base sheet and must not repeat any emblem the building already has.
+Bottom right: sign level 2, the exact same outline, size and mounting as bottom left (two short rope loops on top only): the same leaf-shaped board painted mint with a pink border, the same Korean word, and a tiny glowing moss ball on the tip.
+Front view, no shadows on the ground, no background scenery. Transparent background (PNG with a real alpha channel), no background color, no white box behind the objects. The signs show exactly the Korean word given above and no other letters. No watermark, no frame or border.
+```
