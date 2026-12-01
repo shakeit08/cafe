@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 python3 paintio.py join  # 장별 paint/ -> paint.json
-VER=2.21.72
+VER=2.21.73
 python3 compress.py >&2
 {
 cat <<H
