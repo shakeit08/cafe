@@ -781,7 +781,7 @@ function lockedScene(name) {
 const esc2 = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 return { CHAINS, CHAIN_KEYS, XMAS_CHAINS, XMAS_ART, SKIN_FACE, ART_ITEMS, ART_GENS, ANIMALS, UI, iconItem, iconGen, genName, hasGenArt, iconBag, iconAnimal, cafeScene, areaScene, lockedScene, SPOT_BOX, CAFE_BOX, paintBox, spotPos, HOUSE, townLot, townFence, TOWN_BG, TOWN_BG2, WALK, ST_IMG, DEB_IMG, ST_DIM, MAP, ART_TOOLS, WHEEL, EXT_FILES, extFill, STORY_IMG, iconRes, iconChest };
 })();
-const VER = '2.21.72';
+const VER = '2.21.73';
 // ===================== GAME =====================
 const { CHAINS, CHAIN_KEYS, XMAS_CHAINS, XMAS_ART, SKIN_FACE, ANIMALS, UI, iconItem, iconGen, genName, hasGenArt, iconBag, iconAnimal, cafeScene, areaScene, lockedScene, SPOT_BOX, CAFE_BOX, paintBox, spotPos, HOUSE, townLot, townFence, TOWN_BG, TOWN_BG2, WALK, ST_IMG, DEB_IMG, ST_DIM, MAP, ART_TOOLS, WHEEL, EXT_FILES, extFill, STORY_IMG, iconRes, iconChest } = ART;
 const TAG = '[달콤 머지 카페]';
@@ -1708,7 +1708,7 @@ const energyPrice = n => Math.round(50 * 2 ** Math.min(n, 8) * (1 - 0.1 * D('wal
 const ALBUM_ICON = () => (WHEEL && WHEEL.album) ? `<img src="${WHEEL.album}" alt="" draggable="false">` : `<svg viewBox="0 0 48 48" stroke="#5b3a32" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="7" width="32" height="35" rx="5" fill="#ff9db0"/><path d="M14 7v35" fill="none"/><rect x="18" y="13" width="17" height="14" rx="3" fill="#fff6ea"/><path d="M20 25l4-5 3 3 2-2 4 4" fill="none" stroke-width="2.2"/><circle cx="30" cy="17.5" r="1.8" fill="#ffd75a" stroke-width="1.6"/><path d="M26.5 35.5c-2-1.6-3.5-2.8-3.5-4.4 0-1.2.9-2 2-2 .7 0 1.2.3 1.5.8.3-.5.8-.8 1.5-.8 1.1 0 2 .8 2 2 0 1.6-1.5 2.8-3.5 4.4z" fill="#fff" stroke-width="2"/></svg>`;
 const DRAW_ICON = () => (WHEEL && WHEEL.draw && WHEEL.draw[0] !== '@' ? `<img src="${WHEEL.draw}" alt="" draggable="false">` : iconBag(3));
 const drawPrice = () => Math.round(30 + 6 * (S ? S.level : 1));
-const DRAW = [['e', 20, 35], ['e', 50, 14], ['e', 100, 4], ['cut', 1, 17], ['up', 1, 8], ['bag', 1, 7], ['bag', 2, 4], ['bag', 3, 1], ['s', 2, 8], ['s', 5, 2], ['box', 1, 8], ['box', 2, 2]];
+const DRAW = [['e', 20, 40], ['e', 50, 17], ['e', 100, 5], ['cut', 1, 8], ['up', 1, 8], ['bag', 1, 7], ['bag', 2, 4], ['bag', 3, 1], ['s', 2, 8], ['s', 5, 2], ['box', 1, 8], ['box', 2, 2]];
 const coinsOf = od => Math.round(od.coins * (1 + 0.1 * D('sign') + (done('station') ? 0.2 : 0) + (done('maple') ? 0.2 : 0) + (done('cablecar') ? 0.2 : 0) + (done('yacht') ? 0.05 : 0)));
 const xpOf = od => Math.round(od.xp * (1 + 0.1 * D('awning') + (done('book') ? 0.2 : 0) + (done('library') ? 0.2 : 0) + (done('musichall') ? 0.2 : 0) + (done('ferry') ? 0.05 : 0)));
 const starsOf = od => od.req.reduce((s, r) => s + (r.l <= 3 ? 1 : r.l <= 5 ? 2 : r.l <= 7 ? 3 : 4), 0) + (done('park') ? 1 : 0) + (done('dock') ? 1 : 0) + (done('skate') ? 1 : 0);
