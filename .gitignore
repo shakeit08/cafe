@@ -8,3 +8,5 @@ merge/.cache_c3.json
 __pycache__/
 merge/paint.json
 merge/paint.json.tmp
+merge/ovr.json
+merge/ovr.json.tmp

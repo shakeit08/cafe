@@ -2,6 +2,7 @@
 # web app (PWA) build -> /home/claude/webapp
 set -e
 python3 paintio.py join  # 장별 paint/ -> paint.json
+python3 ovrio.py join  # 묶음별 ovr/ -> ovr.json
 VER=$(grep '^VER=' build.sh | cut -d= -f2)
 O=/home/claude/webapp
 # 마을·가게 그림은 게임 파일에서 빼서 img/ 묶음 파일로 (게임 파일이 너무 커서 폰에서 무거움)

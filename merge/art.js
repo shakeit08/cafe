@@ -324,6 +324,9 @@ ANIMALS.push({ key: 'monkey', name: '대롱', art: ANIMALS[0].art, ch2: 'coconut
 ANIMALS.push({ key: 'jellyfish', name: '둥실', art: ANIMALS[0].art, ch2: 'jelly' }, { key: 'seahorse', name: '방울', art: ANIMALS[0].art, ch2: 'pearl' },
   { key: 'pufferfish', name: '빵빵', art: ANIMALS[0].art, ch2: 'shellbun' }, { key: 'axolotl', name: '프릴', art: ANIMALS[0].art, ch2: 'moss' },
   { key: 'starfish', name: '총총', art: ANIMALS[0].art, ch2: 'lantern' }, { key: 'dolphin', name: '고글', art: ANIMALS[0].art, ch2: 'sub' });
+ANIMALS.push({ key: 'capybara', name: '느긋', art: ANIMALS[0].art, ch2: 'footbath' }, { key: 'crane', name: '뚜루', art: ANIMALS[0].art, ch2: 'egg' },
+  { key: 'chinchilla', name: '보송', art: ANIMALS[0].art, ch2: 'milk' }, { key: 'goat', name: '메메', art: ANIMALS[0].art, ch2: 'towel' },
+  { key: 'panda', name: '만두', art: ANIMALS[0].art, ch2: 'yuzu' }, { key: 'mandarinduck', name: '노을', art: ANIMALS[0].art, ch2: 'bathhouse' });
 
 const UI = {
   bolt: svg(po('M27 5 L45 5 L36 26 L50 26 L22 60 L28 37 L14 37 Z', '#ffd75a', 3.5) + p('M36 26 L50 26 L22 60 L28 37 Z', 'rgba(242,155,58,.55)') + e(31, 11, 3.2, 1.8, '#fff3b0') + po('M27 5 L45 5 L36 26 L50 26 L22 60 L28 37 L14 37 Z', 'none', 3.5)),
@@ -682,6 +685,8 @@ for (const [a, d] of Object.entries(PAINT_D || {})) {
   const m = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, toUrl(v)]));
   PAINT[a] = Object.assign({}, d, { behind: d.behind || [], fg: d.fg ? d.fg.map(f => Object.assign({}, f, { u: toUrl(f.u) })) : null, base: d.base.map(toUrl), cut: d.cut ? d.cut.map(c => Object.assign({}, c, { u: toUrl(c.u) })) : null, p: { 1: m(d.p[1]), 2: m(d.p[2]) }, K: d.W / 320 });
 }
+// 바닥 받침이 그려진 소품(5장~)은 따로 그림자를 깔지 않음
+for (const a of ['parasol', 'melon', 'shell', 'surf', 'castle', 'yacht', 'gelato', 'market', 'sail', 'museum', 'ferry', 'hpost', 'coconut', 'lei', 'mango', 'hammock', 'radio', 'raft', 'jelly', 'pearl', 'shellbun', 'moss', 'lantern', 'sub', 'footbath', 'egg', 'milk', 'towel', 'yuzu', 'bathhouse']) if (PAINT[a]) PAINT[a].noSh = true;
 const CAFE_BOX = PAINT.cafe ? PAINT.cafe.box : null;
 const PAINT_DEFS = '<defs><filter id="cfDs" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#5b3a32" flood-opacity=".28"/></filter><filter id="cfBl" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="7"/></filter></defs>';
 function spotPos(area, k) {
@@ -707,7 +712,7 @@ function paintScene(area, L, vb, anim) {
     const op = P.open[sp];
     if (op && P.fill[wl]) inner += `<rect x="${op[0]}" y="${op[1]}" width="${op[2]}" height="${op[3]}" fill="${P.fill[wl]}"/>`;
     const ground = P.ground.includes(sp);
-    if (ground) inner += `<ellipse cx="${(x + w / 2).toFixed(1)}" cy="${(y + hh).toFixed(1)}" rx="${(w * .42).toFixed(1)}" ry="13" fill="rgba(91,58,50,.3)" filter="url(#cfBl)"/>`;
+    if (ground && !P.noSh) inner += `<ellipse cx="${(x + w / 2).toFixed(1)}" cy="${(y + hh).toFixed(1)}" rx="${(w * .42).toFixed(1)}" ry="13" fill="rgba(91,58,50,.3)" filter="url(#cfBl)"/>`;
     inner += `<image href="${P.p[lv][sp]}" x="${x}" y="${y}" width="${w}" height="${hh}" preserveAspectRatio="none"${ground ? '' : ' filter="url(#cfDs)"'}/>`;
     // 같은 장식을 반대쪽 창문에도 (창문이 두 개인 가게)
     const tw = P.twin && P.twin[sp] && P.twin[sp][lv];
@@ -727,7 +732,7 @@ function propSvg(P, sp, lv, wl, rect) {
   const op = P.open[sp];
   if (op && P.fill[wl]) inner += `<rect x="${op[0]}" y="${op[1]}" width="${op[2]}" height="${op[3]}" fill="${P.fill[wl]}"/>`;
   const ground = P.ground.includes(sp);
-  if (ground) inner += `<ellipse cx="${(x + w / 2).toFixed(1)}" cy="${(y + hh).toFixed(1)}" rx="${(w * .42).toFixed(1)}" ry="13" fill="rgba(91,58,50,.3)" filter="url(#cfBl)"/>`;
+  if (ground && !P.noSh) inner += `<ellipse cx="${(x + w / 2).toFixed(1)}" cy="${(y + hh).toFixed(1)}" rx="${(w * .42).toFixed(1)}" ry="13" fill="rgba(91,58,50,.3)" filter="url(#cfBl)"/>`;
   inner += `<image href="${P.p[lv][sp]}" x="${x}" y="${y}" width="${w}" height="${hh}" preserveAspectRatio="none"${ground ? '' : ' filter="url(#cfDs)"'}/>`;
   const tw = P.twin && P.twin[sp] && P.twin[sp][lv];
   if (tw && rect === rectOf(P, sp, lv, wl)) inner += `<image href="${P.p[lv][sp]}" x="${tw[0]}" y="${tw[1]}" width="${tw[2]}" height="${tw[3]}" preserveAspectRatio="none"${ground ? '' : ' filter="url(#cfDs)"'}/>`;

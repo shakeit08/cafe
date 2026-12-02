@@ -600,6 +600,78 @@ if (CH8_ON) {
   STREET[8] = STREET8; STREET_TALK[8] = STREET_TALK8;
   CH_GATE[8] = 'raft'; CH_NAME[8] = '물빛 조개 동굴'; CHS.push(8); VILLAGES[1].chs.push(8);
 }
+// ── 9장 노을 온천 ──
+// 이웃 번호: 50 느긋(카피바라) 51 뚜루(두루미) 52 보송(친칠라) 53 메메(염소) 54 만두(판다) 55 노을(원앙)
+const CH9_ON = true;
+const AREAS9 = [
+  { k: 'footbath', ch: 9, name: '느긋 족욕 찻집', reward: { coins: 10400, e: 0 }, once: ['e', 50], perk: null, doneText: '따끈한 족욕탕에 유자 향이 솔솔 퍼져요.', spots: [
+    sp('fbwall', '족욕 정자', [20, 30], ['무너진', '나무', '단청'], ['기와지붕 나무 정자', '단청 무늬와 유자 장식']),
+    sp('fbwin', '족욕탕', [17, 27], ['깨진', '따뜻한 물', '유자 띄운'], ['김 나는 돌 족욕탕', '유자 띄운 탕과 방석, 유자차']),
+    sp('fbsign', '간판', [16, 26], ['없는', '나무', '분홍'], ['족욕 간판이 걸려요', '분홍 간판과 유자']),
+    sp('fbbench', '나무 걸상', [16, 25], ['없는', '나무', '방석 올린'], ['작은 나무 걸상', '방석과 유자차 한 잔']),
+    sp('fbcrate', '유자 상자', [16, 25], ['없는', '빈', '유자 가득'], ['나무 상자', '노란 유자 가득']),
+    sp('fbpost', '초롱 기둥', [16, 25], ['없는', '나무', '청사초롱'], ['고리 달린 나무 기둥', '불 켜진 청사초롱']),
+  ] },
+  { k: 'egg', ch: 9, name: '뚜루 구운 달걀 가게', reward: { coins: 10600, e: 0 }, once: ['cut', 1], perk: null, doneText: '맥반석에서 달걀이 노릇노릇 구워져요.', spots: [
+    sp('egwall', '숯가마 오두막', [20, 30], ['금 간', '황토', '주황 지붕'], ['황토 가마와 굴뚝', '주황 지붕과 줄무늬 차양']),
+    sp('egwin', '판매대', [17, 27], ['깨진', '달걀 한 그릇', '달걀 가득'], ['구운 달걀 한 그릇', '달걀 바구니와 식혜']),
+    sp('egsign', '간판', [16, 26], ['없는', '크림색', '빨간'], ['달걀 간판이 걸려요', '빨간 간판과 김']),
+    sp('egbask', '달걀 바구니', [16, 25], ['없는', '빈', '달걀 가득'], ['짚 바구니', '김 나는 달걀과 리본']),
+    sp('egstone', '맥반석', [16, 25], ['없는', '돌무더기', '달걀 굽는'], ['맥반석 돌무더기', '달걀이 익는 따끈한 돌']),
+    sp('egjar', '식혜 항아리', [16, 25], ['없는', '닫힌', '식혜 든'], ['갈색 항아리', '식혜와 국자, 행주']),
+  ] },
+  { k: 'milk', ch: 9, name: '보송 목욕 우유 가게', reward: { coins: 10800, e: 0 }, once: ['up', 1], perk: null, doneText: '시원한 바나나 우유, 딸기 우유가 줄지어 섰어요.', spots: [
+    sp('mk9wall', '우유 가게', [20, 30], ['낡은', '크림색', '하늘색'], ['기와지붕과 유리문', '하늘색 벽과 우유병 장식']),
+    sp('mk9win', '진열창', [17, 27], ['깨진', '우유병', '우유 가득'], ['하얀 우유병', '바나나·딸기 우유 가득']),
+    sp('mk9sign', '간판', [16, 26], ['없는', '크림색', '딸기'], ['우유 간판이 걸려요', '딸기 그림 간판']),
+    sp('mk9crate', '우유 상자', [16, 25], ['없는', '빈', '우유 가득'], ['노란 플라스틱 상자', '우유병 든 하늘색 상자']),
+    sp('mk9stool', '목욕 의자', [16, 25], ['없는', '나무', '방석 올린'], ['동그란 나무 의자', '회색 방석과 하늘색 의자']),
+    sp('mk9box', '아이스박스', [16, 25], ['없는', '닫힌', '우유 가득'], ['하얀 아이스박스', '얼음 속 우유병']),
+  ] },
+  { k: 'towel', ch: 9, name: '메메 수건 빨래방', reward: { coins: 11000, e: 0 }, once: ['bag', 2], perk: null, doneText: '빨랫줄마다 보송보송한 수건이 펄럭여요.', spots: [
+    sp('twwall', '빨래방', [20, 30], ['낡은', '크림색', '민트'], ['좁은 2층과 빨랫줄', '민트 벽과 알록달록 수건']),
+    sp('twwin', '2층 창', [17, 27], ['깨진', '수건 한 무더기', '수건 가득'], ['개켜 둔 하얀 수건', '양머리 수건과 알록달록 수건']),
+    sp('twsign', '간판', [16, 26], ['없는', '나무', '연보라'], ['수건 간판이 걸려요', '연보라 간판과 수건']),
+    sp('twtub', '빨래 통', [16, 25], ['없는', '빈', '거품 가득'], ['나무 빨래 통', '비누 거품과 초록 수건']),
+    sp('twbask', '수건 바구니', [16, 25], ['없는', '빈', '수건 가득'], ['짚 바구니', '파스텔 수건과 리본']),
+    sp('twrack', '빨래 건조대', [16, 25], ['없는', '나무', '가운 건'], ['나무 건조대', '수건과 연보라 가운']),
+  ] },
+  { k: 'yuzu', ch: 9, name: '만두 유자 귤 가게', reward: { coins: 11200, e: 0 }, once: ['e', 50], perk: null, doneText: '새콤달콤한 유자 향이 온천 거리에 가득해요.', spots: [
+    sp('yzwall', '유자 가게', [20, 30], ['시든', '크림색', '노란 유자'], ['둥근 유자 모양 가게', '노란 껍질과 초록 잎']),
+    sp('yzwin', '진열창', [17, 27], ['깨진', '유자 한 바구니', '유자 가득'], ['유자 담은 바구니', '유자·귤·유자청과 만두']),
+    sp('yzsign', '간판', [16, 26], ['없는', '나무', '노란'], ['유자 간판이 걸려요', '노란 간판과 잎사귀']),
+    sp('yzbox', '귤 상자', [16, 25], ['없는', '빈', '귤 가득'], ['나무 상자 두 개', '유자와 귤 가득']),
+    sp('yzjar', '유자청 병', [16, 25], ['없는', '빈', '유자청 든'], ['유리병', '유자청과 빨간 리본']),
+    sp('yzsteam', '찜기', [16, 25], ['없는', '대나무', '만두 든'], ['대나무 찜기', '김 나는 만두']),
+  ] },
+  { k: 'bathhouse', ch: 9, name: '노을 목욕탕', reward: { coins: 11600, e: 0 }, perk: '주문 코인 +5%', doneText: '목욕탕 굴뚝에서 다시 하얀 김이 피어올라요. 노을 온천 완성! 9장 완성!', spots: [
+    sp('bhwall', '목욕탕', [21, 31], ['무너진', '크림색', '분홍 타일'], ['기와지붕과 ♨ 굴뚝', '분홍 벽과 하늘색 타일']),
+    sp('bhwin', '창', [17, 27], ['깨진', '대야 둘', '목욕 용품 가득'], ['하늘색·분홍 대야', '대야와 수건, 노을 그림']),
+    sp('bhsign', '간판', [16, 26], ['없는', '나무', '하늘색'], ['목욕탕 간판이 걸려요', '하늘색 간판과 해']),
+    sp('bhbasin', '대야', [16, 25], ['없는', '빈', '오리 인형'], ['겹쳐 둔 대야', '노란 오리 인형과 바가지']),
+    sp('bhshoe', '신발장', [16, 25], ['없는', '빈', '신발 가득'], ['나무 신발장', '알록달록 신발과 열쇠']),
+    sp('bhbench', '벤치', [16, 25], ['없는', '나무', '하늘색'], ['나무 벤치', '하늘색 벤치와 방석·부채']),
+  ] },
+];
+const STREET9 = [['minibath', '작은 노천탕', .2], ['jangdok', '장독대', .24], ['stonewall', '돌담', .22], ['onggi', '옹기 물항아리', .24], ['towelrack', '수건 걸이', .28], ['pyeongsang', '평상 툇마루', .2],
+  ['cheongsa', '청사초롱 줄', .26], ['yuzubask', '유자 바구니', .16], ['steamrock', '김 나는 바위', .22], ['basin', '대야와 바가지', .14], ['sotdae', '솟대', .4], ['onsensign', '온천 이정표', .32],
+  ['bonsai', '소나무 분재', .26], ['milkcrate', '우유병 상자', .16], ['shoebox', '고무신 신발장', .28], ['pebblepath', '조약돌 길', .1], ['waterwheel', '물레방아', .34], ['toweltower', '수건 탑', .22],
+  ['sunsetbench', '노을 벤치', .2], ['eggbask', '맥반석 달걀 바구니', .22], ['stepstones', '징검다리', .1], ['stonetower', '돌탑', .26], ['flowerpot', '꽃 화분', .24], ['onsenflag', '온천 깃발', .36]];
+const STREET_TALK9 = [
+  [[50, '느긋느긋… 하나씩 천천히 치우자.'], [51, '뚜루뚜루! 나는 빨리빨리 할래!']],
+  [[52, '작은 노천탕에 김이 다시 올라와!'], [50, '발 담그고 가도 돼.', 0]],
+  [[53, '메에~ 수건 걸이에 수건 걸어 둘게.'], [54, '내 머리 수건도 하나 줘!']],
+  [[55, '청사초롱에 불이 들어오니 노을이 더 예뻐요.'], [51, '뚜루! 사진 찍어 두자!']],
+  [[54, '온천 이정표 따라가면 목욕탕이야!'], [52, '보송보송~ 우유도 잊지 마!', 0]],
+  [[51, '솟대 위 새가 나랑 닮았지?'], [53, '목이 조금 더 길어야 해.', 0]],
+  [[50, '물레방아 소리 들으면 잠이 솔솔 와…'], [55, '여기서 주무시면 안 돼요!', 0]],
+  [[52, '노을 온천이 이렇게 북적일 줄이야!'], [55, '다들 따뜻하게 쉬다 가세요!']],
+];
+if (CH9_ON) {
+  AREAS.splice(AREAS.findIndex(a => a.k === 'plaza'), 0, ...AREAS9);
+  STREET[9] = STREET9; STREET_TALK[9] = STREET_TALK9;
+  CH_GATE[9] = 'sub'; CH_NAME[9] = '노을 온천'; CHS.push(9); VILLAGES[1].chs.push(9);
+}
 const XMAS_STORIES = {
   xmas: {
     scene: 'xmas_cake', resident: 'rabbit', title: '광장의 크리스마스 케이크', reward: { x: [3] },
@@ -925,7 +997,7 @@ const ALBUM_ICON = () => (WHEEL && WHEEL.album) ? `<img src="${WHEEL.album}" alt
 const DRAW_ICON = () => (WHEEL && WHEEL.draw && WHEEL.draw[0] !== '@' ? `<img src="${WHEEL.draw}" alt="" draggable="false">` : iconBag(3));
 const drawPrice = () => Math.round(30 + 6 * (S ? S.level : 1));
 const DRAW = [['e', 20, 40], ['e', 50, 17], ['e', 100, 5], ['cut', 1, 8], ['up', 1, 8], ['bag', 1, 7], ['bag', 2, 4], ['bag', 3, 1], ['s', 2, 8], ['s', 5, 2], ['box', 1, 8], ['box', 2, 2]];
-const coinsOf = od => Math.round(od.coins * (1 + 0.1 * D('sign') + (done('station') ? 0.2 : 0) + (done('maple') ? 0.2 : 0) + (done('cablecar') ? 0.2 : 0) + (done('yacht') ? 0.05 : 0)));
+const coinsOf = od => Math.round(od.coins * (1 + 0.1 * D('sign') + (done('station') ? 0.2 : 0) + (done('maple') ? 0.2 : 0) + (done('cablecar') ? 0.2 : 0) + (done('yacht') ? 0.05 : 0) + (done('bathhouse') ? 0.05 : 0)));
 const xpOf = od => Math.round(od.xp * (1 + 0.1 * D('awning') + (done('book') ? 0.2 : 0) + (done('library') ? 0.2 : 0) + (done('musichall') ? 0.2 : 0) + (done('ferry') ? 0.05 : 0)));
 const starsOf = od => od.req.reduce((s, r) => s + (r.l <= 3 ? 1 : r.l <= 5 ? 2 : r.l <= 7 ? 3 : 4), 0) + (done('park') ? 1 : 0) + (done('dock') ? 1 : 0) + (done('skate') ? 1 : 0);
 const stOpen = (ch, j) => { const g = stGapOf(ch, j); if (g < 0) return true; const A = chLots(ch)[g]; return !!A && areaOpen(AREAS.indexOf(A)); };
@@ -1164,8 +1236,8 @@ const BAG_DESC = ['', '작은 보따리 안에 이것저것 들어 있어요.', 
 const PASS_ID = () => { const d = new Date(); return 'xmas' + (d.getMonth() === 0 ? d.getFullYear() - 1 : d.getFullYear()); };
 const PASS_LV = 20, PASS_STEP = 150, PASS_GOLD = 500;
 const SKINS = {
-  bear_tree: { a: 0, face: 50, name: '트리 옷', how: '크리스마스 시즌 패스 황금 줄 20단계' },
-  rabbit_santa: { a: 1, face: 51, name: '산타 옷', how: '크리스마스 시즌 패스 기본 줄 10단계' },
+  bear_tree: { a: 0, face: 56, name: '트리 옷', how: '크리스마스 시즌 패스 황금 줄 20단계' },
+  rabbit_santa: { a: 1, face: 57, name: '산타 옷', how: '크리스마스 시즌 패스 기본 줄 10단계' },
 };
 const PASS_MIS = {
   merges: { name: n => `재료 ${n}번 합치기`, g: [30, 50, 80] },
@@ -1266,7 +1338,7 @@ function openWardrobe() {
 function renderPassBtn() {
   const b = $('.mc-passb'); if (!b || !S) return;
   const on = evOn() && !S.onEv; b.style.display = on ? '' : 'none';
-  if (on && !b._ic) { b._ic = 1; b.querySelector('i').innerHTML = iconAnimal(50); }
+  if (on && !b._ic) { b._ic = 1; b.querySelector('i').innerHTML = iconAnimal(56); }
   if (on) b.querySelector('.dot').style.display = passReady() ? '' : 'none';
   $('.tw-pass')?.classList.toggle('new', evOn() && passReady());
 }
@@ -3395,6 +3467,12 @@ function toast(html, opt = {}) {
   setTimeout(() => { t.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: 250 }).onfinish = () => t.remove(); }, opt.ms || 2600);
 }
 const NOTES = [
+  ['2.21.82', [
+    '반짝 바닷가 마을 9장 「노을 온천」이 열렸어요! 물빛 조개 동굴을 다 꾸미면 갈 수 있어요.',
+    '새 가게 6곳과 새 이웃 느긋·뚜루·보송·메메·만두·노을이 기다리고 있어요. 둥근 바위섬과 초대장의 비밀에 한 걸음 더 가까워져요.',
+    '마지막 가게 노을 목욕탕을 완성하면 주문 코인이 5% 늘어나요.',
+    '반짝 바닷가 마을 6~9장의 길 모양이 장마다 조금씩 달라졌어요.',
+  ]],
   ['2.21.72', [
     '반짝 바닷가 마을 8장 「물빛 조개 동굴」이 열렸어요! 야자수 열대섬을 다 꾸미면 갈 수 있어요.',
     '새 가게 6곳과 새 이웃 둥실·방울·빵빵·프릴·총총·고글이 기다리고 있어요. 사라지는 분홍 조개와 둥근 바위섬의 비밀도 조금 더 밝혀져요.',
@@ -4102,7 +4180,7 @@ function openTown() {
   townCh = (AREAS[defaultArea()] && AREAS[defaultArea()].ch) || 1;
   v.innerHTML = `<div class="tw-hud"><div class="mc-pill tw-en" data-tw="shop"><span class="ic">${UI.bolt}</span><span class="v"></span><span class="pl">${ICO.plus}</span></div><div class="mc-pill tw-co" data-tw="shop"><span class="ic">${UI.coin}</span><span class="v"></span></div><div class="mc-sp"></div><div class="mc-pill cf-st"><span class="ic">${UI.star}</span><span class="v"></span>&nbsp;</div></div>
     <div class="tw-wrap"><div class="tw-scroll"><div class="tw-street"></div></div><div class="cf-ti tw-ti"></div>
-      <div class="tw-side l"><button class="tw-spin" data-tw="spin" title="오늘의 룰렛">${WHEEL ? `<img src="${WHEEL.btn}" alt="" draggable="false">` : '🎡'}<span class="dot"></span><span class="lb">룰렛</span></button><button class="tw-spin tw-draw" data-tw="draw" title="행운 뽑기">${DRAW_ICON()}<span class="lb">뽑기</span></button><button class="tw-spin tw-ward" data-tw="ward" title="옷장"><span class="wi">${WHEEL && WHEEL.ward ? `<img src="${WHEEL.ward}" alt="" draggable="false">` : iconAnimal(50)}</span><span class="lb">옷장</span></button>${evOn() ? `<button class="tw-spin tw-pass" data-tw="pass" title="시즌 패스">${iconAnimal(50)}<span class="dot"></span><span class="lb">패스</span></button>` : ''}</div>
+      <div class="tw-side l"><button class="tw-spin" data-tw="spin" title="오늘의 룰렛">${WHEEL ? `<img src="${WHEEL.btn}" alt="" draggable="false">` : '🎡'}<span class="dot"></span><span class="lb">룰렛</span></button><button class="tw-spin tw-draw" data-tw="draw" title="행운 뽑기">${DRAW_ICON()}<span class="lb">뽑기</span></button><button class="tw-spin tw-ward" data-tw="ward" title="옷장"><span class="wi">${WHEEL && WHEEL.ward ? `<img src="${WHEEL.ward}" alt="" draggable="false">` : iconAnimal(56)}</span><span class="lb">옷장</span></button>${evOn() ? `<button class="tw-spin tw-pass" data-tw="pass" title="시즌 패스">${iconAnimal(56)}<span class="dot"></span><span class="lb">패스</span></button>` : ''}</div>
       <div class="tw-side r"><button class="tw-spin tw-alb" data-tw="album" title="이야기 앨범">${ALBUM_ICON()}<span class="lb">앨범</span></button><button class="tw-spin tw-lst" data-tw="list" title="목록">${ICO.book}<span class="lb">목록</span></button></div>
       <button class="tw-spin tw-mail" data-tw="mail" title="우편함">${MAIL_ICON()}<span class="lb">우편함</span></button>
       <button class="tw-arr l" data-tw="arrL">‹</button><button class="tw-arr r" data-tw="arrR">›</button></div>
@@ -4165,7 +4243,7 @@ function openTown() {
       const vi = +a[1], V = VILLAGES[vi]; stPop = null; v.querySelector('.tw-season')?.remove();
       if (vi === curVillage()) { pastView = -1; townCh = [...V.chs].reverse().find(chOpen) || V.chs[0]; renderTown(true); }
     }
-    else if (a === 'nextv') toast('노을 온천은 아직 준비 중이에요. 다음 스테이지를 기대해 주세요!');
+    else if (a === 'nextv') toast('별빛 등대섬은 아직 준비 중이에요. 다음 스테이지를 기대해 주세요!');
     else if (a === 'st') { const j = +b.dataset.j; if (stPop === j) { stPop = null; b.closest('.tw-street').querySelector('.tw-pop')?.remove(); } else { jelly(b, .35, 300); showStPop(j); } }
     else if (a === 'stup') stUpgrade(+b.dataset.j);
     else if (a === 'list') { v.classList.toggle('lst'); v.querySelector('.tw-lst')?.classList.toggle('on', v.classList.contains('lst')); }
@@ -4216,7 +4294,7 @@ function renderTown(first) {
   {
     const vi = Math.max(0, villageOf(townCh)), vOpen = pastView >= 0 ? [pastView, curVillage()] : [curVillage()];
     const vchs = VILLAGES[vi].chs.filter(chOpen);
-    const row1 = pastView >= 0 || done('yacht') ? `<div class="tw-chs tw-vil">${vOpen.map(i => `<button class="mc-tab ${vi === i ? 'on' : ''}" data-tw="v${i}">${VILLAGES[i].name}</button>`).join('')}${done('sub') ? '<button class="mc-tab dis" data-tw="nextv">노을 온천</button>' : ''}</div>` : '';
+    const row1 = pastView >= 0 || done('yacht') ? `<div class="tw-chs tw-vil">${vOpen.map(i => `<button class="mc-tab ${vi === i ? 'on' : ''}" data-tw="v${i}">${VILLAGES[i].name}</button>`).join('')}${done('bathhouse') ? '<button class="mc-tab dis" data-tw="nextv">별빛 등대섬</button>' : ''}</div>` : '';
     const row2 = vchs.length > 1 ? `<div class="tw-chs ${vchs.length > 2 ? 'c3' : ''}">${vchs.map(c => `<button class="mc-tab ${townCh === c ? 'on' : ''}" data-tw="ch${c}">${vchs.length > 2 ? `${c}장` : `${c}장 ${CH_NAME[c]}`}</button>`).join('')}</div>`
       : `<div class="tw-chs"><span class="tw-chn">${vi === 0 && chs.length === 1 ? '구름언덕 마을' : `${vchs[0]}장 ${CH_NAME[vchs[0]]}`}</span></div>`;
     v.querySelector('.tw-ti').innerHTML = row1 + row2;
@@ -4255,7 +4333,7 @@ function renderTown(first) {
     seq.push({ t: 'lot', i, A, open, svg: t.svg, wf: lw * kf, hf: lh * kf, up: (t.ground - ly) * kf, w: lw * kf + .04 });
     if (!A.event) addGap(lots.indexOf(A) + 1);
   });
-  const c2 = townCh === 2, c3 = townCh === 3, c4 = townCh === 4, c5 = townCh >= 5, c6 = townCh === 6, c7 = townCh === 7, c8 = townCh === 8, nx0 = nextTask(townCh);
+  const c2 = townCh === 2, c3 = townCh === 3, c4 = townCh === 4, c5 = townCh >= 5, c6 = townCh === 6, c7 = townCh === 7, c8 = townCh === 8, c9 = townCh === 9, nx0 = nextTask(townCh);
   const rnd = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7 + townCh * 74.7) * 43758.5453; return x - Math.floor(x); };
   // ---- stops: big shops alternating left/right, one winding road passing every door
   const lotsSeq = seq.filter(o => o.t === 'lot'), props = seq.filter(o => o.t === 'st');
@@ -4312,9 +4390,12 @@ function renderTown(first) {
       return;
     }
     if (s.last || k === n - 1) { cur.push({ p: d, t: [0, -1] }); return; }
-    const side = s.c >= .5 ? 1 : -1, sx = cw * (.5 + .06 * Math.sin(k * 1.7 + .6));
-    cur.push({ p: [sx, d[1]], t: [0, -1] });
-    const sp = [{ p: [sx, d[1]], t: [side, 0] }, { p: d, t: [side, 0] }]; sp.spur = true; nodes.splice(nodes.length - 1, 0, sp);
+    // 장마다 길 모양을 조금씩 다르게: 5장 잔물결 / 6장 크게 굽는 S자 / 7장 가게 반대쪽으로 휘는 길 / 8장 가게 쪽으로 붙는 지그재그 / 9장 아래에서 비스듬히 올라가는 가지
+    const side = s.c >= .5 ? 1 : -1;
+    const sx = cw * (c9 ? .5 + .04 * Math.sin(k * 1.3 + 2) : c8 ? .5 + side * .07 : c7 ? .5 - side * .09 : c6 ? .5 + .11 * Math.sin(k * 1.05 + 2.4) : .5 + .06 * Math.sin(k * 1.7 + .6));
+    const sy = d[1] + (c9 ? .16 * Ub : 0);
+    cur.push({ p: [sx, sy], t: [0, -1] });
+    const sp = [{ p: [sx, sy], t: c9 ? [side, -.25] : [side, 0] }, { p: d, t: c9 ? [side * .5, -1] : [side, 0] }]; sp.spur = true; nodes.splice(nodes.length - 1, 0, sp);
   });
   else stops.forEach((s, k) => {
     const cur = nodes[nodes.length - 1], d = doors[k];
@@ -4370,8 +4451,8 @@ function renderTown(first) {
   }
   const spPts = allPts.length ? allPts : [[cw / 2, HT], [cw / 2, 0]];
   let pads = '';
-  const DK = c8 ? 'd8' : c7 ? 'd7' : c6 ? 'd6' : c5 ? 'd5' : c4 ? 'd4' : c3 ? 'd3' : c2 ? 'd2' : 'd1', DI = MAP[DK] || [], DD = (ST_DIM.map || {})[DK] || [];
-  const DH = c8 ? [.42, .32, .18, .3, .3, .3, .12, .08, .1, .12, .16, .2, .24, .12, .14, .1] : c7 ? [.44, .32, .3, .18, .3, .34, .12, .08, .1, .1, .14, .2, .14, .1, .1, .08] : c6 ? [.44, .36, .32, .22, .3, .26, .12, .14, .12, .1, .12, .1, .12, .08, .08, .1] : c5 ? [.44, .32, .42, .16, .14, .1, .08, .1, .16, .1, .1, .14, .16, .1, .12, .14] : c4 ? [.44, .3, .42, .16, .2, .1, .14, .1, .12, .12, .1, .1, .12, .1, .12, .12] : c3 ? [.42, .42, .46, .38, .2, .18, .1, .18, .12, .14, .12, .14, .22, .14, .16, .14] : c2 ? [.4, .32, .24, .1, .14, .1, .18, .18, .2, .16, .15, .16, .22, .1, .1, .42] : [.5, .4, .5, .2, .16, .16, .13, .12, .1, .1, .14, .13, .13, .12, .1, .13];
+  const DK = c9 ? 'd9' : c8 ? 'd8' : c7 ? 'd7' : c6 ? 'd6' : c5 ? 'd5' : c4 ? 'd4' : c3 ? 'd3' : c2 ? 'd2' : 'd1', DI = MAP[DK] || [], DD = (ST_DIM.map || {})[DK] || [];
+  const DH = c9 ? [.44, .4, .22, .24, .34, .36, .16, .08, .14, .12, .16, .1, .3, .14, .18, .18] : c8 ? [.42, .32, .18, .3, .3, .3, .12, .08, .1, .12, .16, .2, .24, .12, .14, .1] : c7 ? [.44, .32, .3, .18, .3, .34, .12, .08, .1, .1, .14, .2, .14, .1, .1, .08] : c6 ? [.44, .36, .32, .22, .3, .26, .12, .14, .12, .1, .12, .1, .12, .08, .08, .1] : c5 ? [.44, .32, .42, .16, .14, .1, .08, .1, .16, .1, .1, .14, .16, .1, .12, .14] : c4 ? [.44, .3, .42, .16, .2, .1, .14, .1, .12, .12, .1, .1, .12, .1, .12, .12] : c3 ? [.42, .42, .46, .38, .2, .18, .1, .18, .12, .14, .12, .14, .22, .14, .16, .14] : c2 ? [.4, .32, .24, .1, .14, .1, .18, .18, .2, .16, .15, .16, .22, .1, .1, .42] : [.5, .4, .5, .2, .16, .16, .13, .12, .1, .1, .14, .13, .13, .12, .1, .13];
   const imgObj = (src, dm, hf, cx, by, u, chk) => {
     if (!src || !dm) return false;
     const hh = hf * u, ww = dm[0] / dm[1] * hh;
@@ -4459,16 +4540,16 @@ function renderTown(first) {
     stPos[j] = { x, y: y - hh };
   });
   // backdrop + nature
-  const TB = c8 ? 'top8' : c7 ? 'top7' : c6 ? 'top6' : c5 ? 'top5' : c4 ? 'top4' : c3 ? 'top3' : c2 ? 'top2' : 'top1';
+  const TB = c9 ? 'top9' : c8 ? 'top8' : c7 ? 'top7' : c6 ? 'top6' : c5 ? 'top5' : c4 ? 'top4' : c3 ? 'top3' : c2 ? 'top2' : 'top1';
   const seamY = Y[L - 1] - .12 * U[L - 1], topH = seamY + (c2 ? .02 : .03) * U[L - 1];
-  const SEAM = c8 ? [2, 13, 9, 15, 12, 2, 10, 13, 14, 9, 15, 12] : c7 ? [3, 4, 12, 13, 5, 3, 10, 4, 14, 13, 5, 12] : c6 ? [6, 9, 12, 7, 10, 13, 11, 15, 14, 9, 12, 6] : c5 ? [3, 8, 11, 5, 13, 3, 6, 8, 11, 4, 13, 5] : c4 ? [3, 5, 0, 1, 5, 3, 1, 5, 0, 3, 5, 1] : c3 ? [4, 1, 2, 0, 5, 2, 4, 3, 1, 2, 0, 5] : c2 ? [2, 8, 6, 7, 2, 9, 4, 8, 11, 6, 7, 2] : [3, 6, 1, 4, 6, 0, 5, 3, 6, 2, 4, 6];
+  const SEAM = c9 ? [6, 3, 13, 7, 2, 6, 15, 3, 13, 7, 2, 14] : c8 ? [2, 13, 9, 15, 12, 2, 10, 13, 14, 9, 15, 12] : c7 ? [3, 4, 12, 13, 5, 3, 10, 4, 14, 13, 5, 12] : c6 ? [6, 9, 12, 7, 10, 13, 11, 15, 14, 9, 12, 6] : c5 ? [3, 8, 11, 5, 13, 3, 6, 8, 11, 4, 13, 5] : c4 ? [3, 5, 0, 1, 5, 3, 1, 5, 0, 3, 5, 1] : c3 ? [4, 1, 2, 0, 5, 2, 4, 3, 1, 2, 0, 5] : c2 ? [2, 8, 6, 7, 2, 9, 4, 8, 11, 6, 7, 2] : [3, 6, 1, 4, 6, 0, 5, 3, 6, 2, 4, 6];
   if (c2) for (let k = 0; k < 4; k++) deco(3, (k + .3 + rnd(k, 9) * .4) * cw / 4, topH * (.9 + rnd(k, 3) * .05), U[L - 1] * .8);
   const nS = Math.ceil(cw / (.3 * U[L - 1])) + 1;
   for (let k = 0; k < nS; k++) deco(SEAM[k % SEAM.length], (k + rnd(k, 1) * .4 - .2) * cw / (nS - 1), seamY + (.02 + rnd(k, 2) * .05) * U[L - 1], U[L - 1] * .85);
-  const TREES = c8 ? [0, 1, 3, 0, 1] : c7 ? [0, 1, 2, 0, 1] : c6 ? [0, 1, 2, 0, 3] : c5 ? [0, 2, 1, 0, 2] : c4 ? [0, 2, 1, 0, 2] : c3 ? [0, 2, 1, 3, 2] : c2 ? [0, 15, 1, 15, 0] : [0, 2, 1, 0, 2], SMALL = c8 ? [2, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] : c7 ? [3, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] : c6 ? [4, 5, 8, 9, 10, 11, 12, 13, 14, 15] : c5 ? [3, 4, 5, 7, 9, 10, 11, 12, 13, 14] : c4 ? [3, 4, 6, 7, 9, 10, 12, 13, 14, 5] : c3 ? [7, 11, 9, 14, 5, 10, 13, 6, 8, 12] : c2 ? [8, 9, 13, 12, 6, 7, 4, 14, 2] : [3, 9, 15, 4, 10, 5, 8, 14, 7, 11, 13];
+  const TREES = c9 ? [0, 1, 3, 1, 0, 3] : c8 ? [0, 1, 3, 0, 1] : c7 ? [0, 1, 2, 0, 1] : c6 ? [0, 1, 2, 0, 3] : c5 ? [0, 2, 1, 0, 2] : c4 ? [0, 2, 1, 0, 2] : c3 ? [0, 2, 1, 3, 2] : c2 ? [0, 15, 1, 15, 0] : [0, 2, 1, 0, 2], SMALL = c9 ? [2, 7, 8, 9, 10, 11, 12, 13, 14, 15, 3, 9] : c8 ? [2, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] : c7 ? [3, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] : c6 ? [4, 5, 8, 9, 10, 11, 12, 13, 14, 15] : c5 ? [3, 4, 5, 7, 9, 10, 11, 12, 13, 14] : c4 ? [3, 4, 6, 7, 9, 10, 12, 13, 14, 5] : c3 ? [7, 11, 9, 14, 5, 10, 13, 6, 8, 12] : c2 ? [8, 9, 13, 12, 6, 7, 4, 14, 2] : [3, 9, 15, 4, 10, 5, 8, 14, 7, 11, 13];
   let nt = 0, ns = 0;
-  const NT = c8 ? 8 : 6, NSM = c8 ? 22 : 12;
-  for (let k = 0; k < (c8 ? 160 : 70); k++) {
+  const NT = c8 || c9 ? 8 : 6, NSM = c8 || c9 ? 22 : 12;
+  for (let k = 0; k < (c8 || c9 ? 160 : 70); k++) {
     const y = seamY + .25 * U[L - 1] + rnd(k, 11) * (HT - seamY - .25 * U[L - 1]), u = uAt(y);
     const edge = rnd(k, 12) < .55, x = edge ? (rnd(k, 13) < .5 ? rnd(k, 14) * .14 * cw : cw - rnd(k, 14) * .14 * cw) : rnd(k, 15) * cw;
     if (edge && nt < NT) { if (deco(TREES[nt % TREES.length], x, y, u, true)) nt++; }
@@ -4478,7 +4559,7 @@ function renderTown(first) {
     const lo = lotsSeq.find(o => o.A.k === 'shellbun'), c = lo && centers[lo.i];
     if (c) [[3, -.16, -.74], [12, -.68, -.565], [10, -.445, -.9], [15, -.73, -.92]].forEach(([d, dx, dy]) => deco(d, c.cx + dx * c.u, c.base + dy * c.u, c.u, true));
   }
-  if (c8) { // 빈 땅 메우기: 격자로 훑어서 주변이 빈 곳에 소품(아주 넓게 빈 곳엔 큰 바위·산호)
+  if (c8 || c9) { // 빈 땅 메우기: 격자로 훑어서 주변이 빈 곳에 소품(아주 넓게 빈 곳엔 큰 바위·산호)
     const g0 = .45 * Ub;
     let q = 0;
     for (let pass = 0; pass < 2; pass++) for (let gy = seamY + .35 * U[L - 1]; gy < HT - .05 * Ub; gy += g0 * .8) for (let gx = g0 * .5; gx < cw - g0 * .3; gx += g0) {
@@ -4494,7 +4575,7 @@ function renderTown(first) {
   const rdO = paths.map(p => `<path d="${p.d}" stroke="#5b3a32" stroke-width="${(p.w + 6).toFixed(1)}"/>`).join('') + paths.map(p => `<path d="${p.d}" stroke="#f7e6cf" stroke-width="${(p.w + 1).toFixed(1)}"/>`).join('');
   const rdF = paths.map(p => `<path d="${p.d}" stroke="url(#tw-pc)" stroke-width="${(p.w - 3).toFixed(1)}"/>`).join('');
   const ground = `<svg class="tw-ground" width="${cw}" height="${HT.toFixed(0)}" viewBox="0 0 ${cw} ${HT.toFixed(0)}" xmlns="http://www.w3.org/2000/svg"><defs>
-    <pattern id="tw-pg" patternUnits="userSpaceOnUse" width="${tg.toFixed(1)}" height="${tg.toFixed(1)}"><image href="${(c8 && MAP.grass8) || (c7 && MAP.grass7) || (c6 && MAP.grass6) || (c5 && MAP.grass5) || (c4 && MAP.grass4) || (c3 && MAP.grass3) || MAP.grass}" width="${tg.toFixed(1)}" height="${tg.toFixed(1)}"/></pattern>
+    <pattern id="tw-pg" patternUnits="userSpaceOnUse" width="${tg.toFixed(1)}" height="${tg.toFixed(1)}"><image href="${(c9 && MAP.grass9) || (c8 && MAP.grass8) || (c7 && MAP.grass7) || (c6 && MAP.grass6) || (c5 && MAP.grass5) || (c4 && MAP.grass4) || (c3 && MAP.grass3) || MAP.grass}" width="${tg.toFixed(1)}" height="${tg.toFixed(1)}"/></pattern>
     <pattern id="tw-pc" patternUnits="userSpaceOnUse" width="${tc.toFixed(1)}" height="${tc.toFixed(1)}"><image href="${MAP.cobble}" width="${tc.toFixed(1)}" height="${tc.toFixed(1)}"/></pattern>
     <pattern id="tw-pw" patternUnits="userSpaceOnUse" width="${(.5 * Ub).toFixed(1)}" height="${(.5 * Ub).toFixed(1)}"><image href="${MAP.water}" width="${(.5 * Ub).toFixed(1)}" height="${(.5 * Ub).toFixed(1)}"/></pattern>
     <pattern id="tw-pd" patternUnits="userSpaceOnUse" width="${td.toFixed(1)}" height="${td.toFixed(1)}"><image href="${MAP.dirt}" width="${td.toFixed(1)}" height="${td.toFixed(1)}"/></pattern></defs>
@@ -4525,7 +4606,7 @@ function renderTown(first) {
     else { old.forEach(e => e.remove()); ibox.prepend(...nw); }
   } else {
     st.innerHTML = ground + top + `<div class="tw-items">${itemsHtml}</div>`;
-    drawRoad(st.querySelector('.tw-road'), paths, cw, HT, PW * .35, c5 ? tc * 1.2 : tc, c5 && !c6 && !c7 && !c8 ? plankTex() : null);
+    drawRoad(st.querySelector('.tw-road'), paths, cw, HT, PW * .35, c5 ? tc * 1.2 : tc, c5 && !c6 && !c7 && !c8 && !c9 ? plankTex() : null);
     st._sig = sig; ibox = st.querySelector('.tw-items');
     lanes.forEach((l, r) => { l.r = r; l.box = ibox; l.kinds = []; });
     kinds.slice(0, nA).forEach((ix, n) => lanes[n % lanes.length].kinds.push(ix));
@@ -5493,6 +5574,73 @@ if (CH8_ON) {
   Object.assign(SCENE_CH, { ch8_start: 8, lantern: 8, sub: 8 });
   MAIN_SCENES.push(['ch8_start', '물빛 조개 동굴 도착'], ['lantern', '동굴 벽화'], ['sub', '잠수정 출발']);
   Object.assign(STORY_CG, { ch8_start: 'ev20', lantern: 'ev21', sub: 'ev22' });
+}
+Object.assign(STORY, {
+  ch9_start: [
+    [49, '노을 온천 도착! 물이 따뜻하지? 돌아갈 땐 언제든 불러!'],
+    [0, '와… 하늘이 온통 복숭아빛이야!'],
+    [50, '느긋느긋… 어서 와. 나는 느긋이야.'],
+    [50, '요즘 온천 물이 미지근해져서 손님이 뚝 끊겼어.', 0],
+    [1, '그래서 김이 조금밖에 안 나는구나.', 0],
+    [50, '가게를 하나씩 열어 주면 다들 다시 올 거야. 내 족욕 찻집부터 부탁해!'],
+  ],
+  footbath: [
+    [50, '느긋 족욕 찻집 다시 열었어! 발 담그고 유자차 한 잔 해.'],
+    [50, '둥근 바위섬은 해 질 녘이면 여기 앞바다에서 쉬다 가.'],
+    [50, '바위섬이 오는 날엔 온천 물이 신기하게 따뜻해졌어.', 0],
+    [0, '바위섬이 오면 물이 따뜻해진다고?', 0],
+    [51, '뚜루뚜루! 달걀 가게 열어 주면 나도 본 걸 말해 줄게!'],
+  ],
+  egg: [
+    [51, '뚜루 구운 달걀 가게 개장! 맥반석에 구운 달걀이야!'],
+    [51, '바위섬이 오던 날 아침엔 바닷가에 분홍 조개가 하나씩 놓여 있었어.'],
+    [1, '분홍 조개? 동굴 벽에서 사라진 그 조개?', 0],
+    [51, '꼭 누가 두고 간 선물 같았어.', 0],
+    [52, '보송보송~ 우유 가게도 열어 줘!'],
+  ],
+  milk: [
+    [52, '보송 목욕 우유 가게 다시 열었어! 바나나 우유 한 병!'],
+    [52, '옛날에 꿀단지 수첩 든 할머니가 온천 우유 레시피를 적어 가셨어.', 0],
+    [0, '꿀단 할머니! 수첩에 온천 레시피가 한 줄 생겼어!'],
+    [53, '메에~ 빨래방 열어 주면 2층에서 보이는 걸 알려 줄게.'],
+  ],
+  towel: [
+    [53, '메메 수건 빨래방 다시 열었어! 수건이 보송보송해.'],
+    [53, '2층 빨랫줄에서 보면, 바위섬이 별빛 등대 쪽으로 천천히 떠가는 게 보여.'],
+    [1, '별빛 등대?', 0],
+    [53, '바다 저 끝에 반짝이는 등대가 하나 있어.', 0],
+    [54, '유자 가게 열어 주면 노을 질 때 같이 보자!'],
+  ],
+  yuzu: [
+    [54, '만두 유자 귤 가게 다시 열었어! 유자청 듬뿍!'],
+    [54, '노을 질 때 저쪽 앞바다를 봐 봐.'],
+    [0, '저기! 커다랗고 둥근 바위섬이야!', 0],
+    [1, '가까이 가 보자!'],
+    [1, '…어? 사라졌어.', 0],
+    [54, '늘 저래. 가까이 가려고 하면 스르르 사라져.', 0],
+    [55, '목욕탕을 열어 주시면 보여 드릴 게 있어요.'],
+  ],
+  bathhouse: [
+    [55, '노을 목욕탕, 다시 문 열었어요!'],
+    [55, '목욕탕 벽 타일에 옛날부터 글씨가 하나 새겨져 있어요.'],
+    [0, '"별빛 등대섬에서 기다릴게"… 초대장이랑 똑같은 글씨야!', 0],
+    [1, '초대장 주인이 별빛 등대섬에 있나 봐!'],
+    [55, '등대섬은 바다 끝에 있어요. 거기 가면 바위섬도 만날 수 있을 거예요.'],
+    [0, '좋아, 다음은 별빛 등대섬이야!'],
+  ],
+});
+Object.assign(TALK, {
+  capybara: ['느긋느긋~ 발 담그고 쉬다 가.', '머리 위 유자는 내 보물이야.', '서두르면 물이 식어.', '따뜻한 물이 제일 좋아…'],
+  crane: ['뚜루뚜루! 달걀 하나 줄까?', '맥반석 달걀은 껍질이 잘 까져.', '한 발로 서는 거 제일 자신 있어!', '식혜도 같이 먹어야 맛있어.'],
+  chinchilla: ['보송보송~ 우유 한 병 할래?', '목욕하고 마시는 우유가 최고야.', '내 털 만져 볼래? 엄청 부드러워.', '딸기 우유가 오늘의 추천!'],
+  goat: ['메에~ 수건 필요해?', '양머리 수건 말아 줄까?', '햇볕에 말린 수건은 냄새부터 달라.', '빨랫줄은 내가 제일 높이 매달아.'],
+  panda: ['유자청 한 숟가락 맛볼래?', '귤은 껍질째 굴려서 까면 쉬워.', '노리개 예쁘지?', '만두는 따끈할 때 먹어야 해.'],
+  mandarinduck: ['어서 오세요, 노을 목욕탕이에요.', '노을 질 때 탕에 들어가면 하늘이 비쳐요.', '대야는 하늘색, 바가지는 분홍색!', '따뜻하게 쉬다 가세요.'],
+});
+if (CH9_ON) {
+  Object.assign(SCENE_CH, { ch9_start: 9, yuzu: 9, bathhouse: 9 });
+  MAIN_SCENES.push(['ch9_start', '노을 온천 도착'], ['yuzu', '노을 속 바위섬'], ['bathhouse', '목욕탕 타일의 글씨']);
+  Object.assign(STORY_CG, { ch9_start: 'ev23', yuzu: 'ev24', bathhouse: 'ev25' });
 }
 for (const { scene } of Object.values(XMAS_STORIES)) STORY_CG[scene] = scene;
 function playStory(key, cb) {
