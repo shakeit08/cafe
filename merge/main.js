@@ -672,6 +672,80 @@ if (CH9_ON) {
   STREET[9] = STREET9; STREET_TALK[9] = STREET_TALK9;
   CH_GATE[9] = 'sub'; CH_NAME[9] = '노을 온천'; CHS.push(9); VILLAGES[1].chs.push(9);
 }
+// ── 10장 별빛 등대섬 ──
+// 이웃 번호: 56 방긋(쿼카) 57 모카(라쿤) 58 사하(사막여우) 59 비단(백조) 60 호두(날다람쥐) 61 북실(바다코끼리)
+// 대화 전용 얼굴: 62 꿀단 할머니, 63 바다랑(바다 할미 거북)
+const CH10_ON = true;
+const NPC = { 62: { name: '꿀단 할머니' }, 63: { name: '바다랑' } };
+const AREAS10 = [
+  { k: 'starcandy', ch: 10, name: '방긋 별사탕 가게', reward: { coins: 12000, e: 0 }, once: ['e', 50], perk: null, doneText: '알록달록 별사탕이 유리병마다 반짝여요.', spots: [
+    sp('sdwall', '별사탕 가게', [20, 30], ['금 간', '크림색', '분홍'], ['별 모양 지붕 판매대', '분홍 벽과 줄무늬 차양']),
+    sp('sdwin', '판매대', [17, 27], ['깨진', '별사탕 한 병', '별사탕 가득'], ['별사탕 담은 유리병', '별사탕 병과 리본 주머니']),
+    sp('sdsign', '간판', [16, 26], ['없는', '보라', '반짝이는'], ['별사탕 간판이 걸려요', '불빛 들어오는 간판']),
+    sp('sdjar', '사탕 단지', [16, 25], ['없는', '빈', '별사탕 가득'], ['유리 단지', '별사탕과 분홍 리본']),
+    sp('sdcrate', '사탕 상자', [16, 25], ['없는', '빈', '주머니 가득'], ['나무 상자', '별사탕 주머니 든 분홍 상자']),
+    sp('sdpost', '별 기둥', [16, 25], ['없는', '나무', '별 달린'], ['고리 달린 나무 기둥', '반짝이는 별 장식']),
+  ] },
+  { k: 'bottle', ch: 10, name: '모카 유리병 편지 가게', reward: { coins: 12200, e: 0 }, once: ['cut', 1], perk: null, doneText: '편지 담은 유리병이 파도를 타고 떠나요.', spots: [
+    sp('blwall', '유리병 가게', [20, 30], ['금 간', '뿌연', '민트 유리'], ['커다란 유리병 모양 가게', '민트 유리와 빨간 리본']),
+    sp('blwin', '진열창', [17, 27], ['깨진', '빈 유리병', '편지 가득'], ['코르크 마개 유리병', '편지와 조개 도장']),
+    sp('blsign', '간판', [16, 26], ['없는', '나무', '민트'], ['편지 간판이 걸려요', '편지 그림 간판']),
+    sp('blmail', '우체통', [16, 25], ['없는', '나무', '민트'], ['나무 우체통', '편지 꽂힌 민트 우체통']),
+    sp('blbask', '유리병 바구니', [16, 25], ['없는', '빈', '유리병 가득'], ['손잡이 바구니', '편지 든 유리병']),
+    sp('bldesk', '편지 책상', [16, 25], ['없는', '빈', '깃펜 놓인'], ['작은 나무 책상', '편지지와 깃펜, 조개']),
+  ] },
+  { k: 'moonbread', ch: 10, name: '사하 달빛 빵집', reward: { coins: 12400, e: 0 }, once: ['up', 1], perk: null, doneText: '초승달 아래에서 빵 굽는 냄새가 퍼져요.', spots: [
+    sp('mnwall', '달빛 빵집', [20, 30], ['무너진', '크림색', '푸른 지붕'], ['둥근 지붕과 초승달', '푸른 지붕과 크루아상 장식']),
+    sp('mnwin', '진열창', [17, 27], ['깨진', '빵 한 판', '빵 가득'], ['갓 구운 둥근 빵', '빵 바구니와 꿀단지']),
+    sp('mnsign', '간판', [16, 26], ['없는', '황동', '황금'], ['빵 간판이 걸려요', '초승달 크루아상 간판']),
+    sp('mnbask', '빵 바구니', [16, 25], ['없는', '빈', '빵 가득'], ['짚 바구니', '크루아상과 체크 보자기']),
+    sp('mnsack', '밀가루 자루', [16, 25], ['없는', '묶인', '리본 맨'], ['밀가루 자루', '파란 리본과 밀대']),
+    sp('mnboard', '안내판', [16, 25], ['없는', '빈', '빵 그림'], ['나무 세움 간판', '크루아상 그림 간판']),
+  ] },
+  { k: 'compass', ch: 10, name: '비단 나침반 지도 가게', reward: { coins: 12600, e: 0 }, once: ['bag', 2], perk: null, doneText: '풍향계가 빙글, 지도가 바람에 펄럭여요.', spots: [
+    sp('cmwall', '지도 가게', [20, 30], ['낡은', '크림색', '민트'], ['좁은 2층과 풍향계', '민트 벽과 주황 지붕']),
+    sp('cmwin', '2층 창', [17, 27], ['깨진', '지도 두루마리', '지도 가득'], ['둘둘 만 지도', '보물 지도와 나침반, 지구본']),
+    sp('cmsign', '간판', [16, 26], ['없는', '나무', '빨간 테'], ['지도 간판이 걸려요', '나침반 무늬 간판']),
+    sp('cmbarrel', '지도 통', [16, 25], ['없는', '빈', '지도 꽂힌'], ['나무통', '리본 묶은 지도 두루마리']),
+    sp('cmglobe', '지구본', [16, 25], ['없는', '유리', '알록달록'], ['유리 구슬 받침', '초록 땅 파란 바다 지구본']),
+    sp('cmtrunk', '여행 가방', [16, 25], ['없는', '갈색', '스티커 붙인'], ['나무 여행 가방', '민트 가방과 지도']),
+  ] },
+  { k: 'observatory', ch: 10, name: '호두 별 보는 천문대', reward: { coins: 12800, e: 0 }, once: ['e', 50], perk: null, doneText: '망원경 너머로 별이 쏟아져요.', spots: [
+    sp('ovwall', '천문대', [20, 30], ['무너진', '크림색', '연보라'], ['둥근 돔과 망원경', '황금 띠와 별 무늬']),
+    sp('ovwin', '아치 창', [17, 27], ['깨진', '망원경과 지구본', '별자리 가득'], ['망원경과 지구본', '달 모빌과 별자리판']),
+    sp('ovsign', '간판', [16, 26], ['없는', '나무', '보라'], ['천문대 간판이 걸려요', '토성 그림 간판']),
+    sp('ovscope', '망원경', [16, 25], ['없는', '삼각대만', '황금'], ['나무 삼각대', '황금 망원경']),
+    sp('ovboard', '별자리판', [16, 25], ['없는', '빈', '별자리 그린'], ['나무 안내판', '별자리 그림판']),
+    sp('ovcush', '방석', [16, 25], ['없는', '보라', '담요 덮은'], ['동그란 방석', '별 무늬 담요와 보온병']),
+  ] },
+  { k: 'lighthouse', ch: 10, name: '별빛 등대', reward: { coins: 13200, e: 0 }, perk: '주문 경험치 +5%', doneText: '등대 불빛이 바다 끝까지 뻗어 가요. 별빛 등대섬 완성! 10장 완성!', spots: [
+    sp('lhwall', '등대', [21, 31], ['금 간', '하얀', '분홍 줄무늬'], ['하얀 등대와 등불', '분홍 줄무늬와 별 장식']),
+    sp('lhwin', '창', [17, 27], ['깨진', '등불 하나', '등대지기 물건'], ['작은 등불', '등불과 종, 바다 그림']),
+    sp('lhsign', '명판', [16, 26], ['없는', '나무', '파란'], ['등대 명판이 걸려요', '별 달린 파란 명판']),
+    sp('lhlamp', '등불 기둥', [16, 25], ['없는', '꺼진', '불 켜진'], ['작은 등불 기둥', '노란 불빛과 리본']),
+    sp('lhrope', '밧줄', [16, 25], ['없는', '감아 둔', '튜브 얹은'], ['둘둘 감은 밧줄', '구명 튜브와 조개']),
+    sp('lhbench', '벤치', [16, 25], ['없는', '나무', '파란'], ['나무 벤치', '담요와 코코아 한 잔']),
+  ] },
+];
+const STREET10 = [['starlamp', '별 가로등', .34], ['shellpath', '조개 디딤돌', .1], ['bottlepile', '유리병 더미', .18], ['moonbench', '초승달 벤치', .22], ['buoy', '부표', .22], ['anchor', '닻', .22],
+  ['telescope', '망원경', .3], ['starflowers', '별꽃 화단', .2], ['signpost', '등대 이정표', .34], ['lanternrow', '등불 줄', .22], ['windvane', '바람개비', .34], ['fishnet', '그물 건조대', .26],
+  ['cocoacart', '코코아 수레', .32], ['mapboard', '섬 지도판', .3], ['rowboat', '작은 나룻배', .16], ['stonepile', '조약돌 탑', .2], ['starjar', '별 담은 병', .22], ['blanket', '별 보기 돗자리', .16],
+  ['bell', '뱃종', .32], ['mailbox', '조개 우체통', .28], ['cratestack', '여행 가방 더미', .28], ['seagrass', '갯풀 덤불', .16], ['fence', '하얀 울타리', .2], ['flag', '별 깃발', .36]];
+const STREET_TALK10 = [
+  [[56, '방긋! 별 가로등에 불이 들어왔어!'], [57, '밤길이 환해지겠는걸.']],
+  [[57, '유리병 더미는 내가 정리할게. 편지 담을 거니까.'], [58, '빵 부스러기는 넣지 말아 줘…', 0]],
+  [[58, '초승달 벤치에서 먹는 달빛 빵이 제일 맛있어.'], [56, '나도 한 입!']],
+  [[59, '이정표를 세웠어요. 이제 길 잃을 일 없겠죠.'], [60, '나는 날아다녀서 괜찮아!']],
+  [[60, '망원경으로 보면 바다 끝까지 보여!'], [61, '허허, 내 등대도 보이는가?']],
+  [[61, '뱃종 소리가 다시 울리는구먼.'], [59, '맑고 고운 소리예요.']],
+  [[57, '조개 우체통에 벌써 편지가 왔어.'], [60, '내가 보냈지롱!']],
+  [[56, '별빛 등대섬이 이렇게 반짝일 줄이야!'], [61, '모두 덕분일세. 고맙네!']],
+];
+if (CH10_ON) {
+  AREAS.splice(AREAS.findIndex(a => a.k === 'plaza'), 0, ...AREAS10);
+  STREET[10] = STREET10; STREET_TALK[10] = STREET_TALK10;
+  CH_GATE[10] = 'bathhouse'; CH_NAME[10] = '별빛 등대섬'; CHS.push(10); VILLAGES[1].chs.push(10);
+}
 const XMAS_STORIES = {
   xmas: {
     scene: 'xmas_cake', resident: 'rabbit', title: '광장의 크리스마스 케이크', reward: { x: [3] },
@@ -998,7 +1072,7 @@ const DRAW_ICON = () => (WHEEL && WHEEL.draw && WHEEL.draw[0] !== '@' ? `<img sr
 const drawPrice = () => Math.round(30 + 6 * (S ? S.level : 1));
 const DRAW = [['e', 20, 40], ['e', 50, 17], ['e', 100, 5], ['cut', 1, 8], ['up', 1, 8], ['bag', 1, 7], ['bag', 2, 4], ['bag', 3, 1], ['s', 2, 8], ['s', 5, 2], ['box', 1, 8], ['box', 2, 2]];
 const coinsOf = od => Math.round(od.coins * (1 + 0.1 * D('sign') + (done('station') ? 0.2 : 0) + (done('maple') ? 0.2 : 0) + (done('cablecar') ? 0.2 : 0) + (done('yacht') ? 0.05 : 0) + (done('bathhouse') ? 0.05 : 0)));
-const xpOf = od => Math.round(od.xp * (1 + 0.1 * D('awning') + (done('book') ? 0.2 : 0) + (done('library') ? 0.2 : 0) + (done('musichall') ? 0.2 : 0) + (done('ferry') ? 0.05 : 0)));
+const xpOf = od => Math.round(od.xp * (1 + 0.1 * D('awning') + (done('book') ? 0.2 : 0) + (done('library') ? 0.2 : 0) + (done('musichall') ? 0.2 : 0) + (done('ferry') ? 0.05 : 0) + (done('lighthouse') ? 0.05 : 0)));
 const starsOf = od => od.req.reduce((s, r) => s + (r.l <= 3 ? 1 : r.l <= 5 ? 2 : r.l <= 7 ? 3 : 4), 0) + (done('park') ? 1 : 0) + (done('dock') ? 1 : 0) + (done('skate') ? 1 : 0);
 const stOpen = (ch, j) => { const g = stGapOf(ch, j); if (g < 0) return true; const A = chLots(ch)[g]; return !!A && areaOpen(AREAS.indexOf(A)); };
 const chLots = ch => AREAS.filter(A => !A.event && (A.ch || 1) === ch);
@@ -1236,8 +1310,8 @@ const BAG_DESC = ['', '작은 보따리 안에 이것저것 들어 있어요.', 
 const PASS_ID = () => { const d = new Date(); return 'xmas' + (d.getMonth() === 0 ? d.getFullYear() - 1 : d.getFullYear()); };
 const PASS_LV = 20, PASS_STEP = 150, PASS_GOLD = 500;
 const SKINS = {
-  bear_tree: { a: 0, face: 56, name: '트리 옷', how: '크리스마스 시즌 패스 황금 줄 20단계' },
-  rabbit_santa: { a: 1, face: 57, name: '산타 옷', how: '크리스마스 시즌 패스 기본 줄 10단계' },
+  bear_tree: { a: 0, face: 64, name: '트리 옷', how: '크리스마스 시즌 패스 황금 줄 20단계' },
+  rabbit_santa: { a: 1, face: 65, name: '산타 옷', how: '크리스마스 시즌 패스 기본 줄 10단계' },
 };
 const PASS_MIS = {
   merges: { name: n => `재료 ${n}번 합치기`, g: [30, 50, 80] },
@@ -1338,7 +1412,7 @@ function openWardrobe() {
 function renderPassBtn() {
   const b = $('.mc-passb'); if (!b || !S) return;
   const on = evOn() && !S.onEv; b.style.display = on ? '' : 'none';
-  if (on && !b._ic) { b._ic = 1; b.querySelector('i').innerHTML = iconAnimal(56); }
+  if (on && !b._ic) { b._ic = 1; b.querySelector('i').innerHTML = iconAnimal(64); }
   if (on) b.querySelector('.dot').style.display = passReady() ? '' : 'none';
   $('.tw-pass')?.classList.toggle('new', evOn() && passReady());
 }
@@ -2451,7 +2525,7 @@ html,body{margin:0;height:100%;background:transparent!important;overflow:hidden}
 .tw-next.done{justify-content:center;cursor:default;background:#ffe9ef}
 .mc-town:not(.lst) .tw-list{display:none}
 .tw-st{position:absolute;padding:0;margin:0;border:0;background:none;cursor:pointer;z-index:2}
-.tw-st img{width:100%;height:100%;object-fit:contain;object-position:bottom;display:block;pointer-events:none;filter:drop-shadow(0 4px 0 rgba(91,58,50,.18))}
+.tw-st img{width:100%;height:100%;object-fit:contain;object-position:bottom;display:block;pointer-events:none}
 .tw-st.lk img{filter:grayscale(.6) brightness(.9);opacity:.75}
 .tw-st.empty .pl{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:34px;height:34px;border:2.5px dashed #5b3a32;border-radius:50%;background:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;font-size:22px;color:#5b3a32}
 .tw-st.can .bdg{scale:max(.75,min(1,var(--u)*.8));transform-origin:50% 100%;position:absolute;left:50%;top:-6px;transform:translate(-50%,-100%);display:flex;align-items:center;gap:1px;background:#fff;border:2.5px solid #5b3a32;border-radius:99px;padding:0 7px;font-size:13px;box-shadow:0 2px 0 #5b3a32;white-space:nowrap}
@@ -4243,7 +4317,7 @@ function openTown() {
       const vi = +a[1], V = VILLAGES[vi]; stPop = null; v.querySelector('.tw-season')?.remove();
       if (vi === curVillage()) { pastView = -1; townCh = [...V.chs].reverse().find(chOpen) || V.chs[0]; renderTown(true); }
     }
-    else if (a === 'nextv') toast('별빛 등대섬은 아직 준비 중이에요. 다음 스테이지를 기대해 주세요!');
+    else if (a === 'nextv') toast('바다 건너 첫 번째 나라는 아직 준비 중이에요. 다음 스테이지를 기대해 주세요!');
     else if (a === 'st') { const j = +b.dataset.j; if (stPop === j) { stPop = null; b.closest('.tw-street').querySelector('.tw-pop')?.remove(); } else { jelly(b, .35, 300); showStPop(j); } }
     else if (a === 'stup') stUpgrade(+b.dataset.j);
     else if (a === 'list') { v.classList.toggle('lst'); v.querySelector('.tw-lst')?.classList.toggle('on', v.classList.contains('lst')); }
@@ -4294,7 +4368,7 @@ function renderTown(first) {
   {
     const vi = Math.max(0, villageOf(townCh)), vOpen = pastView >= 0 ? [pastView, curVillage()] : [curVillage()];
     const vchs = VILLAGES[vi].chs.filter(chOpen);
-    const row1 = pastView >= 0 || done('yacht') ? `<div class="tw-chs tw-vil">${vOpen.map(i => `<button class="mc-tab ${vi === i ? 'on' : ''}" data-tw="v${i}">${VILLAGES[i].name}</button>`).join('')}${done('bathhouse') ? '<button class="mc-tab dis" data-tw="nextv">별빛 등대섬</button>' : ''}</div>` : '';
+    const row1 = pastView >= 0 || done('yacht') ? `<div class="tw-chs tw-vil">${vOpen.map(i => `<button class="mc-tab ${vi === i ? 'on' : ''}" data-tw="v${i}">${VILLAGES[i].name}</button>`).join('')}${done(CH10_ON ? 'lighthouse' : 'bathhouse') ? '<button class="mc-tab dis" data-tw="nextv">첫 번째 나라</button>' : ''}</div>` : '';
     const row2 = vchs.length > 1 ? `<div class="tw-chs ${vchs.length > 2 ? 'c3' : ''}">${vchs.map(c => `<button class="mc-tab ${townCh === c ? 'on' : ''}" data-tw="ch${c}">${vchs.length > 2 ? `${c}장` : `${c}장 ${CH_NAME[c]}`}</button>`).join('')}</div>`
       : `<div class="tw-chs"><span class="tw-chn">${vi === 0 && chs.length === 1 ? '구름언덕 마을' : `${vchs[0]}장 ${CH_NAME[vchs[0]]}`}</span></div>`;
     v.querySelector('.tw-ti').innerHTML = row1 + row2;
@@ -4333,7 +4407,7 @@ function renderTown(first) {
     seq.push({ t: 'lot', i, A, open, svg: t.svg, wf: lw * kf, hf: lh * kf, up: (t.ground - ly) * kf, w: lw * kf + .04 });
     if (!A.event) addGap(lots.indexOf(A) + 1);
   });
-  const c2 = townCh === 2, c3 = townCh === 3, c4 = townCh === 4, c5 = townCh >= 5, c6 = townCh === 6, c7 = townCh === 7, c8 = townCh === 8, c9 = townCh === 9, nx0 = nextTask(townCh);
+  const c2 = townCh === 2, c3 = townCh === 3, c4 = townCh === 4, c5 = townCh >= 5, c6 = townCh === 6, c7 = townCh === 7, c8 = townCh === 8, c9 = townCh === 9, c10 = townCh === 10, nx0 = nextTask(townCh);
   const rnd = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7 + townCh * 74.7) * 43758.5453; return x - Math.floor(x); };
   // ---- stops: big shops alternating left/right, one winding road passing every door
   const lotsSeq = seq.filter(o => o.t === 'lot'), props = seq.filter(o => o.t === 'st');
@@ -4390,12 +4464,12 @@ function renderTown(first) {
       return;
     }
     if (s.last || k === n - 1) { cur.push({ p: d, t: [0, -1] }); return; }
-    // 장마다 길 모양을 조금씩 다르게: 5장 잔물결 / 6장 크게 굽는 S자 / 7장 가게 반대쪽으로 휘는 길 / 8장 가게 쪽으로 붙는 지그재그 / 9장 아래에서 비스듬히 올라가는 가지
+    // 장마다 길 모양을 조금씩 다르게: 5장 잔물결 / 6장 크게 굽는 S자 / 7장 가게 반대쪽으로 휘는 길 / 8장 가게 쪽으로 붙는 지그재그 / 9장 아래에서 비스듬히 올라가는 가지 / 10장 한쪽으로 크게 도는 활 모양
     const side = s.c >= .5 ? 1 : -1;
-    const sx = cw * (c9 ? .5 + .04 * Math.sin(k * 1.3 + 2) : c8 ? .5 + side * .07 : c7 ? .5 - side * .09 : c6 ? .5 + .11 * Math.sin(k * 1.05 + 2.4) : .5 + .06 * Math.sin(k * 1.7 + .6));
-    const sy = d[1] + (c9 ? .16 * Ub : 0);
+    const sx = cw * (c10 ? .5 + .13 * Math.sin(k * Math.PI / Math.max(1, n - 1)) * (k % 2 ? 1 : .55) : c9 ? .5 + .04 * Math.sin(k * 1.3 + 2) : c8 ? .5 + side * .07 : c7 ? .5 - side * .09 : c6 ? .5 + .11 * Math.sin(k * 1.05 + 2.4) : .5 + .06 * Math.sin(k * 1.7 + .6));
+    const sy = d[1] + (c9 ? .16 * Ub : c10 ? .07 * Ub : 0);
     cur.push({ p: [sx, sy], t: [0, -1] });
-    const sp = [{ p: [sx, sy], t: c9 ? [side, -.25] : [side, 0] }, { p: d, t: c9 ? [side * .5, -1] : [side, 0] }]; sp.spur = true; nodes.splice(nodes.length - 1, 0, sp);
+    const sp = [{ p: [sx, sy], t: c9 ? [side, -.25] : c10 ? [side * .6, -.6] : [side, 0] }, { p: d, t: c9 ? [side * .5, -1] : c10 ? [side, -.3] : [side, 0] }]; sp.spur = true; nodes.splice(nodes.length - 1, 0, sp);
   });
   else stops.forEach((s, k) => {
     const cur = nodes[nodes.length - 1], d = doors[k];
@@ -4451,8 +4525,8 @@ function renderTown(first) {
   }
   const spPts = allPts.length ? allPts : [[cw / 2, HT], [cw / 2, 0]];
   let pads = '';
-  const DK = c9 ? 'd9' : c8 ? 'd8' : c7 ? 'd7' : c6 ? 'd6' : c5 ? 'd5' : c4 ? 'd4' : c3 ? 'd3' : c2 ? 'd2' : 'd1', DI = MAP[DK] || [], DD = (ST_DIM.map || {})[DK] || [];
-  const DH = c9 ? [.44, .4, .22, .24, .34, .36, .16, .08, .14, .12, .16, .1, .3, .14, .18, .18] : c8 ? [.42, .32, .18, .3, .3, .3, .12, .08, .1, .12, .16, .2, .24, .12, .14, .1] : c7 ? [.44, .32, .3, .18, .3, .34, .12, .08, .1, .1, .14, .2, .14, .1, .1, .08] : c6 ? [.44, .36, .32, .22, .3, .26, .12, .14, .12, .1, .12, .1, .12, .08, .08, .1] : c5 ? [.44, .32, .42, .16, .14, .1, .08, .1, .16, .1, .1, .14, .16, .1, .12, .14] : c4 ? [.44, .3, .42, .16, .2, .1, .14, .1, .12, .12, .1, .1, .12, .1, .12, .12] : c3 ? [.42, .42, .46, .38, .2, .18, .1, .18, .12, .14, .12, .14, .22, .14, .16, .14] : c2 ? [.4, .32, .24, .1, .14, .1, .18, .18, .2, .16, .15, .16, .22, .1, .1, .42] : [.5, .4, .5, .2, .16, .16, .13, .12, .1, .1, .14, .13, .13, .12, .1, .13];
+  const DK = c10 ? 'd10' : c9 ? 'd9' : c8 ? 'd8' : c7 ? 'd7' : c6 ? 'd6' : c5 ? 'd5' : c4 ? 'd4' : c3 ? 'd3' : c2 ? 'd2' : 'd1', DI = MAP[DK] || [], DD = (ST_DIM.map || {})[DK] || [];
+  const DH = c10 ? [.44, .4, .26, .2, .36, .42, .16, .08, .14, .12, .16, .14, .3, .14, .2, .18] : c9 ? [.44, .4, .22, .24, .34, .36, .16, .08, .14, .12, .16, .1, .3, .14, .18, .18] : c8 ? [.42, .32, .18, .3, .3, .3, .12, .08, .1, .12, .16, .2, .24, .12, .14, .1] : c7 ? [.44, .32, .3, .18, .3, .34, .12, .08, .1, .1, .14, .2, .14, .1, .1, .08] : c6 ? [.44, .36, .32, .22, .3, .26, .12, .14, .12, .1, .12, .1, .12, .08, .08, .1] : c5 ? [.44, .32, .42, .16, .14, .1, .08, .1, .16, .1, .1, .14, .16, .1, .12, .14] : c4 ? [.44, .3, .42, .16, .2, .1, .14, .1, .12, .12, .1, .1, .12, .1, .12, .12] : c3 ? [.42, .42, .46, .38, .2, .18, .1, .18, .12, .14, .12, .14, .22, .14, .16, .14] : c2 ? [.4, .32, .24, .1, .14, .1, .18, .18, .2, .16, .15, .16, .22, .1, .1, .42] : [.5, .4, .5, .2, .16, .16, .13, .12, .1, .1, .14, .13, .13, .12, .1, .13];
   const imgObj = (src, dm, hf, cx, by, u, chk) => {
     if (!src || !dm) return false;
     const hh = hf * u, ww = dm[0] / dm[1] * hh;
@@ -4540,16 +4614,16 @@ function renderTown(first) {
     stPos[j] = { x, y: y - hh };
   });
   // backdrop + nature
-  const TB = c9 ? 'top9' : c8 ? 'top8' : c7 ? 'top7' : c6 ? 'top6' : c5 ? 'top5' : c4 ? 'top4' : c3 ? 'top3' : c2 ? 'top2' : 'top1';
+  const TB = c10 ? 'top10' : c9 ? 'top9' : c8 ? 'top8' : c7 ? 'top7' : c6 ? 'top6' : c5 ? 'top5' : c4 ? 'top4' : c3 ? 'top3' : c2 ? 'top2' : 'top1';
   const seamY = Y[L - 1] - .12 * U[L - 1], topH = seamY + (c2 ? .02 : .03) * U[L - 1];
-  const SEAM = c9 ? [6, 3, 13, 7, 2, 6, 15, 3, 13, 7, 2, 14] : c8 ? [2, 13, 9, 15, 12, 2, 10, 13, 14, 9, 15, 12] : c7 ? [3, 4, 12, 13, 5, 3, 10, 4, 14, 13, 5, 12] : c6 ? [6, 9, 12, 7, 10, 13, 11, 15, 14, 9, 12, 6] : c5 ? [3, 8, 11, 5, 13, 3, 6, 8, 11, 4, 13, 5] : c4 ? [3, 5, 0, 1, 5, 3, 1, 5, 0, 3, 5, 1] : c3 ? [4, 1, 2, 0, 5, 2, 4, 3, 1, 2, 0, 5] : c2 ? [2, 8, 6, 7, 2, 9, 4, 8, 11, 6, 7, 2] : [3, 6, 1, 4, 6, 0, 5, 3, 6, 2, 4, 6];
+  const SEAM = c10 ? [3, 2, 13, 6, 2, 3, 7, 2, 13, 6, 3, 2] : c9 ? [6, 3, 13, 7, 2, 6, 15, 3, 13, 7, 2, 14] : c8 ? [2, 13, 9, 15, 12, 2, 10, 13, 14, 9, 15, 12] : c7 ? [3, 4, 12, 13, 5, 3, 10, 4, 14, 13, 5, 12] : c6 ? [6, 9, 12, 7, 10, 13, 11, 15, 14, 9, 12, 6] : c5 ? [3, 8, 11, 5, 13, 3, 6, 8, 11, 4, 13, 5] : c4 ? [3, 5, 0, 1, 5, 3, 1, 5, 0, 3, 5, 1] : c3 ? [4, 1, 2, 0, 5, 2, 4, 3, 1, 2, 0, 5] : c2 ? [2, 8, 6, 7, 2, 9, 4, 8, 11, 6, 7, 2] : [3, 6, 1, 4, 6, 0, 5, 3, 6, 2, 4, 6];
   if (c2) for (let k = 0; k < 4; k++) deco(3, (k + .3 + rnd(k, 9) * .4) * cw / 4, topH * (.9 + rnd(k, 3) * .05), U[L - 1] * .8);
   const nS = Math.ceil(cw / (.3 * U[L - 1])) + 1;
   for (let k = 0; k < nS; k++) deco(SEAM[k % SEAM.length], (k + rnd(k, 1) * .4 - .2) * cw / (nS - 1), seamY + (.02 + rnd(k, 2) * .05) * U[L - 1], U[L - 1] * .85);
-  const TREES = c9 ? [0, 1, 3, 1, 0, 3] : c8 ? [0, 1, 3, 0, 1] : c7 ? [0, 1, 2, 0, 1] : c6 ? [0, 1, 2, 0, 3] : c5 ? [0, 2, 1, 0, 2] : c4 ? [0, 2, 1, 0, 2] : c3 ? [0, 2, 1, 3, 2] : c2 ? [0, 15, 1, 15, 0] : [0, 2, 1, 0, 2], SMALL = c9 ? [2, 7, 8, 9, 10, 11, 12, 13, 14, 15, 3, 9] : c8 ? [2, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] : c7 ? [3, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] : c6 ? [4, 5, 8, 9, 10, 11, 12, 13, 14, 15] : c5 ? [3, 4, 5, 7, 9, 10, 11, 12, 13, 14] : c4 ? [3, 4, 6, 7, 9, 10, 12, 13, 14, 5] : c3 ? [7, 11, 9, 14, 5, 10, 13, 6, 8, 12] : c2 ? [8, 9, 13, 12, 6, 7, 4, 14, 2] : [3, 9, 15, 4, 10, 5, 8, 14, 7, 11, 13];
+  const TREES = c10 ? [0, 1, 3, 1, 0, 3] : c9 ? [0, 1, 3, 1, 0, 3] : c8 ? [0, 1, 3, 0, 1] : c7 ? [0, 1, 2, 0, 1] : c6 ? [0, 1, 2, 0, 3] : c5 ? [0, 2, 1, 0, 2] : c4 ? [0, 2, 1, 0, 2] : c3 ? [0, 2, 1, 3, 2] : c2 ? [0, 15, 1, 15, 0] : [0, 2, 1, 0, 2], SMALL = c10 ? [2, 7, 8, 9, 10, 11, 12, 13, 14, 15, 3, 9] : c9 ? [2, 7, 8, 9, 10, 11, 12, 13, 14, 15, 3, 9] : c8 ? [2, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] : c7 ? [3, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] : c6 ? [4, 5, 8, 9, 10, 11, 12, 13, 14, 15] : c5 ? [3, 4, 5, 7, 9, 10, 11, 12, 13, 14] : c4 ? [3, 4, 6, 7, 9, 10, 12, 13, 14, 5] : c3 ? [7, 11, 9, 14, 5, 10, 13, 6, 8, 12] : c2 ? [8, 9, 13, 12, 6, 7, 4, 14, 2] : [3, 9, 15, 4, 10, 5, 8, 14, 7, 11, 13];
   let nt = 0, ns = 0;
-  const NT = c8 || c9 ? 8 : 6, NSM = c8 || c9 ? 22 : 12;
-  for (let k = 0; k < (c8 || c9 ? 160 : 70); k++) {
+  const NT = c8 || c9 || c10 ? 8 : 6, NSM = c8 || c9 || c10 ? 22 : 12;
+  for (let k = 0; k < (c8 || c9 || c10 ? 160 : 70); k++) {
     const y = seamY + .25 * U[L - 1] + rnd(k, 11) * (HT - seamY - .25 * U[L - 1]), u = uAt(y);
     const edge = rnd(k, 12) < .55, x = edge ? (rnd(k, 13) < .5 ? rnd(k, 14) * .14 * cw : cw - rnd(k, 14) * .14 * cw) : rnd(k, 15) * cw;
     if (edge && nt < NT) { if (deco(TREES[nt % TREES.length], x, y, u, true)) nt++; }
@@ -4559,7 +4633,7 @@ function renderTown(first) {
     const lo = lotsSeq.find(o => o.A.k === 'shellbun'), c = lo && centers[lo.i];
     if (c) [[3, -.16, -.74], [12, -.68, -.565], [10, -.445, -.9], [15, -.73, -.92]].forEach(([d, dx, dy]) => deco(d, c.cx + dx * c.u, c.base + dy * c.u, c.u, true));
   }
-  if (c8 || c9) { // 빈 땅 메우기: 격자로 훑어서 주변이 빈 곳에 소품(아주 넓게 빈 곳엔 큰 바위·산호)
+  if (c8 || c9 || c10) { // 빈 땅 메우기: 격자로 훑어서 주변이 빈 곳에 소품(아주 넓게 빈 곳엔 큰 바위·산호)
     const g0 = .45 * Ub;
     let q = 0;
     for (let pass = 0; pass < 2; pass++) for (let gy = seamY + .35 * U[L - 1]; gy < HT - .05 * Ub; gy += g0 * .8) for (let gx = g0 * .5; gx < cw - g0 * .3; gx += g0) {
@@ -4571,15 +4645,16 @@ function renderTown(first) {
     }
   }
 
-  const tg = .9 * Ub, tc = .36 * Ub, td = .5 * Ub;
+  const tg = (c10 ? 1.35 : .9) * Ub, tc = .36 * Ub, td = .5 * Ub;
   const rdO = paths.map(p => `<path d="${p.d}" stroke="#5b3a32" stroke-width="${(p.w + 6).toFixed(1)}"/>`).join('') + paths.map(p => `<path d="${p.d}" stroke="#f7e6cf" stroke-width="${(p.w + 1).toFixed(1)}"/>`).join('');
   const rdF = paths.map(p => `<path d="${p.d}" stroke="url(#tw-pc)" stroke-width="${(p.w - 3).toFixed(1)}"/>`).join('');
   const ground = `<svg class="tw-ground" width="${cw}" height="${HT.toFixed(0)}" viewBox="0 0 ${cw} ${HT.toFixed(0)}" xmlns="http://www.w3.org/2000/svg"><defs>
-    <pattern id="tw-pg" patternUnits="userSpaceOnUse" width="${tg.toFixed(1)}" height="${tg.toFixed(1)}"><image href="${(c9 && MAP.grass9) || (c8 && MAP.grass8) || (c7 && MAP.grass7) || (c6 && MAP.grass6) || (c5 && MAP.grass5) || (c4 && MAP.grass4) || (c3 && MAP.grass3) || MAP.grass}" width="${tg.toFixed(1)}" height="${tg.toFixed(1)}"/></pattern>
+    <pattern id="tw-pg" patternUnits="userSpaceOnUse" width="${tg.toFixed(1)}" height="${tg.toFixed(1)}"><image href="${(c10 && MAP.grass10) || (c9 && MAP.grass9) || (c8 && MAP.grass8) || (c7 && MAP.grass7) || (c6 && MAP.grass6) || (c5 && MAP.grass5) || (c4 && MAP.grass4) || (c3 && MAP.grass3) || MAP.grass}" width="${tg.toFixed(1)}" height="${tg.toFixed(1)}"/></pattern>
     <pattern id="tw-pc" patternUnits="userSpaceOnUse" width="${tc.toFixed(1)}" height="${tc.toFixed(1)}"><image href="${MAP.cobble}" width="${tc.toFixed(1)}" height="${tc.toFixed(1)}"/></pattern>
     <pattern id="tw-pw" patternUnits="userSpaceOnUse" width="${(.5 * Ub).toFixed(1)}" height="${(.5 * Ub).toFixed(1)}"><image href="${MAP.water}" width="${(.5 * Ub).toFixed(1)}" height="${(.5 * Ub).toFixed(1)}"/></pattern>
     <pattern id="tw-pd" patternUnits="userSpaceOnUse" width="${td.toFixed(1)}" height="${td.toFixed(1)}"><image href="${MAP.dirt}" width="${td.toFixed(1)}" height="${td.toFixed(1)}"/></pattern></defs>
-    <rect width="100%" height="100%" fill="url(#tw-pg)"/></svg><canvas class="tw-road" style="width:${cw}px;height:${HT.toFixed(0)}px"></canvas><svg class="tw-ground tw-pads" width="${cw}" height="${HT.toFixed(0)}" viewBox="0 0 ${cw} ${HT.toFixed(0)}" xmlns="http://www.w3.org/2000/svg">${pads}</svg>`;
+    ${c10 ? `<linearGradient id="tw-fd" gradientUnits="userSpaceOnUse" x1="0" y1="${topH.toFixed(1)}" x2="0" y2="${(topH + 1.5 * Ub).toFixed(1)}"><stop offset="0" stop-color="#edd1db"/><stop offset="1" stop-color="#edd1db" stop-opacity="0"/></linearGradient>` : ''}
+    <rect width="100%" height="100%" fill="url(#tw-pg)"/>${c10 ? `<rect width="100%" height="${(topH + 1.5 * Ub).toFixed(1)}" fill="url(#tw-fd)"/>` : ''}</svg><canvas class="tw-road" style="width:${cw}px;height:${HT.toFixed(0)}px"></canvas><svg class="tw-ground tw-pads" width="${cw}" height="${HT.toFixed(0)}" viewBox="0 0 ${cw} ${HT.toFixed(0)}" xmlns="http://www.w3.org/2000/svg">${pads}</svg>`;
   const top = `<div class="tw-top" style="height:${topH.toFixed(1)}px;background-image:url(${MAP[TB]});background-size:auto ${topH.toFixed(1)}px"></div>`;
   st.style.width = cw + 'px'; st.style.height = HT.toFixed(0) + 'px';
   st.style.backgroundImage = 'none';
@@ -4606,7 +4681,7 @@ function renderTown(first) {
     else { old.forEach(e => e.remove()); ibox.prepend(...nw); }
   } else {
     st.innerHTML = ground + top + `<div class="tw-items">${itemsHtml}</div>`;
-    drawRoad(st.querySelector('.tw-road'), paths, cw, HT, PW * .35, c5 ? tc * 1.2 : tc, c5 && !c6 && !c7 && !c8 && !c9 ? plankTex() : null);
+    drawRoad(st.querySelector('.tw-road'), paths, cw, HT, PW * .35, c5 ? tc * 1.2 : tc, c5 && !c6 && !c7 && !c8 && !c9 && !c10 ? plankTex() : null);
     st._sig = sig; ibox = st.querySelector('.tw-items');
     lanes.forEach((l, r) => { l.r = r; l.box = ibox; l.kinds = []; });
     kinds.slice(0, nA).forEach((ix, n) => lanes[n % lanes.length].kinds.push(ix));
@@ -5642,8 +5717,96 @@ if (CH9_ON) {
   MAIN_SCENES.push(['ch9_start', '노을 온천 도착'], ['yuzu', '노을 속 바위섬'], ['bathhouse', '목욕탕 타일의 글씨']);
   Object.assign(STORY_CG, { ch9_start: 'ev23', yuzu: 'ev24', bathhouse: 'ev25' });
 }
+// 이어지는 이야기: 처음 볼 때는 다음 이야기까지 이어서 보여 줌(앨범에서 다시 볼 때는 고른 것만)
+const STORY_NEXT = {};
+Object.assign(STORY, {
+  ch10_start: [
+    [49, '별빛 등대섬 도착! 여기가 바다 끝이야. 돌아갈 땐 언제든 불러!'],
+    [0, '어? 등대에 불이 꺼져 있어.', 0],
+    [61, '허허, 어서 오게. 나는 등대지기 북실일세.'],
+    [61, '등불이 꺼진 지 오래됐다네. 그 뒤로 둥근 바위섬이 길을 잃고 바다를 떠돌고 있지.', 0],
+    [1, '바위섬이 길을 잃었다고?', 0],
+    [61, '섬 가게들이 다시 열려야 등대도 고칠 수 있다네. 별사탕 가게부터 부탁하네!'],
+  ],
+  starcandy: [
+    [56, '방긋 별사탕 가게 다시 열었어! 별사탕 하나 먹어 봐!'],
+    [56, '아침마다 가게 앞에 분홍 조개가 하나씩 놓여 있었어.'],
+    [56, '북실 할아버지가 그러는데, 바위섬이 고마운 이웃한테 두고 가는 선물이래.', 0],
+    [1, '그럼 사라진 조개들도 전부 선물이었구나!'],
+    [57, '유리병 편지 가게를 열어 주면 재미있는 걸 알려 줄게.'],
+  ],
+  bottle: [
+    [57, '모카 유리병 편지 가게 다시 열었어! 편지를 병에 담아 바다에 띄워 줄게.'],
+    [0, '이 분홍 조개 초대장, 혹시 여기서 보낸 거야?'],
+    [57, '맞아! 조개 봉인도 내가 붙였는걸.'],
+    [57, '부탁한 손님은 꿀단지 그림 가방을 멘 할머니였어.', 0],
+    [0, '꿀단 할머니?! 초대장을 할머니가 보내셨다고?', 0],
+    [1, '그런데 글씨는 할머니 글씨가 아니었잖아.', 0],
+    [58, '달빛 빵집을 열어 주면 나도 아는 걸 말해 줄게.'],
+  ],
+  moonbread: [
+    [58, '사하 달빛 빵집 다시 열었어! 갓 구운 달빛 빵이야.'],
+    [58, '그 할머니, 여기서 달빛 빵 레시피를 적어 가셨어.', 0],
+    [0, '수첩에 등대섬 레시피가 한 줄 생겼어!'],
+    [58, '초대장 글씨는 늘 같이 다니는 친구가 대신 써 줬대. 할머니는 파도에 흔들려서 글씨를 못 쓰신다나.', 0],
+    [59, '지도 가게를 열어 주시면 할머니가 어디로 가시는지 알려 드릴게요.'],
+  ],
+  compass: [
+    [59, '비단 나침반 지도 가게, 다시 문 열었어요.'],
+    [59, '할머니는 먼 나라 지도를 잔뜩 사 가셨어요.'],
+    [59, '"다음엔 바다 건너 첫 번째 나라란다." 하시면서요.', 0],
+    [1, '바다 건너 나라? 할머니는 어디까지 가시는 거야!'],
+    [60, '천문대를 열어 주면 망원경으로 바위섬을 찾아 줄게!'],
+  ],
+  observatory: [
+    [60, '호두 별 보는 천문대 다시 열었어! 망원경 한번 봐 봐!'],
+    [0, '저기 바위섬이야! 어? 섬 위에 누가 타고 있어!', 0],
+    [60, '밀짚모자 같은데… 너무 멀어서 잘 안 보여.', 0],
+    [60, '등대 불만 켜지면 바위섬이 길을 찾아서 올 거야.'],
+    [61, '이제 등대 차례일세. 부탁하네!'],
+  ],
+  lighthouse: [
+    [61, '별빛 등대에 다시 불이 들어왔네! 고맙네, 정말 고맙네…'],
+    [1, '빛이 바다 끝까지 뻗어 가!'],
+    [0, '저기 봐! 둥근 바위섬이 이쪽으로 오고 있어!'],
+    [61, '허허, 드디어 길을 찾았구먼.'],
+  ],
+  lighthouse_b: [
+    [63, '호호, 등대가 켜지니 이제야 길이 보이는구나.'],
+    [0, '바위섬이… 거북이었어?!', 0],
+    [29, '할머니~ 보고 싶었어~'],
+    [63, '우리 느릿이로구나. 나는 바다 할미 거북, 바다랑이란다.'],
+    [62, '손님이 웃으면 가게가 반짝인단다. 다들 잘 지냈니?'],
+    [0, '꿀단 할머니!!'],
+    [62, '초대장은 내가 부탁했단다. 글씨는 바다랑이 대신 써 줬지. 등 위에서는 흔들려서 영 못 쓰겠더구나.'],
+    [63, '가는 곳마다 분홍 조개를 두고 온 것도 나란다. 고마운 이웃들한테 주는 선물이지.'],
+    [62, '수첩 좀 보자꾸나. …빈 페이지를 이웃들과 가득 채웠구나. 참 잘했다.'],
+  ],
+  lighthouse_c: [
+    [62, '이제 더 먼 곳의 레시피를 같이 찾으러 가지 않겠니?'],
+    [63, '내 등에 타렴. 바다 건너 첫 번째 나라까지 데려다주마.'],
+    [1, '갈래! 사장님도 같이 가자!'],
+    [61, '등대는 내가 밝히고 있겠네. 길 잃지 말고 다녀오게!'],
+    [0, '반짝 바닷가 친구들, 다녀올게! 수첩에 새 페이지를 채우러… 출발!'],
+  ],
+});
+Object.assign(TALK, {
+  quokka: ['방긋! 별사탕 하나 줄까?', '웃으면 별사탕이 더 달아져.', '분홍 별이 제일 인기야.', '오늘도 방긋방긋!'],
+  raccoon: ['편지 쓸래? 병은 내가 골라 줄게.', '코르크 마개는 꼭꼭 눌러야 해.', '바다가 답장을 가져올 때도 있어.', '조개 도장 찍어 줄까?'],
+  fennec: ['달빛 빵 나왔어, 따끈해.', '큰 귀로 빵 익는 소리를 들어.', '초승달 크루아상이 오늘의 추천이야.', '꿀 발라 먹으면 더 맛있어.'],
+  swan: ['어서 오세요, 지도 가게예요.', '나침반은 늘 등대 쪽을 가리켜요.', '지도는 살살 펴야 해요.', '먼 나라 지도도 있답니다.'],
+  flyingsquirrel: ['오늘 밤엔 별이 잘 보여!', '망원경 보고 갈래?', '나는 돔 꼭대기에서 날아 내려와!', '저 별자리 이름 알아?'],
+  walrus: ['허허, 등대는 내가 지키고 있다네.', '등불 기름은 아침마다 채우지.', '뱃종이 울리면 배가 들어오는 걸세.', '밤바다는 등대가 있어야 든든하지.'],
+});
+if (CH10_ON) {
+  Object.assign(SCENE_CH, { ch10_start: 10, lighthouse: 10, lighthouse_b: 10, lighthouse_c: 10 });
+  MAIN_SCENES.push(['ch10_start', '불 꺼진 등대'], ['lighthouse', '다시 켜진 등대'], ['lighthouse_b', '바다 할미 거북과 꿀단 할머니'], ['lighthouse_c', '거북 등에 타고 출발']);
+  Object.assign(STORY_CG, { ch10_start: 'ev26', lighthouse: 'ev27', lighthouse_b: 'ev28', lighthouse_c: 'ev29' });
+  Object.assign(STORY_NEXT, { lighthouse: 'lighthouse_b', lighthouse_b: 'lighthouse_c' });
+}
 for (const { scene } of Object.values(XMAS_STORIES)) STORY_CG[scene] = scene;
 function playStory(key, cb) {
+  { const nx = STORY_NEXT[key]; if (nx && STORY[nx] && !S.story.seen[nx]) { const c0 = cb; cb = () => playStory(nx, c0); } }
   const lines = STORY[key];
   const fin = () => { try { cb && cb(); } catch (_) { } };
   if (!lines || !S.settings.story) { S.story.seen[key] = true; fin(); return; }
@@ -5678,7 +5841,7 @@ function playLines(lines, cb, force, key) {
     const rows = chat.querySelectorAll('.st-row'); if (rows.length >= 2) rows[0].remove();
     const row = document.createElement('div');
     row.className = 'st-row ' + sd;
-    row.innerHTML = `<div class="st-face">${iconAnimal(a, happy !== 0)}<span class="st-name">${esc(ANIMALS[a].name)}</span></div><div class="st-bub">${esc(t)}</div>`;
+    row.innerHTML = `<div class="st-face">${iconAnimal(a, happy !== 0)}<span class="st-name">${esc((ANIMALS[a] || NPC[a]).name)}</span></div><div class="st-bub">${esc(t)}</div>`;
     chat.appendChild(row);
     row.animate([{ opacity: 0, transform: `translateX(${sd === 'l' ? -14 : 14}px)` }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.3,1.3,.5,1)' });
     jelly(row.querySelector('.st-face'), .5, 360);

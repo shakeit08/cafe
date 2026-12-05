@@ -327,6 +327,9 @@ ANIMALS.push({ key: 'jellyfish', name: '둥실', art: ANIMALS[0].art, ch2: 'jell
 ANIMALS.push({ key: 'capybara', name: '느긋', art: ANIMALS[0].art, ch2: 'footbath' }, { key: 'crane', name: '뚜루', art: ANIMALS[0].art, ch2: 'egg' },
   { key: 'chinchilla', name: '보송', art: ANIMALS[0].art, ch2: 'milk' }, { key: 'goat', name: '메메', art: ANIMALS[0].art, ch2: 'towel' },
   { key: 'panda', name: '만두', art: ANIMALS[0].art, ch2: 'yuzu' }, { key: 'mandarinduck', name: '노을', art: ANIMALS[0].art, ch2: 'bathhouse' });
+ANIMALS.push({ key: 'quokka', name: '방긋', art: ANIMALS[0].art, ch2: 'starcandy' }, { key: 'raccoon', name: '모카', art: ANIMALS[0].art, ch2: 'bottle' },
+  { key: 'fennec', name: '사하', art: ANIMALS[0].art, ch2: 'moonbread' }, { key: 'swan', name: '비단', art: ANIMALS[0].art, ch2: 'compass' },
+  { key: 'flyingsquirrel', name: '호두', art: ANIMALS[0].art, ch2: 'observatory' }, { key: 'walrus', name: '북실', art: ANIMALS[0].art, ch2: 'lighthouse' });
 
 const UI = {
   bolt: svg(po('M27 5 L45 5 L36 26 L50 26 L22 60 L28 37 L14 37 Z', '#ffd75a', 3.5) + p('M36 26 L50 26 L22 60 L28 37 Z', 'rgba(242,155,58,.55)') + e(31, 11, 3.2, 1.8, '#fff3b0') + po('M27 5 L45 5 L36 26 L50 26 L22 60 L28 37 L14 37 Z', 'none', 3.5)),
@@ -686,7 +689,7 @@ for (const [a, d] of Object.entries(PAINT_D || {})) {
   PAINT[a] = Object.assign({}, d, { behind: d.behind || [], fg: d.fg ? d.fg.map(f => Object.assign({}, f, { u: toUrl(f.u) })) : null, base: d.base.map(toUrl), cut: d.cut ? d.cut.map(c => Object.assign({}, c, { u: toUrl(c.u) })) : null, p: { 1: m(d.p[1]), 2: m(d.p[2]) }, K: d.W / 320 });
 }
 // 바닥 받침이 그려진 소품(5장~)은 따로 그림자를 깔지 않음
-for (const a of ['parasol', 'melon', 'shell', 'surf', 'castle', 'yacht', 'gelato', 'market', 'sail', 'museum', 'ferry', 'hpost', 'coconut', 'lei', 'mango', 'hammock', 'radio', 'raft', 'jelly', 'pearl', 'shellbun', 'moss', 'lantern', 'sub', 'footbath', 'egg', 'milk', 'towel', 'yuzu', 'bathhouse']) if (PAINT[a]) PAINT[a].noSh = true;
+for (const a of ['parasol', 'melon', 'shell', 'surf', 'castle', 'yacht', 'gelato', 'market', 'sail', 'museum', 'ferry', 'hpost', 'coconut', 'lei', 'mango', 'hammock', 'radio', 'raft', 'jelly', 'pearl', 'shellbun', 'moss', 'lantern', 'sub', 'footbath', 'egg', 'milk', 'towel', 'yuzu', 'bathhouse', 'starcandy', 'bottle', 'moonbread', 'compass', 'observatory', 'lighthouse']) if (PAINT[a]) PAINT[a].noSh = true;
 const CAFE_BOX = PAINT.cafe ? PAINT.cafe.box : null;
 const PAINT_DEFS = '<defs><filter id="cfDs" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#5b3a32" flood-opacity=".28"/></filter><filter id="cfBl" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="7"/></filter></defs>';
 function spotPos(area, k) {

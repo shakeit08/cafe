@@ -44,6 +44,10 @@ if os.environ.get('MC_EXT'):
     O['map'] = {k: deep(v, 'ch%s' % m.group(1) if (m := re.search(r'(\d+)$', k)) else 'town') for k, v in O['map'].items()}
     O['deb'] = deep(O['deb'], 'town')
     if 'wheel' in O: O['wheel'] = deep(O['wheel'], 'town')
+    # 이웃 얼굴(주문표·대화)도 플러그인에 넣지 않고 깃허브에서 불러옴 (플러그인 용량 줄이기)
+    if URLMODE:
+        for fk in ('animal', 'animalDot'):
+            if fk in O: O[fk] = deep(O[fk], 'town')
     # 안 쓰는 옛 마을 배경은 플러그인에서 뺌
     T1 = {k: ('' if isinstance(v, str) and len(v) > 200 else v) for k, v in T1.items()}
     T2 = {k: ('' if isinstance(v, str) and len(v) > 200 else v) for k, v in T2.items()}
