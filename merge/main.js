@@ -1102,7 +1102,7 @@ function newState() {
     board, rows: START_ROWS, chains: ['bakery', 'coffee'], orders: [],
     disc: Object.fromEntries(CHAIN_KEYS.map(c => [c, c === 'bakery' || c === 'coffee' ? [1] : []])),
     settings: { chatE: 3, sfx: 2, haptic: true, story: true, mhint: true, bgm: true, bgmV: .5 }, story: { intro: false, seen: {} }, giftDay: '', shop: { day: '', buys: 0 }, mail: { list: [], got: { [CH5_ENERGY_MAIL]: 1 }, am: '', pm: '' }, tut: { k: 0, t: 0 },
-    stats: { merges: 0, orders: 0, made: 0 }, pendingGens: [], pendingItems: [], gdisc: {}, chatBonus: 0, snow: 0, ev: null, onEv: false, evTab: false, coll: { xmasMenuUpdate: true }, pokes: { d: '', l: [] }, seenVer: '', street: {}, stBeat: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }, spin: { d: '' }, tools: { cut: 0, up: 0 }, tbuy: { d: '', cut: 0, up: 0 }, store: [], storeN: STORE_START, nextId: 1,
+    stats: { merges: 0, orders: 0, made: 0 }, pendingGens: [], pendingItems: [], gdisc: {}, chatBonus: 0, snow: 0, ev: null, onEv: false, evTab: false, coll: { xmasMenuUpdate: true }, pokes: { d: '', l: [] }, seenVer: '', street: {}, vdone: {}, stBeat: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }, spin: { d: '' }, tools: { cut: 0, up: 0 }, tbuy: { d: '', cut: 0, up: 0 }, store: [], storeN: STORE_START, nextId: 1,
     stars: 0, decor: Object.fromEntries(ALL_SPOTS.map(d => [d.k, 0])), areaDone: {},
   };
   while (st.orders.length < 3) st.orders.push(genOrder(st));
@@ -1187,6 +1187,7 @@ function sanitize(o) {
       m: Array.isArray(P.m) ? P.m.filter(x => x && PASS_MIS[x.t] && Number.isInteger(x.g) && Number.isInteger(x.p)).slice(0, 3).map(x => ({ t: x.t, g: x.g, p: x.p, got: !!x.got })) : [] };
   }
   if (o.street && typeof o.street === 'object') for (const ch of CHS) STREET[ch].forEach((_, j) => { const k = stKey(ch, j), v = o.street[k]; if (Number.isInteger(v) && v > 0) s.street[k] = Math.min(3, v); });
+  if (o.vdone && typeof o.vdone === 'object') for (const k in o.vdone) if (o.vdone[k] === true && VILLAGES[k]) s.vdone[k] = true;
   if (o.stBeat && typeof o.stBeat === 'object') for (const ch of CHS) if (Number.isInteger(o.stBeat[ch])) s.stBeat[ch] = o.stBeat[ch];
   if (o.pokes && typeof o.pokes.d === 'string' && Array.isArray(o.pokes.l)) s.pokes = { d: o.pokes.d, l: o.pokes.l.filter(k => typeof k === 'string') };
   if (o.story && typeof o.story === 'object') { s.story.intro = !!o.story.intro; if (o.story.seen && typeof o.story.seen === 'object') for (const k in STORY) if (o.story.seen[k]) s.story.seen[k] = true; }
@@ -3541,6 +3542,14 @@ function toast(html, opt = {}) {
   setTimeout(() => { t.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: 250 }).onfinish = () => t.remove(); }, opt.ms || 2600);
 }
 const NOTES = [
+  ['2.21.84', [
+    '반짝 바닷가 마을 10장 「별빛 등대섬」이 열렸어요! 노을 온천을 다 꾸미면 갈 수 있어요.',
+    '새 가게 6곳과 새 이웃 방긋·모카·사하·비단·호두·북실이 기다리고 있어요. 둥근 바위섬과 초대장의 비밀이 드디어 밝혀져요.',
+    '마지막 가게 별빛 등대를 완성하면 주문 경험치가 5% 늘어나요.',
+    '5~10장을 거리까지 모두 꾸미면 반짝 바닷가 마을 완성 카드와 선물을 받아요.',
+    '마을 화면의 거리 소품 아래 그림자를 없앴어요.',
+    ...(APP ? [] : ['이웃 얼굴 그림을 인터넷에서 불러오도록 바꿔서 플러그인 용량이 절반으로 줄었어요.']),
+  ]],
   ['2.21.82', [
     '반짝 바닷가 마을 9장 「노을 온천」이 열렸어요! 물빛 조개 동굴을 다 꾸미면 갈 수 있어요.',
     '새 가게 6곳과 새 이웃 느긋·뚜루·보송·메메·만두·노을이 기다리고 있어요. 둥근 바위섬과 초대장의 비밀에 한 걸음 더 가까워져요.',
@@ -4340,25 +4349,36 @@ function twZoomTo(z, cx, cy) {
   twZ = z; st.style.zoom = z === 1 ? '' : z; sc.style.overflowX = z > 1 ? 'auto' : '';
   sc.scrollLeft = px * z - cx; sc.scrollTop = py * z - cy;
 }
+// 마을 완성 카드 그림·문구
+const vcImg = vi => vi === 0 ? MAP.season : vi === 1 ? MAP.seaside : null;
+const vcSub = vi => vi === 0 ? '구름언덕부터 눈꽃 언덕까지 모두 꾸몄어요!' : vi === 1 ? '햇살 모래사장부터 별빛 등대섬까지 모두 꾸몄어요!' : `${VILLAGES[vi].name}을 모두 꾸몄어요!`;
 function showVillageCard(vi) {
   const V = VILLAGES[vi];
-  modal(`<button class="mc-xbtn" data-x aria-label="닫기">×</button><div class="tw-scard al-vcard"><div class="tw-simg">${vi === 0 && MAP.season ? `<img src="${MAP.season}" alt="" draggable="false">` : ''}</div>
-    <b class="tw-sti">${esc(V.name)}</b><div class="mc-sub">${vi === 0 ? '구름언덕부터 눈꽃 언덕까지 모두 꾸몄어요!' : `${esc(V.name)}을 모두 꾸몄어요!`}</div></div>`, m => m.querySelector('.mc-card').classList.add('al-vwrap'));
+  modal(`<button class="mc-xbtn" data-x aria-label="닫기">×</button><div class="tw-scard al-vcard"><div class="tw-simg">${vcImg(vi) ? `<img src="${vcImg(vi)}" alt="" draggable="false">` : ''}</div>
+    <b class="tw-sti">${esc(V.name)}</b><div class="mc-sub">${esc(vcSub(vi))}</div></div>`, m => m.querySelector('.mc-card').classList.add('al-vwrap'));
 }
 // 마을 거리까지 전부 꾸민 순간: 마을 카드 + 다음 마을로 떠나기
 function villageDone(vi) {
   const V = VILLAGES[vi], N = VILLAGES[vi + 1]; sfx('levelup');
   const boxR = drawGive('box', 3);
-  const m = modal(`<div class="tw-scard al-vcard"><div class="tw-simg">${vi === 0 && MAP.season ? `<img src="${MAP.season}" alt="" draggable="false">` : ''}</div>
-    <b class="tw-sti">${esc(V.name)} 완성!</b><div class="mc-sub">${vi === 0 ? '구름언덕부터 눈꽃 언덕까지 모두 꾸몄어요!' : `${esc(V.name)}을 모두 꾸몄어요!`}</div></div>
+  const m = modal(`<div class="tw-scard al-vcard"><div class="tw-simg">${vcImg(vi) ? `<img src="${vcImg(vi)}" alt="" draggable="false">` : ''}</div>
+    <b class="tw-sti">${esc(V.name)} 완성!</b><div class="mc-sub">${esc(vcSub(vi))}</div></div>
     <div class="cf-perk on"><i class="gi">${boxR.icon}</i><span>완성 선물 · <b>${esc(boxR.txt)}</b> · ${esc(boxR.sub)}</span></div>
-    <div class="acts"><button class="mc-btn pk" data-go>${esc(N.name)}로 떠나기</button></div>`, mm => mm.querySelector('.mc-card').classList.add('al-vwrap'), true);
-  m.querySelector('[data-go]').onclick = () => { m.remove(); pastView = -1; townCh = N.chs[0]; $('.mc-town .tw-season')?.remove(); if ($('.mc-town')) renderTown(true); };
+    <div class="acts"><button class="mc-btn pk" data-go>${N ? `${esc(N.name)}로 떠나기` : '최고예요!'}</button></div>`, mm => mm.querySelector('.mc-card').classList.add('al-vwrap'), true);
+  m.querySelector('[data-go]').onclick = () => { m.remove(); if (!N) return; pastView = -1; townCh = N.chs[0]; $('.mc-town .tw-season')?.remove(); if ($('.mc-town')) renderTown(true); };
+}
+// 마지막 마을(다음 마을이 아직 없음)을 가게·거리까지 전부 꾸몄으면 완성 카드를 한 번 띄움
+function lastVillageCheck() {
+  const vi = VILLAGES.length - 1; if (vi < 1 || S.vdone[vi] || curVillage() !== vi) return;
+  const chs = VILLAGES[vi].chs;
+  if (!chs.every(c => chOpen(c) && stFull(c)) || !AREAS.every(A => A.event || !chs.includes(A.ch || 1) || done(A.k))) return;
+  setTimeout(() => { if (S.vdone[vi] || $('.mc-story') || $('.mc-modal') || !$('.mc-town')) return; S.vdone[vi] = true; save(); villageDone(vi); }, 900);
 }
 const chOf = A => A.event ? (seasonDone() ? 5 : done('station') ? 2 : 1) : (A.ch || 1);
 let twSeen = false;
 function renderTown(first) {
   twSeen = true; setTimeout(() => { applyZoom(); renderPassBtn(); }, 0);
+  lastVillageCheck();
   setTimeout(mailBadge, 0);
   { const ck = 'ch' + townCh + '_start'; if (townCh > 1 && STORY[ck] && !S.story.seen[ck] && chOpen(townCh) && nextTask(townCh)) setTimeout(() => { if ($('.mc-story')) return; if (townCh === 5 && !S.story.seen.ch5_invite) playStory('ch5_invite', () => playStory(ck)); else playStory(ck); }, 350); }
   const v = $('.mc-town'); if (!v) return;
@@ -5408,8 +5428,8 @@ function openReplay() {
   let body = '', idx = '';
   VILLAGES.slice(0, cur + 1).forEach((V, vi) => {
     if (vi < cur) {
-      body += `<div class="al-sec" data-sec="v${vi}"><div class="tw-scard al-vc" data-vs="${vi}"><div class="tw-simg">${vi === 0 && MAP.season ? `<img src="${MAP.season}" alt="" draggable="false">` : ''}</div>
-        <b class="tw-sti">${esc(V.name)}</b><div class="mc-sub">${vi === 0 ? '구름언덕부터 눈꽃 언덕까지 모두 꾸몄어요!' : `${esc(V.name)}을 모두 꾸몄어요!`}</div>
+      body += `<div class="al-sec" data-sec="v${vi}"><div class="tw-scard al-vc" data-vs="${vi}"><div class="tw-simg">${vcImg(vi) ? `<img src="${vcImg(vi)}" alt="" draggable="false">` : ''}</div>
+        <b class="tw-sti">${esc(V.name)}</b><div class="mc-sub">${esc(vcSub(vi))}</div>
         <div class="al-vbt"><button class="mc-btn wh" data-vt="${vi}">마을 다시 둘러보기</button><button class="mc-btn pk" data-vs="${vi}">지나간 이야기 다시 보기</button></div></div></div>`;
       idx += `<button class="al-ix" data-ix="v${vi}">${esc(V.name)}</button>`;
     } else body += `<div class="al-sec al-vh"><h3 class="al-vn">${esc(V.name)}</h3></div>` + vChs(vi).map(chSec).join('');
