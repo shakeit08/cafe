@@ -1413,7 +1413,7 @@ function openWardrobe() {
 function renderPassBtn() {
   const b = $('.mc-passb'); if (!b || !S) return;
   const on = evOn() && !S.onEv; b.style.display = on ? '' : 'none';
-  if (on && !b._ic) { b._ic = 1; b.querySelector('i').innerHTML = iconAnimal(64); }
+  if (on && !b._ic) { b._ic = 1; b.querySelector('i').innerHTML = iconAnimal(SKINS.bear_tree.face); }
   if (on) b.querySelector('.dot').style.display = passReady() ? '' : 'none';
   $('.tw-pass')?.classList.toggle('new', evOn() && passReady());
 }
@@ -4263,7 +4263,7 @@ function openTown() {
   townCh = (AREAS[defaultArea()] && AREAS[defaultArea()].ch) || 1;
   v.innerHTML = `<div class="tw-hud"><div class="mc-pill tw-en" data-tw="shop"><span class="ic">${UI.bolt}</span><span class="v"></span><span class="pl">${ICO.plus}</span></div><div class="mc-pill tw-co" data-tw="shop"><span class="ic">${UI.coin}</span><span class="v"></span></div><div class="mc-sp"></div><div class="mc-pill cf-st"><span class="ic">${UI.star}</span><span class="v"></span>&nbsp;</div></div>
     <div class="tw-wrap"><div class="tw-scroll"><div class="tw-street"></div></div><div class="cf-ti tw-ti"></div>
-      <div class="tw-side l"><button class="tw-spin" data-tw="spin" title="오늘의 룰렛">${WHEEL ? `<img src="${WHEEL.btn}" alt="" draggable="false">` : '🎡'}<span class="dot"></span><span class="lb">룰렛</span></button><button class="tw-spin tw-draw" data-tw="draw" title="행운 뽑기">${DRAW_ICON()}<span class="lb">뽑기</span></button><button class="tw-spin tw-ward" data-tw="ward" title="옷장"><span class="wi">${WHEEL && WHEEL.ward ? `<img src="${WHEEL.ward}" alt="" draggable="false">` : iconAnimal(56)}</span><span class="lb">옷장</span></button>${evOn() ? `<button class="tw-spin tw-pass" data-tw="pass" title="시즌 패스">${iconAnimal(56)}<span class="dot"></span><span class="lb">패스</span></button>` : ''}</div>
+      <div class="tw-side l"><button class="tw-spin" data-tw="spin" title="오늘의 룰렛">${WHEEL ? `<img src="${WHEEL.btn}" alt="" draggable="false">` : '🎡'}<span class="dot"></span><span class="lb">룰렛</span></button><button class="tw-spin tw-draw" data-tw="draw" title="행운 뽑기">${DRAW_ICON()}<span class="lb">뽑기</span></button><button class="tw-spin tw-ward" data-tw="ward" title="옷장"><span class="wi">${WHEEL && WHEEL.ward ? `<img src="${WHEEL.ward}" alt="" draggable="false">` : iconAnimal(SKINS.bear_tree.face)}</span><span class="lb">옷장</span></button>${evOn() ? `<button class="tw-spin tw-pass" data-tw="pass" title="시즌 패스">${iconAnimal(SKINS.bear_tree.face)}<span class="dot"></span><span class="lb">패스</span></button>` : ''}</div>
       <div class="tw-side r"><button class="tw-spin tw-alb" data-tw="album" title="이야기 앨범">${ALBUM_ICON()}<span class="lb">앨범</span></button><button class="tw-spin tw-lst" data-tw="list" title="목록">${ICO.book}<span class="lb">목록</span></button></div>
       <button class="tw-spin tw-mail" data-tw="mail" title="우편함">${MAIL_ICON()}<span class="lb">우편함</span></button>
       <button class="tw-arr l" data-tw="arrL">‹</button><button class="tw-arr r" data-tw="arrR">›</button></div>
@@ -4970,11 +4970,13 @@ const pokeLine = key => {
 let walkRaf = 0;
 let twInput = performance.now();
 ['pointerdown', 'wheel', 'scroll', 'touchmove', 'keydown'].forEach(t => document.addEventListener(t, () => { twInput = performance.now(); }, { passive: true, capture: true }));
+// 마을에서 걷는 크기 보정(그림 틀에 비해 몸이 크게·작게 나온 이웃)
+const WALK_SC = { flyingsquirrel: .86, walrus: 1.15 };
 function startWalkers(lanes) {
   cancelAnimationFrame(walkRaf);
   const ws = [];
   lanes.forEach(ln => ln.kinds.forEach((ix, n) => {
-    const size = ln.U * .26, W = ln.x1 - ln.x0;
+    const size = ln.U * .26 * (WALK_SC[ANIMALS[ix].key] || 1), W = ln.x1 - ln.x0;
     const el = document.createElement('div');
     el.className = 'tw-w';
     el.style.cssText = `height:${size.toFixed(0)}px;top:${(ln.G + ln.U * .11 - size).toFixed(0)}px;z-index:${Math.round((ln.G + ln.U * .11) * 10)}`;
