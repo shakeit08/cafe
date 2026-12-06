@@ -3544,6 +3544,9 @@ function toast(html, opt = {}) {
   setTimeout(() => { t.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: 250 }).onfinish = () => t.remove(); }, opt.ms || 2600);
 }
 const NOTES = [
+  ['2.21.88', [
+    '커피 4단계 에스프레소와 5단계 아메리카노 그림이 새로 바뀌었어요.',
+  ]],
   ...(APP ? [['2.21.87', [
     '설정에 「이어하기」가 생겼어요. 코드를 만들어서 다른 기기에 입력하면 진행 상황을 그대로 이어서 할 수 있어요.',
     '코드는 7일 안에 한 번만 쓸 수 있어요.',
