@@ -11,7 +11,7 @@ mkdir -p $O/img && for f in $A/img/*.bin; do cp "$f" "$O/img/$(basename $f).webp
 python3 -I - "$VER" "$A/game.js" "$O" <<'PY'
 import sys, json, subprocess
 ver, gj, out = sys.argv[1], sys.argv[2], sys.argv[3]
-src = open(gj, encoding='utf-8').read()
+src = open(gj[:-7] + 'face.js', encoding='utf-8').read() + open(gj, encoding='utf-8').read()
 import re as _re
 src = _re.sub(r'(\.[0-9a-f]{10}\.bin)"', r'\1.webp"', src)
 N = 3; L = len(src); parts = []

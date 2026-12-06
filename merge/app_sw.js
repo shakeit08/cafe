@@ -1,6 +1,6 @@
 const CACHE_PREFIX = 'sweet-merge-cafe-';
 const V = CACHE_PREFIX + '__VER__';
-const FILES = ['./', './index.html', './game.js?v=__VER__', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
+const FILES = ['./', './index.html', './face.js?v=__VER__', './game.js?v=__VER__', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(cache => cache.addAll(
     FILES.map(path => new Request(new URL(path, self.registration.scope), { cache: 'reload' }))

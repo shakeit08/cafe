@@ -95,5 +95,11 @@ if os.environ.get('MC_EXT') and os.environ.get('MC_EXT_URL'):
     HEAD = ("const IMG_BASE = globalThis.__MC_IMG_BASE || 'https://raw.githubusercontent.com/shakeit08/risu-plugins/main/sweet_merge_cafe_img/f/';\n"
             "const __mcR = o => { if (typeof o === 'string') return o[0] === '~' ? IMG_BASE + o.slice(1) : o; if (Array.isArray(o)) return o.map(__mcR); if (o && typeof o === 'object') { for (const k in o) o[k] = __mcR(o[k]); } return o; };\n")
     J0 = J; J = lambda d: '__mcR(' + J0(d) + ')'
-s = HEAD + open('art.js').read().replace('__OVR__', J(O)).replace('__PAINT__', J(P)).replace('__TOWNBG__', J(T1)).replace('__TOWNBG2__', J(T2)).replace('__STDIM__', open('stdim.json').read()).replace('__EXTFILES__', json.dumps(EXT))
+# 웹앱: 이웃 얼굴 그림은 따로 둔 파일(face.js)에서 읽음 (게임 파일 하나가 너무 커지지 않게 둘로 나눔)
+OVR_JS = J(O)
+if os.environ.get('MC_FACE_OUT'):
+    FACE = {k: O.pop(k) for k in ('animal', 'animalDot') if k in O}
+    open(os.environ['MC_FACE_OUT'], 'w').write('globalThis.__MC_FACE=' + J(FACE) + ';\n')
+    OVR_JS = 'Object.assign(' + J(O) + ', globalThis.__MC_FACE)'
+s = HEAD + open('art.js').read().replace('__OVR__', OVR_JS).replace('__PAINT__', J(P)).replace('__TOWNBG__', J(T1)).replace('__TOWNBG2__', J(T2)).replace('__STDIM__', open('stdim.json').read()).replace('__EXTFILES__', json.dumps(EXT))
 sys.stdout.write(s)
