@@ -2393,6 +2393,8 @@ html,body{margin:0;height:100%;background:transparent!important;overflow:hidden}
 .mc-seg{display:flex;gap:4px;flex-wrap:wrap}
 .mc-seg .mc-btn{padding:4px 10px;font-size:14px}
 .mc-seg .on{background:#ff8fa3}
+.mc-cc{font-size:24px;letter-spacing:2px;text-align:center;background:#fff;border:2.5px dashed #5b3a32;border-radius:12px;padding:12px 4px;margin:10px 0;user-select:all;-webkit-user-select:all}
+.mc-ccin{text-transform:uppercase;width:100%;box-sizing:border-box;font-family:inherit;font-size:18px;letter-spacing:2px;text-align:center;background:#fff;border:2.5px solid #5b3a32;border-radius:12px;padding:10px 4px;margin:10px 0;color:#5b3a32;outline:none}
 .mc-card textarea{width:100%;height:70px;font-family:monospace;font-size:11px;border:2px solid #e2c6aa;border-radius:10px;padding:6px;resize:none;color:#5b3a32;background:#fffdf8}
 .mc-big{width:84px;height:84px;margin:4px auto 6px}
 .mc-rewards{display:flex;gap:12px;justify-content:center;font-size:18px;margin:6px 0}
@@ -3542,6 +3544,10 @@ function toast(html, opt = {}) {
   setTimeout(() => { t.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: 250 }).onfinish = () => t.remove(); }, opt.ms || 2600);
 }
 const NOTES = [
+  ...(APP ? [['2.21.87', [
+    '설정에 「이어하기」가 생겼어요. 코드를 만들어서 다른 기기에 입력하면 진행 상황을 그대로 이어서 할 수 있어요.',
+    '코드는 7일 안에 한 번만 쓸 수 있어요.',
+  ]]] : []),
   ['2.21.84', [
     '반짝 바닷가 마을 10장 「별빛 등대섬」이 열렸어요! 노을 온천을 다 꾸미면 갈 수 있어요.',
     '새 가게 6곳과 새 이웃 방긋·모카·사하·비단·호두·북실이 기다리고 있어요. 둥근 바위섬과 초대장의 비밀이 드디어 밝혀져요.',
@@ -3916,6 +3922,8 @@ function openSettings() {
       <div class="mc-stat"><span>합친 횟수</span><span>${S.stats.merges}</span></div>
       <div class="mc-stat"><span>완료한 주문</span><span>${S.stats.orders}</span></div>
       <div class="mc-stat"><span>만든 재료</span><span>${S.stats.made}</span></div></div>
+    ${APP ? `<div class="mc-sec"><h4>이어하기</h4><div class="mc-sub" style="margin-bottom:6px">다른 기기에서도 이어서 할 수 있어요.</div>
+      <div class="acts" style="justify-content:flex-start"><button class="mc-btn pk" data-ccmk>코드 만들기</button><button class="mc-btn wh" data-ccin>코드 입력</button></div></div>` : ''}
     <div class="mc-sec"><h4>데이터 백업</h4><div class="mc-sub" style="margin-bottom:6px">저장소가 꼬였을 때를 대비해 가끔 백업해 두세요.</div>
       <textarea readonly id="mc-dump">${esc(dump)}</textarea>
       <div class="acts" style="margin-top:6px"><button class="mc-btn wh" data-copy>복사</button><button class="mc-btn wh" data-dl>파일로 저장</button></div></div>
@@ -3988,6 +3996,46 @@ function openSettings() {
     const saved = await flush();
     renderAll(); toast(saved ? '불러오기 완료!' : '불러온 내용을 저장하지 못했어요. 다음 저장 요청에서 다시 시도해요.');
   };
+  // 이어하기 코드 (웹앱): 진행 상황을 서버에 올리고 코드를 받음 → 다른 기기에서 코드로 불러옴 (한 번 쓰면 사라짐)
+  if (APP) {
+    const ccApi = globalThis.__MC_API || (/\.workers\.dev$/.test(location.hostname) ? '/api/' : 'https://cafe.cupcake-games.workers.dev/api/');
+    const ccPost = async (path, body) => {
+      const r = await Promise.race([fetch(ccApi + path, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body }), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 20000))]);
+      let j = null; try { j = await r.json(); } catch (_) { }
+      return { ok: r.ok, status: r.status, j };
+    };
+    m.querySelector('[data-ccmk]').onclick = async ev => {
+      const btn = ev.currentTarget; btn.disabled = true;
+      let res = null;
+      try { await flush(); res = await ccPost('save', JSON.stringify(normState())); } catch (_) { }
+      if (!res || !res.ok || !res.j?.code) { btn.disabled = false; toast(res && res.status === 429 ? '오늘은 코드를 더 만들 수 없어요. 내일 다시 시도해 주세요.' : '코드를 만들지 못했어요. 인터넷 연결을 확인해 주세요.'); return; }
+      const code = res.j.code;
+      const c = modal(`<h3>이어하기 코드</h3><p class="mc-sub">다른 기기에서 이 코드를 입력하세요.</p><div class="mc-cc">${esc(code)}</div><p class="mc-sub">방금 진행 상황까지 올렸어요.<br>7일 안에 한 번만 쓸 수 있어요.</p><div class="acts"><button class="mc-btn wh" data-x>닫기</button><button class="mc-btn" data-cccp>코드 복사</button></div>`);
+      c.querySelector('[data-cccp]').onclick = async () => {
+        let ok = false;
+        try { await navigator.clipboard.writeText(code); ok = true; } catch (_) { }
+        toast(ok ? '복사했어요!' : '자동 복사가 막혔어요. 코드를 직접 적어 주세요.');
+      };
+    };
+    m.querySelector('[data-ccin]').onclick = () => {
+      const c = modal(`<h3>코드 입력</h3><input class="mc-ccin" type="text" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CAFE-0000-0000"><p class="mc-sub">지금 이 기기의 진행 상황은 코드의 내용으로 바뀌어요.</p><div class="acts"><button class="mc-btn wh" data-x>취소</button><button class="mc-btn pk" data-ccgo>불러오기</button></div>`);
+      c.querySelector('[data-ccgo]').onclick = async ev => {
+        const code = c.querySelector('.mc-ccin').value.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^CAFE/, '');
+        if (code.length !== 8) { toast('코드를 다시 확인해 주세요.'); return; }
+        const btn = ev.currentTarget; btn.disabled = true;
+        let res = null;
+        try { res = await ccPost('load', code); } catch (_) { }
+        if (!res || !res.ok || !res.j?.save) { btn.disabled = false; toast(res && res.status === 404 ? '없는 코드예요. 이미 썼거나 7일이 지났을 수 있어요.' : '불러오지 못했어요. 인터넷 연결을 확인해 주세요.'); return; }
+        let o = null;
+        try { o = sanitize(JSON.parse(res.j.save)); } catch (_) { }
+        if (!o) { toast('저장 내용을 읽을 수 없어요.'); return; }
+        c.remove();
+        S = o; sel = -1; tickEnergy();
+        const saved = await flush();
+        renderAll(); toast(saved ? '불러오기 완료!' : '불러온 내용을 저장하지 못했어요. 다음 저장 요청에서 다시 시도해요.');
+      };
+    };
+  }
   m.querySelector('[data-imp]').onclick = () => doImport(m.querySelector('#mc-imp').value.trim());
   m.querySelector('[data-file]').onclick = () => m.querySelector('#mc-file').click();
   m.querySelector('#mc-file').onchange = async ev => { const f = ev.target.files[0]; if (f) doImport(await f.text()); };
