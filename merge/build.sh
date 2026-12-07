@@ -2,7 +2,7 @@
 set -e
 python3 paintio.py join  # 장별 paint/ -> paint.json
 python3 ovrio.py join  # 묶음별 ovr/ -> ovr.json
-VER=2.21.89
+VER=2.21.90
 python3 compress.py >&2
 {
 cat <<H

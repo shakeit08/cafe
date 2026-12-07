@@ -17,7 +17,10 @@ echo "const VER = '$VER';"
 python3 font.py
 echo "})();"
 } > $O/game.js
-sed "s/__VER__/$VER/g" app_index.html > $O/index.html
+FS=$(stat -c %s $O/face.js); GS=$(stat -c %s $O/game.js); TM=$(( (FS + GS + 524288) / 1048576 ))
+sed -e "s/__VER__/$VER/g" -e "s/__FACE_SZ__/$FS/" -e "s/__GAME_SZ__/$GS/" -e "s/__TOTMB__/$TM/" app_index.html > $O/index.html
+# 시작 화면 (처음 온 사람용): 그림 + 쓰는 글자만 뽑은 주아체
+mkdir -p $O/start && cp start/start.webp $O/start/ && python3 start_font.py $O/start/jua_s.woff2
 sed "s/__VER__/$VER/g" app_sw.js > $O/sw.js
 cp app_manifest.webmanifest $O/manifest.webmanifest
 mkdir -p $O/story && cp story/ev*.webp story/t_ev*.webp $O/story/ 2>/dev/null || true
