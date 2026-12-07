@@ -12,10 +12,53 @@
 html,body{margin:0;height:100%;background:#fff7ec;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 #boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:sans-serif;color:#5b3a32;font-size:16px}
 #boot img{width:96px;height:96px;border-radius:24px}
+@font-face{font-family:'JuaS';src:url('start/jua_s.woff2') format('woff2');font-display:block}
+#start{position:fixed;inset:0;z-index:50;display:none;background:linear-gradient(#80c5fc 0 45%,#f4c8b4 55%);font-family:'JuaS',sans-serif;color:#5b3a32;overflow:hidden;user-select:none;-webkit-user-select:none}
+#start.on{display:block}
+@media (min-aspect-ratio:56/100){#start::before{content:'';position:absolute;inset:-60px;background:url('start/start.webp') center/cover;filter:blur(28px) saturate(1.1);opacity:.85}}
+#start .col{position:relative;height:100%;width:min(100vw,56vh);margin:0 auto}
+#start .art{position:absolute;left:0;width:100%;aspect-ratio:2/3;top:0;background:url('start/start.webp') center/100% 100% no-repeat;-webkit-mask-image:linear-gradient(#000 0,#000 86%,transparent 100%);mask-image:linear-gradient(#000 0,#000 86%,transparent 100%)}
+#start .ttl{position:absolute;left:0;right:0;top:max(calc(env(safe-area-inset-top) + 18px),4%);text-align:center;font-size:min(12vw,7.4vh,58px);color:#fff;-webkit-text-stroke:.16em #5b3a32;paint-order:stroke fill;text-shadow:0 .08em 0 #5b3a32;letter-spacing:.02em;line-height:1.1}
+#start .bot{position:absolute;left:7%;right:7%;bottom:calc(env(safe-area-inset-bottom) + 16px);display:flex;flex-direction:column;align-items:stretch;gap:10px;text-align:center}
+#start .b{font-family:inherit;font-size:min(6vw,24px);border:3px solid #5b3a32;border-radius:16px;padding:.42em;background:#ff8fa3;color:#5b3a32;box-shadow:0 4px 0 #5b3a32;cursor:pointer}
+#start .b:active{transform:translateY(3px);box-shadow:0 1px 0 #5b3a32}
+#start .b.wh{background:#fff;font-size:min(5vw,20px)}
+#start .note{font-size:min(3.6vw,15px);background:rgba(255,255,255,.9);border:2px solid #ecd9c6;border-radius:12px;padding:7px 10px;line-height:1.5}
+#start .lk{font-family:inherit;background:none;border:0;font-size:min(3.8vw,15px);color:#b8566b;text-decoration:underline;cursor:pointer;padding:2px}
+#start .ld{display:none;background:rgba(255,255,255,.92);border:3px solid #5b3a32;border-radius:16px;padding:12px 14px;font-size:min(4.4vw,18px)}
+#start.loading .go{display:none}#start.loading .ld{display:block}
+#start.ret .note,#start.ret .ld .sub+.sub{display:none}
+#start .bar{height:16px;border:3px solid #5b3a32;border-radius:10px;background:#fff;overflow:hidden;margin:10px 0 6px}
+#start .bar i{display:block;height:100%;width:0;background:#ff8fa3;transition:width .2s}
+#start .sub{font-size:min(3.6vw,15px);color:#9a7a6c}
+#start .pop{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(60,35,30,.45);z-index:2}
+#start .pop.on{display:flex}
+#start .card{width:min(86vw,380px);background:#fff7ec;border:3px solid #5b3a32;border-radius:18px;padding:18px 16px 16px;text-align:center;font-size:min(4.2vw,17px);line-height:1.55}
+#start .card h3{margin:0 0 8px;font-weight:400;font-size:min(6vw,24px)}
+#start .card .acts{display:flex;gap:10px;justify-content:center;margin-top:12px}
+#start .card .b{font-size:min(4.6vw,19px);padding:.35em .9em}
+#start .card input{width:100%;box-sizing:border-box;font-family:inherit;font-size:20px;letter-spacing:2px;text-align:center;text-transform:uppercase;background:#fff;border:3px solid #5b3a32;border-radius:12px;padding:10px 4px;margin:10px 0 4px;color:#5b3a32;outline:none}
+#start .card .err{color:#c0435b;min-height:1.4em;font-size:min(3.8vw,15px)}
+#start .card .how{text-align:left;background:#fff;border:2px solid #ecd9c6;border-radius:12px;padding:8px 12px;margin:6px 0}
 </style>
 </head>
 <body>
 <div id="boot"><img src="icon-192.png" alt=""><div>달콤 머지 카페 불러오는 중…</div></div>
+<div id="start"><div class="col"><div class="art"></div>
+<div class="ttl">달콤 머지 카페</div>
+<div class="bot">
+  <button class="b go" data-s="go">시작하기</button>
+  <button class="b wh go" data-s="code">이어하기 코드 입력</button>
+  <div class="note go">처음 한 번 약 200MB를 받아요.<br>와이파이에서 시작하는 걸 권해요.</div>
+  <button class="lk go" data-s="home">홈 화면에 추가하는 법</button>
+  <div class="ld">카페 문을 여는 중이에요…<div class="bar"><i></i></div><div class="sub">0MB / 26MB</div><div class="sub">그림은 게임하는 동안 이어서 받아요.</div></div>
+</div></div>
+<div class="pop" data-p="code"><div class="card"><h3>코드 입력</h3><div>다른 기기에서 만든 이어하기 코드를 넣어 주세요.<br><small>지금 이 기기의 진행 상황은 코드의 내용으로 바뀌어요.</small></div><input type="text" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CAFE-0000-0000"><div class="err"></div><div class="acts"><button class="b wh" data-s="x">취소</button><button class="b" data-s="load">불러오기</button></div></div></div>
+<div class="pop" data-p="home"><div class="card"><h3>홈 화면에 추가하기</h3><div>앱처럼 바로 열 수 있어요.</div>
+  <div class="how"><b>갤럭시 · 안드로이드</b><br>브라우저 메뉴(⋮ 또는 ≡)에서 「홈 화면에 추가」나 「앱 설치」를 눌러요.</div>
+  <div class="how"><b>아이폰 · 아이패드</b><br>사파리 아래쪽 공유 버튼(□↑)에서 「홈 화면에 추가」를 눌러요.</div>
+  <div class="acts"><button class="b wh" data-s="x">닫기</button><button class="b" data-s="inst" style="display:none">바로 설치</button></div></div></div>
+</div>
 <script>
 window.__MC_APP = true;
 // iOS는 확대 금지 설정을 무시해서, 두 번 누르기·두 손가락 확대를 직접 막음 (마을 화면은 확대 가능)
@@ -36,7 +79,7 @@ let opened = false;
 window.Risuai = {
   pluginStorage: store('mc_'),
   getLocalPluginStorage: async () => store('mcl_'),
-  registerButton: async (o, cb) => { if (!opened) { opened = true; setTimeout(async () => { await cb(); document.getElementById('boot')?.remove(); }, 0); } return { id: 'b' }; },
+  registerButton: async (o, cb) => { if (!opened) { opened = true; setTimeout(async () => { await cb(); document.getElementById('boot')?.remove(); document.getElementById('start')?.remove(); }, 0); } return { id: 'b' }; },
   registerSetting: async () => ({ id: 's' }),
   addRisuScriptHandler: async () => {},
   onUnload: async () => {},
@@ -46,7 +89,72 @@ window.Risuai = {
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 </script>
-<script src="face.js?v=2.21.89"></script>
-<script src="game.js?v=2.21.89"></script>
+<script>
+// 시작 화면: 들어올 때마다 보여 줌. 이미 해 본 사람은 게임 파일을 미리 받아 두고(기기에 있으면 금방), 처음 온 사람은 시작하기를 눌러야 받기 시작
+(() => {
+  const FILES = [['face.js?v=2.21.90', 11285103], ['game.js?v=2.21.90', 15724292]];
+  const SK = 'sweet_merge_cafe_save', SEEN = 'mc_start_seen';
+  const addScript = src => new Promise((ok, no) => { const e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = no; document.body.appendChild(e); });
+  const plain = async () => { for (const [f] of FILES) await addScript(f); };
+  const st = document.getElementById('start');
+  let ret = false;
+  try { ret = !!(localStorage.getItem('mc_' + SK) || localStorage.getItem('mcl_' + SK) || localStorage.getItem(SEEN)); } catch (e) { plain(); return; }
+  st.classList.add('on'); if (ret) st.classList.add('ret');
+  const q = s => st.querySelector(s), pop = n => st.querySelectorAll('.pop').forEach(p => p.classList.toggle('on', p.dataset.p === n));
+  const TOT = FILES.reduce((a, f) => a + f[1], 0), MB = n => Math.round(n / 1048576);
+  let got = 0, loading = false;
+  const bar = q('.bar i'), sub = q('.ld .sub');
+  const show = () => { if (!loading) return; bar.style.width = Math.min(100, got / TOT * 100) + '%'; sub.textContent = MB(got) + 'MB / ' + MB(TOT) + 'MB'; };
+  let pf = null;
+  const fetchAll = () => pf || (pf = (async () => {
+    const urls = [];
+    for (const [f] of FILES) {
+      const r = await fetch(f); if (!r.ok || !r.body) throw new Error('http ' + r.status);
+      const rd = r.body.getReader(), parts = [];
+      for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; show(); }
+      urls.push(URL.createObjectURL(new Blob(parts, { type: 'text/javascript' })));
+    }
+    return urls;
+  })());
+  if (ret) fetchAll().catch(() => {});
+  let busy = false;
+  const go = async () => {
+    if (busy) return; busy = true;
+    try { localStorage.setItem(SEEN, '1'); } catch (e) {}
+    loading = true; st.classList.add('loading'); show();
+    try {
+      const urls = await fetchAll();
+      got = TOT; show(); sub.textContent = '준비 중이에요…';
+      for (const u of urls) await addScript(u);
+    } catch (e) {
+      // 진행 막대로 못 받으면 예전 방식으로
+      sub.textContent = '준비 중이에요…'; try { await plain(); } catch (e2) { sub.textContent = '불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.'; }
+    }
+  };
+  const api = /\.workers\.dev$/.test(location.hostname) ? '/api/' : 'https://cafe.cupcake-games.workers.dev/api/';
+  let instEv = null;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instEv = e; q('[data-s="inst"]').style.display = ''; });
+  st.addEventListener('click', async e => {
+    const b = e.target.closest('[data-s]'); if (!b) { if (e.target.classList.contains('pop')) pop(''); return; }
+    const a = b.dataset.s;
+    if (a === 'go') go();
+    else if (a === 'code') { pop('code'); q('.err').textContent = ''; q('input').value = ''; setTimeout(() => q('input').focus(), 50); }
+    else if (a === 'home') pop('home');
+    else if (a === 'x') pop('');
+    else if (a === 'inst' && instEv) { try { instEv.prompt(); await instEv.userChoice; } catch (e2) {} instEv = null; b.style.display = 'none'; pop(''); }
+    else if (a === 'load') {
+      const err = q('.err'), code = q('input').value.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^CAFE/, '');
+      if (code.length !== 8) { err.textContent = '코드를 다시 확인해 주세요.'; return; }
+      if (b.disabled) return; b.disabled = true; err.textContent = '불러오는 중이에요…';
+      let r = null, j = null;
+      try { r = await fetch(api + 'load', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: code }); j = await r.json(); } catch (e2) {}
+      b.disabled = false;
+      if (!r || !r.ok || !j || !j.save) { err.textContent = r && r.status === 404 ? '없는 코드예요. 이미 썼거나 7일이 지났을 수 있어요.' : '불러오지 못했어요. 인터넷 연결을 확인해 주세요.'; return; }
+      try { JSON.parse(j.save); localStorage.setItem('mc_' + SK, j.save); localStorage.setItem('mcl_' + SK, j.save); } catch (e2) { err.textContent = '저장 내용을 읽을 수 없어요.'; return; }
+      pop(''); go();
+    }
+  });
+})();
+</script>
 </body>
 </html>
