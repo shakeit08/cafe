@@ -2763,6 +2763,7 @@ html,body{margin:0;height:100%;background:transparent!important;overflow:hidden}
 .mc-evocard .mc-xbtn,.mc-dexcard .mc-xbtn{top:10px;right:10px}
 .mc-info .ii.evo{position:relative;cursor:pointer}
 .mc-info .mc-sub{word-break:keep-all}
+.mc-info .mc-sub.more{cursor:pointer}
 .mc-info .ii.evo .q{position:absolute;right:-4px;top:-4px;width:17px;height:17px;border-radius:50%;background:#ff8fa3;color:#fff;border:2px solid #5b3a32;font-size:11px;line-height:13px;text-align:center}
 .mc-info .ii.evo:active{transform:scale(.94)}
 .mc-evo{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 6px;counter-reset:ev}
@@ -2864,6 +2865,7 @@ function buildUI() {
     else if (act === 'tmx') setToolMode(null);
     else if (act === 'tab0' || act === 'tab1') { sfx('ui'); setTab(act === 'tab1'); }
     else if (act === 'evsw') setTab(!S.onEv);
+    else if (act === 'infofull') { const sb = $('.mc-info .mc-sub'); if (sb) toast(esc(sb.innerText)); }
     else if (act === 'evo') { const it = S.board[sel]; if (it) openEvoIt(it); }
     else if (act === 'mode') {
       tickEnergy();
@@ -3329,19 +3331,32 @@ function runBoardFx() {
 }
 
 let lastInfoSel = -2;
-// 설명칸 글씨가 칸 밖으로 넘치지 않게 들어갈 줄 수만큼 자름
+// 설명칸 글씨: 칸에 다 들어가도록 글씨를 줄이고, 그래도 넘치면 그림·제목을 작게 해서 자리를 냄. 끝까지 안 되면 그때만 자르고 누르면 전체 글을 보여 줌
 function fitInfo() {
   const box = $('.mc-info'), tx = box && box.querySelector('.tx'), sub = tx && tx.querySelector('.mc-sub');
   if (!sub) return;
-  sub.style.webkitLineClamp = ''; sub.style.fontSize = '';
+  const ii = box.querySelector(':scope>.ii'), t = tx.querySelector('b');
+  const set = (el, k, v) => el && (v ? el.style.setProperty(k, v, 'important') : el.style.removeProperty(k));
+  set(sub, '-webkit-line-clamp', '99'); set(sub, 'font-size', ''); set(sub, 'line-height', '');
+  set(ii, 'max-height', ''); set(ii, 'width', ''); set(ii, 'height', ''); set(t, 'font-size', '');
+  delete sub.dataset.act; sub.classList.remove('more');
   const cs = getComputedStyle(box), inner = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-  const t = tx.querySelector('b'), tH = t ? t.offsetHeight + 2 : 0;
-  for (let k = 0; k < 3; k++) {
-    const lh = parseFloat(getComputedStyle(sub).lineHeight) || 16;
-    const n = Math.max(1, Math.floor((inner - tH) / lh));
-    sub.style.webkitLineClamp = String(n);
-    if (n >= 3 || sub.scrollHeight <= sub.clientHeight + 1) break;
-    sub.style.fontSize = (parseFloat(getComputedStyle(sub).fontSize) - 1) + 'px';
+  const avail = () => inner - (t ? t.offsetHeight + 2 : 0);
+  const over = () => sub.scrollHeight > avail() + 1;
+  const base = parseFloat(getComputedStyle(sub).fontSize) || 13;
+  const shrink = min => { let fs = parseFloat(getComputedStyle(sub).fontSize) || base; while (over() && fs > min) { fs = Math.max(min, fs - .5); set(sub, 'font-size', fs + 'px'); if (fs < 12) set(sub, 'line-height', '1.18'); } };
+  shrink(11);
+  if (over() && ii) {
+    // 그림을 작게 하고 제목 글씨도 줄여서 글 자리를 넓힘
+    const w = ii.getBoundingClientRect().width;
+    set(ii, 'max-height', Math.round(w * .68) + 'px'); set(ii, 'width', Math.round(w * .68) + 'px'); set(ii, 'height', Math.round(w * .68) + 'px');
+    if (t) set(t, 'font-size', Math.max(13, parseFloat(getComputedStyle(t).fontSize) - 2) + 'px');
+    shrink(10);
+  }
+  if (over()) {
+    const lh = parseFloat(getComputedStyle(sub).lineHeight) || 12;
+    set(sub, '-webkit-line-clamp', String(Math.max(1, Math.floor(avail() / lh))));
+    sub.dataset.act = 'infofull'; sub.classList.add('more');
   }
 }
 function renderInfo() {
