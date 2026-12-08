@@ -4,7 +4,7 @@ const TAG = '[달콤 머지 카페]';
 const COLS = 7, ROWS = 9, START_ROWS = 6;
 const ROW_COST = { 6: 200, 7: 500, 8: 1000 };
 const APP = !!globalThis.__MC_APP;
-const ORD_HI = 8, ORD_HI_P = 0.18; // 주문: Lv.8 이상은 한 주문에 최대 1개, 18% 확률
+const ORD_HI = 8, ORD_HI_P = 0.18, ORD_HI_MAX = 10; // 주문: Lv.8 이상은 한 주문에 최대 1개, 18% 확률
 const MAX_E = 100, REGEN_MS = 90 * 1000;
 const SAVE_KEY = 'sweet_merge_cafe_save';
 const UNLOCKS = { 3: 'berry', 5: 'choco' };
@@ -1528,13 +1528,16 @@ function genOrder(st) {
   for (let i = 0; i < n; i++) {
     const c = pick(chains.filter(x => !used.has(x)).length ? chains.filter(x => !used.has(x)) : chains);
     used.add(c);
+    // 낮은 단계일수록 더 자주 (예: Lv.3~7이면 30·25·20·15·10%)
     const opts = [];
-    for (let l = minL; l <= capL; l++) for (let w = 0; w < maxL - l + 1; w++) opts.push(l);
+    for (let l = minL; l <= capL; l++) for (let w = 0; w < capL - l + 2; w++) opts.push(l);
     req.push({ c, l: Math.min(maxLvOf(c), pick(opts)) });
   }
   if (maxL >= ORD_HI && Math.random() < ORD_HI_P) {
     const r = pick(req), ho = [];
-    for (let l = ORD_HI; l <= maxL; l++) for (let w = 0; w < maxL - l + 1; w++) ho.push(l);
+    // 가끔 나오는 높은 단계도 Lv.10까지만
+    const hiL = Math.min(maxL, ORD_HI_MAX);
+    for (let l = ORD_HI; l <= hiL; l++) for (let w = 0; w < hiL - l + 1; w++) ho.push(l);
     r.l = Math.min(maxLvOf(r.c), pick(ho));
   }
   const taken = new Set(st.orders.map(o => o.a));
@@ -2206,7 +2209,7 @@ html,body{margin:0;height:100%;background:transparent!important;overflow:hidden}
 @media (max-width:480px){.mc-panel{width:100vw;height:100dvh;border:none;border-radius:0;box-shadow:none}}
 @media (min-width:481px) and (max-height:700px){.mc-panel{height:100dvh;border-top:none;border-bottom:none;border-radius:0;box-shadow:none}}
 .mc-zb{position:absolute;top:12px;right:12px;z-index:5;display:none;align-items:center;gap:5px;font-family:inherit;font-size:14px;color:#5b3a32;background:#fff7ec;border:2.5px solid #5b3a32;border-radius:99px;box-shadow:0 3px 0 #5b3a32;padding:5px 12px;cursor:pointer}#mc.zok .mc-zb{display:flex}#mc.big .mc-panel{width:580px}.mc-wrap{background-repeat:repeat-x,repeat}
-.mc-evb.mc-passb{background:#3fa66b;margin-left:6px}.mc-evb.mc-passb::after{display:none}.mc-passb .dot{position:absolute;top:-5px;right:-5px;width:14px;height:14px;border-radius:50%;background:#ff5d73;border:2px solid #5b3a32}.tw-side.l .tw-spin{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}.tw-side.l .tw-spin>img,.tw-side.l .tw-spin>svg{border-radius:0!important;filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 2px 0 rgba(91,58,50,.3))}.tw-side.l .tw-spin:active{transform:translateY(2px) scale(.96)}.tw-ward .wi{display:block;width:100%;height:100%}.tw-ward .wi img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 2px 0 rgba(91,58,50,.3))}
+.mc-evb.mc-passb{background:#3fa66b;margin-left:6px}.mc-evb.mc-passb::after{display:none}.mc-passb .dot{position:absolute;top:-5px;right:-5px;width:14px;height:14px;border-radius:50%;background:#ff5d73;border:2px solid #5b3a32}.tw-side.l .tw-spin{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}.tw-side.l .tw-spin>img,.tw-side.l .tw-spin>svg{border-radius:0!important;filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 2px 0 rgba(91,58,50,.3))}.tw-side.l .tw-spin:active{transform:translateY(2px) scale(.96)}.tw-ward .wi{display:block;width:100%;height:100%}.tw-pet .cnt{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:#ff5d73;color:#fff;border:2px solid #5b3a32;font-size:13px;line-height:18px;text-align:center}.tw-ward .wi img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 2px 0 rgba(91,58,50,.3))}
 .wd-r h4{margin:8px 0 5px}.wd-g{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.wd-c{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 4px;border:2.5px solid #5b3a32;border-radius:14px;background:#fff;font-family:inherit;color:#5b3a32;cursor:pointer}.wd-c i{display:block;width:58px;height:58px}.wd-c b{font-size:13.5px}.wd-c em{font-style:normal;font-size:11.5px;color:#fff;background:#ff8fa3;border-radius:99px;padding:1px 7px}.wd-c small{font-size:10.5px;line-height:1.25;text-align:center;color:#a07a6a}.wd-c.on{background:#fff0f3;box-shadow:0 0 0 3px #ff8fa3}.wd-c.lk{cursor:default;background:#f6efe8}.wd-c.lk i{opacity:.45;filter:grayscale(.5)}.wd-c .lock{position:absolute;right:5px;top:4px;font-size:13px}.ps-card{max-width:440px!important;width:94%}
 .ps-hd{display:grid;grid-template-columns:1fr 34px 1fr;gap:6px;margin:4px 0 6px}.ps-hd>div{text-align:center;font-size:15px;padding:5px 4px;border-radius:12px;border:2.5px solid #5b3a32;display:flex;align-items:center;justify-content:center;gap:6px}
 .ps-hf{grid-column:1;background:#e8f1ff}.ps-hg{grid-column:3;background:#ffe36e}.ps-hd>div{white-space:nowrap;min-height:38px}.ps-hg .mc-btn{padding:2px 8px;font-size:12px;display:inline-flex;align-items:center;gap:2px;margin:0;box-shadow:0 2px 0 #5b3a32}.ps-hg .mc-btn i{display:inline-block;width:15px;height:15px}
@@ -3559,6 +3562,11 @@ function toast(html, opt = {}) {
   setTimeout(() => { t.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: 250 }).onfinish = () => t.remove(); }, opt.ms || 2600);
 }
 const NOTES = [
+  ['2.21.92', [
+    '마을 왼쪽에 「쓰다듬기」 버튼이 생겼어요. 오늘 아직 못 쓰다듬은 주민을 모든 마을에서 한 번에 쓰다듬고 간식을 받아요.',
+    '주문에서 요구하는 단계가 조금 낮아졌어요. 낮은 단계가 더 자주 나오고, 가끔 나오는 높은 단계 주문도 Lv.10까지만 나와요.',
+    '아이템 설명이 칸에 맞게 작아져서 끝까지 보여요. 아주 작은 화면에서 잘릴 때는 설명을 누르면 전체를 볼 수 있어요.',
+  ]],
   ['2.21.88', [
     '커피 4단계 에스프레소와 5단계 아메리카노 그림이 새로 바뀌었어요.',
   ]],
@@ -4329,7 +4337,7 @@ function openTown() {
   townCh = (AREAS[defaultArea()] && AREAS[defaultArea()].ch) || 1;
   v.innerHTML = `<div class="tw-hud"><div class="mc-pill tw-en" data-tw="shop"><span class="ic">${UI.bolt}</span><span class="v"></span><span class="pl">${ICO.plus}</span></div><div class="mc-pill tw-co" data-tw="shop"><span class="ic">${UI.coin}</span><span class="v"></span></div><div class="mc-sp"></div><div class="mc-pill cf-st"><span class="ic">${UI.star}</span><span class="v"></span>&nbsp;</div></div>
     <div class="tw-wrap"><div class="tw-scroll"><div class="tw-street"></div></div><div class="cf-ti tw-ti"></div>
-      <div class="tw-side l"><button class="tw-spin" data-tw="spin" title="오늘의 룰렛">${WHEEL ? `<img src="${WHEEL.btn}" alt="" draggable="false">` : '🎡'}<span class="dot"></span><span class="lb">룰렛</span></button><button class="tw-spin tw-draw" data-tw="draw" title="행운 뽑기">${DRAW_ICON()}<span class="lb">뽑기</span></button><button class="tw-spin tw-ward" data-tw="ward" title="옷장"><span class="wi">${WHEEL && WHEEL.ward ? `<img src="${WHEEL.ward}" alt="" draggable="false">` : iconAnimal(SKINS.bear_tree.face)}</span><span class="lb">옷장</span></button>${evOn() ? `<button class="tw-spin tw-pass" data-tw="pass" title="시즌 패스">${iconAnimal(SKINS.bear_tree.face)}<span class="dot"></span><span class="lb">패스</span></button>` : ''}</div>
+      <div class="tw-side l"><button class="tw-spin" data-tw="spin" title="오늘의 룰렛">${WHEEL ? `<img src="${WHEEL.btn}" alt="" draggable="false">` : '🎡'}<span class="dot"></span><span class="lb">룰렛</span></button><button class="tw-spin tw-draw" data-tw="draw" title="행운 뽑기">${DRAW_ICON()}<span class="lb">뽑기</span></button><button class="tw-spin tw-ward" data-tw="ward" title="옷장"><span class="wi">${WHEEL && WHEEL.ward ? `<img src="${WHEEL.ward}" alt="" draggable="false">` : iconAnimal(SKINS.bear_tree.face)}</span><span class="lb">옷장</span></button>${evOn() ? `<button class="tw-spin tw-pass" data-tw="pass" title="시즌 패스">${iconAnimal(SKINS.bear_tree.face)}<span class="dot"></span><span class="lb">패스</span></button>` : ''}<button class="tw-spin tw-pet" data-tw="petall" title="모두 쓰다듬기" style="display:none">${iconAnimal(1)}<span class="cnt"></span><span class="lb">쓰다듬기</span></button></div>
       <div class="tw-side r"><button class="tw-spin tw-alb" data-tw="album" title="이야기 앨범">${ALBUM_ICON()}<span class="lb">앨범</span></button><button class="tw-spin tw-lst" data-tw="list" title="목록">${ICO.book}<span class="lb">목록</span></button></div>
       <button class="tw-spin tw-mail" data-tw="mail" title="우편함">${MAIL_ICON()}<span class="lb">우편함</span></button>
       <button class="tw-arr l" data-tw="arrL">‹</button><button class="tw-arr r" data-tw="arrR">›</button></div>
@@ -4387,6 +4395,7 @@ function openTown() {
     else if (a === 'draw') openDraw();
     else if (a === 'ward') openWardrobe();
     else if (a === 'pass') openPass();
+    else if (a === 'petall') { jelly(b, .4, 360); petAll(); }
     else if (/^ch\d$/.test(a)) { townCh = +a[2]; stPop = null; v.querySelector('.tw-season')?.remove(); renderTown(true); }
     else if (/^v\d$/.test(a)) {
       const vi = +a[1], V = VILLAGES[vi]; stPop = null; v.querySelector('.tw-season')?.remove();
@@ -4444,7 +4453,7 @@ const chOf = A => A.event ? (seasonDone() ? 5 : done('station') ? 2 : 1) : (A.ch
 let twSeen = false;
 function renderTown(first) {
   twSeen = true; setTimeout(() => { applyZoom(); renderPassBtn(); }, 0);
-  lastVillageCheck();
+  lastVillageCheck(); petBtnUpd();
   setTimeout(mailBadge, 0);
   { const ck = 'ch' + townCh + '_start'; if (townCh > 1 && STORY[ck] && !S.story.seen[ck] && chOpen(townCh) && nextTask(townCh)) setTimeout(() => { if ($('.mc-story')) return; if (townCh === 5 && !S.story.seen.ch5_invite) playStory('ch5_invite', () => playStory(ck)); else playStory(ck); }, 350); }
   const v = $('.mc-town'); if (!v) return;
@@ -4747,14 +4756,7 @@ function renderTown(first) {
   sc.style.background = 'transparent';
   st.style.background = c5 ? '#91cefd' : c4 ? '#c6e0fe' : c3 ? '#9ad6fd' : c2 ? '#a2d0fc' : '#94d7fe';
   st.classList.toggle('nar', cw < sc.clientWidth - 4);
-  const walk = ix => WALK[walkKey(ix)];
-  const homeCh = ix => (AREAS.find(A => A.k === ANIMALS[ix].ch2) || {}).ch;
-  const kinds = townCh === 1 ? ANIMALS.map((a, ix) => ix).filter(ix => !ANIMALS[ix].ch2 && walk(ix))
-    : [...ANIMALS.map((a, ix) => ix).filter(ix => ANIMALS[ix].ch2 && homeCh(ix) === townCh && done(ANIMALS[ix].ch2) && walk(ix)), ...(c3 ? [6, 7] : [0, 1])].filter(walk);
-  // 시즌 패스 옷을 입은 보리·솜이는 어느 마을에서든 같이 걸어 다님
-  const worn = [0, 1].filter(ix => walkKey(ix) !== ANIMALS[ix].key);
-  if (worn.length) { const rest = kinds.filter(ix => !worn.includes(ix)); kinds.length = 0; kinds.push(...worn, ...rest); }
-  const nA = townCh === 1 ? Math.min(kinds.length, Math.max(worn.length, 1 + AREAS.filter(A => chOf(A) === 1 && done(A.k)).length)) : Math.min(6 + worn.length, kinds.length);
+  const { kinds, nA } = townKinds(townCh);
   // 꾸미기 한 번 할 때마다 마을 전체(길·바닥·주민)를 새로 그리면 버벅임 → 배치가 같으면 바뀐 소품만 갈아 끼움
   const itemsHtml = objs.map(o => o.h).join('');
   const sig = [townCh, cw, HT.toFixed(0), ground.length, top.length, JSON.stringify(paths).length, kinds.slice(0, nA).map(walkKey).join(',')].join('|') + ground + top;
@@ -5033,6 +5035,43 @@ const pokeLine = key => {
   if (done('station')) ex.push('기차 타고 새 이웃이 왔대!');
   return pick([...TALK[key], ...ex]);
 };
+// 장마다 걸어 다니는 주민 (마을 화면과 「모두 쓰다듬기」가 같이 씀)
+function townKinds(ch) {
+  const walk = ix => WALK[walkKey(ix)];
+  const homeCh = ix => (AREAS.find(A => A.k === ANIMALS[ix].ch2) || {}).ch;
+  const kinds = ch === 1 ? ANIMALS.map((a, ix) => ix).filter(ix => !ANIMALS[ix].ch2 && walk(ix))
+    : [...ANIMALS.map((a, ix) => ix).filter(ix => ANIMALS[ix].ch2 && homeCh(ix) === ch && done(ANIMALS[ix].ch2) && walk(ix)), ...(ch === 3 ? [6, 7] : [0, 1])].filter(walk);
+  // 시즌 패스 옷을 입은 보리·솜이는 어느 마을에서든 같이 걸어 다님
+  const worn = [0, 1].filter(ix => walkKey(ix) !== ANIMALS[ix].key);
+  if (worn.length) { const rest = kinds.filter(ix => !worn.includes(ix)); kinds.length = 0; kinds.push(...worn, ...rest); }
+  const nA = ch === 1 ? Math.min(kinds.length, Math.max(worn.length, 1 + AREAS.filter(A => chOf(A) === 1 && done(A.k)).length)) : Math.min(6 + worn.length, kinds.length);
+  return { kinds, nA };
+}
+// 오늘 아직 안 쓰다듬은 주민 (열린 모든 장)
+function petLeft() {
+  const d = today(), got = S.pokes && S.pokes.d === d ? S.pokes.l : [], out = new Map();
+  for (const V of VILLAGES) for (const ch of V.chs) {
+    if (!chOpen(ch)) continue;
+    const { kinds, nA } = townKinds(ch);
+    kinds.slice(0, nA).forEach(ix => { const k = ANIMALS[ix].key; if (!got.includes(k) && !out.has(k)) out.set(k, ix); });
+  }
+  return out;
+}
+function petBtnUpd() {
+  const b = $('.tw-pet'); if (!b) return;
+  const n = petLeft().size;
+  b.style.display = n ? '' : 'none'; const c = b.querySelector('.cnt'); if (c) c.textContent = String(n);
+}
+let curWalkers = [];
+function petAll() {
+  const left = petLeft(); if (!left.size) { petBtnUpd(); return; }
+  const d = today(); if (S.pokes.d !== d) S.pokes = { d, l: [] };
+  S.pokes.l.push(...left.keys()); const n = left.size;
+  addEnergy(2 * n, true); renderTop(); save(); sfx('tap');
+  curWalkers.forEach((w, i) => { if (!w.el.isConnected) return; setTimeout(() => { w.img.animate([{ scale: '1 1' }, { scale: '1.08 .92' }, { scale: '.96 1.05' }, { scale: '1 1' }], { duration: 380, easing: 'ease-out' }); w.bub.textContent = '♥'; w.bub.classList.remove('on', 'long'); void w.bub.offsetWidth; w.bub.classList.add('on'); }, i * 70); });
+  toast(`주민 ${n}명이 간식을 나눠 줬어요 <span class="mc-mini">${UI.bolt}+${2 * n}</span>`, { icon: iconAnimal(1) });
+  petBtnUpd();
+}
 let walkRaf = 0;
 let twInput = performance.now();
 ['pointerdown', 'wheel', 'scroll', 'touchmove', 'keydown'].forEach(t => document.addEventListener(t, () => { twInput = performance.now(); }, { passive: true, capture: true }));
@@ -5041,6 +5080,7 @@ const WALK_SC = { flyingsquirrel: .86, walrus: 1.15 };
 function startWalkers(lanes) {
   cancelAnimationFrame(walkRaf);
   const ws = [];
+  curWalkers = ws;
   lanes.forEach(ln => ln.kinds.forEach((ix, n) => {
     const size = ln.U * .26 * (WALK_SC[ANIMALS[ix].key] || 1), W = ln.x1 - ln.x0;
     const el = document.createElement('div');
@@ -5092,7 +5132,7 @@ function startWalkers(lanes) {
     const d = today();
     if (S.pokes.d !== d) S.pokes = { d, l: [] };
     if (!S.pokes.l.includes(w.key)) {
-      S.pokes.l.push(w.key); addEnergy(2, true); renderTop(); save();
+      S.pokes.l.push(w.key); addEnergy(2, true); renderTop(); save(); petBtnUpd();
       toast(`${esc(ANIMALS[w.ix].name)}${eul(ANIMALS[w.ix].name) === '을' ? '이' : '가'} 간식을 나눠 줬어요 <span class="mc-mini">${UI.bolt}+2</span>`, { icon: iconAnimal(w.ix) });
     }
   }));
