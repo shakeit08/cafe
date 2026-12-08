@@ -92,7 +92,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', () => navigato
 <script>
 // 시작 화면: 들어올 때마다 보여 줌. 이미 해 본 사람은 게임 파일을 미리 받아 두고(기기에 있으면 금방), 처음 온 사람은 시작하기를 눌러야 받기 시작
 (() => {
-  const FILES = [['face.js?v=2.21.91', 11285103], ['game.js?v=2.21.91', 15725473]];
+  const FILES = [['face.js?v=2.21.92', 11285103], ['game.js?v=2.21.92', 15728344]];
   const SK = 'sweet_merge_cafe_save', SEEN = 'mc_start_seen';
   const addScript = src => new Promise((ok, no) => { const e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = no; document.body.appendChild(e); });
   const plain = async () => { for (const [f] of FILES) await addScript(f); };
