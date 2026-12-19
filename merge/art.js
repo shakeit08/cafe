@@ -335,7 +335,7 @@ ANIMALS.push({ key: 'npc_grandma', name: '꿀단 할머니', art: ANIMALS[0].art
 // 11장 이웃: 64~69 리스판, 70~75 웹앱판. 쓰지 않는 판의 이웃은 꺼 둠(ch2 = '__off')
 ANIMALS.push({ key: 'kara', name: '카라', art: ANIMALS[0].art, ch2: 'fountain' }, { key: 'dennis', name: '데니스', art: ANIMALS[0].art, ch2: 'tower' },
   { key: 'isabella', name: '이사벨라', art: ANIMALS[0].art, ch2: 'duomo' }, { key: 'giulia', name: '줄리아', art: ANIMALS[0].art, ch2: 'pizza' },
-  { key: 'dapo', name: '다포', art: ANIMALS[0].art, ch2: 'lemon' }, { key: 'rainier', name: '레이니에르', art: ANIMALS[0].art, ch2: 'mask' });
+  { key: 'dapo', name: '다포', art: ANIMALS[0].art, ch2: 'lemon' }, { key: 'rainier', name: '레니에', art: ANIMALS[0].art, ch2: 'mask' });
 ANIMALS.push({ key: 'canary', name: '새콤', art: ANIMALS[0].art, ch2: 'lemon' }, { key: 'chefbeaver', name: '쭉쭉', art: ANIMALS[0].art, ch2: 'pizza' },
   { key: 'chamois', name: '아슬', art: ANIMALS[0].art, ch2: 'tower' }, { key: 'bolognese', name: '몽실', art: ANIMALS[0].art, ch2: 'duomo' },
   { key: 'peacock', name: '알록', art: ANIMALS[0].art, ch2: 'mask' }, { key: 'wolf', name: '짤랑', art: ANIMALS[0].art, ch2: 'fountain' });

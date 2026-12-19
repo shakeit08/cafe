@@ -747,7 +747,7 @@ if (CH10_ON) {
   CH_GATE[10] = 'bathhouse'; CH_NAME[10] = '별빛 등대섬'; CHS.push(10); VILLAGES[1].chs.push(10);
 }
 // ── 11장 햇살 이탈리아 (세 번째 마을 「두근두근 세계 여행」의 첫 나라) ──
-// 이웃은 판마다 다름. 리스판: 64 카라 65 데니스 66 이사벨라 67 줄리아 68 다포 69 레이니에르 / 웹앱판: 70 새콤 71 쭉쭉 72 아슬 73 몽실 74 알록 75 짤랑
+// 이웃은 판마다 다름. 리스판: 64 카라 65 데니스 66 이사벨라 67 줄리아 68 다포 69 레니에 / 웹앱판: 70 새콤 71 쭉쭉 72 아슬 73 몽실 74 알록 75 짤랑
 const CH11_ON = true;
 const N11 = APP ? { lemon: 70, pizza: 71, tower: 72, duomo: 73, mask: 74, fountain: 75 } : { lemon: 68, pizza: 67, tower: 65, duomo: 66, mask: 69, fountain: 64 };
 const n11 = k => ANIMALS[N11[k]].name;
