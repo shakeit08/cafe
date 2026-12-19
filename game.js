@@ -337,7 +337,7 @@ ANIMALS.push({ key: 'npc_grandma', name: '꿀단 할머니', art: ANIMALS[0].art
 // 11장 이웃: 64~69 리스판, 70~75 웹앱판. 쓰지 않는 판의 이웃은 꺼 둠(ch2 = '__off')
 ANIMALS.push({ key: 'kara', name: '카라', art: ANIMALS[0].art, ch2: 'fountain' }, { key: 'dennis', name: '데니스', art: ANIMALS[0].art, ch2: 'tower' },
   { key: 'isabella', name: '이사벨라', art: ANIMALS[0].art, ch2: 'duomo' }, { key: 'giulia', name: '줄리아', art: ANIMALS[0].art, ch2: 'pizza' },
-  { key: 'dapo', name: '다포', art: ANIMALS[0].art, ch2: 'lemon' }, { key: 'rainier', name: '레이니에르', art: ANIMALS[0].art, ch2: 'mask' });
+  { key: 'dapo', name: '다포', art: ANIMALS[0].art, ch2: 'lemon' }, { key: 'rainier', name: '레니에', art: ANIMALS[0].art, ch2: 'mask' });
 ANIMALS.push({ key: 'canary', name: '새콤', art: ANIMALS[0].art, ch2: 'lemon' }, { key: 'chefbeaver', name: '쭉쭉', art: ANIMALS[0].art, ch2: 'pizza' },
   { key: 'chamois', name: '아슬', art: ANIMALS[0].art, ch2: 'tower' }, { key: 'bolognese', name: '몽실', art: ANIMALS[0].art, ch2: 'duomo' },
   { key: 'peacock', name: '알록', art: ANIMALS[0].art, ch2: 'mask' }, { key: 'wolf', name: '짤랑', art: ANIMALS[0].art, ch2: 'fountain' });
@@ -796,7 +796,7 @@ function lockedScene(name) {
 const esc2 = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 return { CHAINS, CHAIN_KEYS, XMAS_CHAINS, XMAS_ART, SKIN_FACE, ART_ITEMS, ART_GENS, ANIMALS, UI, iconItem, iconGen, genName, hasGenArt, iconBag, iconAnimal, cafeScene, areaScene, lockedScene, SPOT_BOX, CAFE_BOX, paintBox, spotPos, HOUSE, townLot, townFence, TOWN_BG, TOWN_BG2, WALK, ST_IMG, DEB_IMG, ST_DIM, MAP, ART_TOOLS, WHEEL, EXT_FILES, extFill, STORY_IMG, iconRes, iconChest };
 })();
-const VER = '2.21.95';
+const VER = '2.21.96';
 // ===================== GAME =====================
 const { CHAINS, CHAIN_KEYS, XMAS_CHAINS, XMAS_ART, SKIN_FACE, ANIMALS, UI, iconItem, iconGen, genName, hasGenArt, iconBag, iconAnimal, cafeScene, areaScene, lockedScene, SPOT_BOX, CAFE_BOX, paintBox, spotPos, HOUSE, townLot, townFence, TOWN_BG, TOWN_BG2, WALK, ST_IMG, DEB_IMG, ST_DIM, MAP, ART_TOOLS, WHEEL, EXT_FILES, extFill, STORY_IMG, iconRes, iconChest } = ART;
 const TAG = '[달콤 머지 카페]';
@@ -1546,7 +1546,7 @@ if (CH10_ON) {
   CH_GATE[10] = 'bathhouse'; CH_NAME[10] = '별빛 등대섬'; CHS.push(10); VILLAGES[1].chs.push(10);
 }
 // ── 11장 햇살 이탈리아 (세 번째 마을 「두근두근 세계 여행」의 첫 나라) ──
-// 이웃은 판마다 다름. 리스판: 64 카라 65 데니스 66 이사벨라 67 줄리아 68 다포 69 레이니에르 / 웹앱판: 70 새콤 71 쭉쭉 72 아슬 73 몽실 74 알록 75 짤랑
+// 이웃은 판마다 다름. 리스판: 64 카라 65 데니스 66 이사벨라 67 줄리아 68 다포 69 레니에 / 웹앱판: 70 새콤 71 쭉쭉 72 아슬 73 몽실 74 알록 75 짤랑
 const CH11_ON = true;
 const N11 = APP ? { lemon: 70, pizza: 71, tower: 72, duomo: 73, mask: 74, fountain: 75 } : { lemon: 68, pizza: 67, tower: 65, duomo: 66, mask: 69, fountain: 64 };
 const n11 = k => ANIMALS[N11[k]].name;
