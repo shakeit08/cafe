@@ -100,8 +100,25 @@ const CHAINS = {
     name: '크리스마스 캔디케인', gen: '캔디 롤러', color: '#b9dfc6',
     items: ['설탕 시럽', '두 가지 색의 사탕 반죽', '줄무늬 사탕 막대', '캔디케인', '캔디케인 묶음'],
   },
+  seolTteok: {
+    name: '설날 떡국', gen: '떡방아', color: '#e9d8b8',
+    items: ['쌀 한 됫박', '쌀가루', '가래떡', '썰어 둔 떡국 떡', '떡국 한 그릇', '지단 올린 떡국', '설날 떡국 상'],
+  },
+  seolHangwa: {
+    name: '설날 한과', gen: '조청 가마솥', color: '#e7b77a',
+    items: ['찹쌀 반죽', '약과 반죽', '약과', '유과', '한과 접시', '한과 선물 상자'],
+  },
+  seolSikhye: {
+    name: '설날 식혜', gen: '맷돌', color: '#f1e6c8',
+    items: ['엿기름', '삭힌 밥알', '식혜 한 사발', '식혜 주전자', '식혜 항아리'],
+  },
 };
 const XMAS_CHAINS = ['xmas', 'xmasCocoa', 'xmasCandy'];
+// 시즌 재료 계열 (시즌 판에서만 쓰임). SEASON_GEN1 = 생산기가 Lv.1 하나뿐인 계열 (그림은 시즌 폴더의 <계열>-gen.webp)
+const SEOL_CHAINS = ['seolTteok', 'seolHangwa', 'seolSikhye'];
+const SEASON_CHAINS = [...XMAS_CHAINS, ...SEOL_CHAINS];
+const SEASON_GEN1 = ['xmasCocoa', 'xmasCandy', ...SEOL_CHAINS];
+const SEASON_DIR = c => SEOL_CHAINS.includes(c) ? 'seol' : 'christmas';
 const CHAIN_KEYS = Object.keys(CHAINS);
 
 const ART_ITEMS = {
@@ -370,6 +387,9 @@ OVR.xmas[4] = XMAS_ART + 'cookie-tin.webp';
 for (const c of XMAS_CHAINS.slice(1)) {
   OVR[c] = CHAINS[c].items.map((_, i) => c === 'xmasCocoa' && i === 4 ? oldXmasCocoa : `${XMAS_ART}${c}-${i + 1}.webp`);
 }
+// 시즌 그림 폴더 (웹앱 img/<폴더>/, 리스는 플러그인 저장소 sweet_merge_cafe_img/<폴더>/). 빌드에 넣지 않고 저장소에 직접 올림
+const SEASON_ART = dir => dir === 'christmas' ? XMAS_ART : (globalThis.__MC_APP ? `img/${dir}/` : `https://raw.githubusercontent.com/shakeit08/risu-plugins/main/sweet_merge_cafe_img/${dir}/`);
+for (const c of SEOL_CHAINS) OVR[c] = CHAINS[c].items.map((_, i) => `${SEASON_ART('seol')}${c}-${i + 1}.webp`);
 const GEN_IDX = { bakery: 0, coffee: 1, berry: 2, choco: 3, tea: 4, icecream: 5 };
 const imgTag = src => `<img src="${src}" alt="" draggable="false">`;
 // 에너지·코인 아이템 그림 (상자는 그림이 오기 전까지 선물 아이콘)
@@ -387,7 +407,7 @@ const GEN_LV_NAMES = {
   pie: ['사과나무', '사과 바구니', '사과 수레', '밀대와 반죽', '파이 틀', '오븐', '벽돌 화덕', '파이 가게'],
   icecream: ['와플콘', '아이스크림 통', '아이스크림 메이커', '소프트콘 기계', '아이스바 냉동고', '아이스크림 수레', '젤라토 쇼케이스', '아이스크림 가게'],
 };
-const iconGen = (c, gl = 1) => XMAS_CHAINS.indexOf(c) > 0 ? imgTag(`${XMAS_ART}${c}-gen.webp`) : (OVR.genLv && OVR.genLv[c]) ? imgTag(OVR.genLv[c][Math.min(gl, OVR.genLv[c].length) - 1]) : (OVR.genOne && OVR.genOne[c]) ? imgTag(OVR.genOne[c]) : svg(ART_GENS[c]);
+const iconGen = (c, gl = 1) => SEASON_GEN1.includes(c) ? imgTag(`${SEASON_ART(SEASON_DIR(c))}${c}-gen.webp`) : (OVR.genLv && OVR.genLv[c]) ? imgTag(OVR.genLv[c][Math.min(gl, OVR.genLv[c].length) - 1]) : (OVR.genOne && OVR.genOne[c]) ? imgTag(OVR.genOne[c]) : svg(ART_GENS[c]);
 const hasGenArt = c => !!(OVR.genLv && OVR.genLv[c]);
 const genName = (c, gl = 1) => (GEN_LV_NAMES[c] && OVR.genLv && OVR.genLv[c]) ? GEN_LV_NAMES[c][gl - 1] : CHAINS[c].gen;
 const WALK = OVR.walk || {};
@@ -699,6 +719,7 @@ for (const [a, d] of Object.entries(PAINT_D || {})) {
   PAINT[a] = Object.assign({}, d, { behind: d.behind || [], fg: d.fg ? d.fg.map(f => Object.assign({}, f, { u: toUrl(f.u) })) : null, base: d.base.map(toUrl), cut: d.cut ? d.cut.map(c => Object.assign({}, c, { u: toUrl(c.u) })) : null, p: { 1: m(d.p[1]), 2: m(d.p[2]) }, K: d.W / 320 });
 }
 // 바닥 받침이 그려진 소품(5장~)은 따로 그림자를 깔지 않음
+const PAINT_KEYS = Object.fromEntries(Object.keys(PAINT).map(k => [k, 1]));
 const CAFE_BOX = PAINT.cafe ? PAINT.cafe.box : null;
 const PAINT_DEFS = '<defs><filter id="cfDs" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#5b3a32" flood-opacity=".28"/></filter><filter id="cfBl" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="7"/></filter></defs>';
 function spotPos(area, k) {
@@ -748,14 +769,19 @@ function propSvg(P, sp, lv, wl, rect) {
   if (tw && rect === rectOf(P, sp, lv, wl)) inner += `<image href="${P.p[lv][sp]}" x="${tw[0]}" y="${tw[1]}" width="${tw[2]}" height="${tw[3]}" preserveAspectRatio="none"${ground ? '' : ' filter="url(#cfDs)"'}/>`;
   return inner;
 }
-function townLot(area, L) {
+// 시즌 자리 바닥 색: [바깥, 안쪽] (구역마다, 바닥 단계 1·2)
+const LOT_GROUND = { plaza: { 1: ['#e9d6bf', '#f1e2cf'], 2: ['#f4f8fc', '#ffffff'] }, garden: { 1: ['#dcc29a', '#ead6b2'], 2: ['#dcc29a', '#f0dfbe'] } };
+// pick: 시즌 자리에 보일 것 { base: [구역, 바닥 단계], items: [[구역, 소품 키], …] } (광장 그리는 순서대로). 없으면 광장 것만
+function townLot(area, L, pick) {
   const P = PAINT[area]; if (!P) return null;
   const wl = L[P.baseKey] || 0;
   let h = '';
   if (area === 'plaza') {
-    if (!wl) return null;
-    h += `<ellipse cx="750" cy="${P.gy - 70}" rx="620" ry="200" fill="${wl === 2 ? '#f4f8fc' : '#e9d6bf'}" stroke="#5b3a32" stroke-width="7"/><ellipse cx="750" cy="${P.gy - 84}" rx="540" ry="150" fill="${wl === 2 ? '#ffffff' : '#f1e2cf'}"/>`;
-    for (const sp of P.order) { const lv = L[sp] || 0; if (lv) h += propSvg(P, sp, lv, wl, P.rect[sp][lv]); }
+    const [ba, bl] = pick ? pick.base : ['plaza', wl];
+    if (!bl) return null;
+    const g = (LOT_GROUND[ba] || LOT_GROUND.plaza)[bl];
+    h += `<ellipse cx="750" cy="${P.gy - 70}" rx="620" ry="200" fill="${g[0]}" stroke="#5b3a32" stroke-width="7"/><ellipse cx="750" cy="${P.gy - 84}" rx="540" ry="150" fill="${g[1]}"/>`;
+    for (const [ak, sp] of pick ? pick.items : P.order.map(sp => ['plaza', sp])) { const Q = PAINT[ak], lv = L[sp] || 0; if (lv && Q) h += propSvg(Q, sp, lv, Q === P ? wl : L[Q.baseKey] || 0, Q.rect[sp][lv]); }
   } else if (area === 'park') {
     h += `<ellipse cx="720" cy="${1000}" rx="700" ry="110" fill="#a8d77a" stroke="#5b3a32" stroke-width="7"/><ellipse cx="720" cy="${990}" rx="640" ry="80" fill="#bfe28e"/>`;
     if (wl) h += [[300, 985], [560, 1010], [900, 1012], [1140, 985]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="16" fill="#ffb3c1" stroke="#5b3a32" stroke-width="5"/><circle cx="${x}" cy="${y}" r="6" fill="#ffd75a"/>`).join('');

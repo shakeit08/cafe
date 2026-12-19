@@ -2,7 +2,7 @@
 set -e
 python3 paintio.py join  # 장별 paint/ -> paint.json
 python3 ovrio.py join  # 묶음별 ovr/ -> ovr.json
-VER=2.21.96
+VER=2.21.97
 python3 compress.py >&2
 {
 cat <<H
@@ -16,7 +16,7 @@ cat <<H
 H
 echo "const ART = (() => {"
 MC_ED=risu MC_EXT=1 MC_EXT_URL=1 python3 embed.py
-echo "return { CHAINS, CHAIN_KEYS, XMAS_CHAINS, XMAS_ART, SKIN_FACE, ART_ITEMS, ART_GENS, ANIMALS, UI, iconItem, iconGen, genName, hasGenArt, iconBag, iconAnimal, cafeScene, areaScene, lockedScene, SPOT_BOX, CAFE_BOX, paintBox, spotPos, HOUSE, townLot, townFence, TOWN_BG, TOWN_BG2, WALK, ST_IMG, DEB_IMG, ST_DIM, MAP, ART_TOOLS, WHEEL, EXT_FILES, extFill, STORY_IMG, iconRes, iconChest };"
+echo "return { CHAINS, CHAIN_KEYS, XMAS_CHAINS, XMAS_ART, SEOL_CHAINS, SEASON_CHAINS, SEASON_GEN1, SEASON_ART, PAINT_KEYS, SKIN_FACE, ART_ITEMS, ART_GENS, ANIMALS, UI, iconItem, iconGen, genName, hasGenArt, iconBag, iconAnimal, cafeScene, areaScene, lockedScene, SPOT_BOX, CAFE_BOX, paintBox, spotPos, HOUSE, townLot, townFence, TOWN_BG, TOWN_BG2, WALK, ST_IMG, DEB_IMG, ST_DIM, MAP, ART_TOOLS, WHEEL, EXT_FILES, extFill, STORY_IMG, iconRes, iconChest };"
 echo "})();"
 echo "const VER = '$VER';"
 echo

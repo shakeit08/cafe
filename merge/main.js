@@ -1,5 +1,5 @@
 // ===================== GAME =====================
-const { CHAINS, CHAIN_KEYS, XMAS_CHAINS, XMAS_ART, SKIN_FACE, ANIMALS, UI, iconItem, iconGen, genName, hasGenArt, iconBag, iconAnimal, cafeScene, areaScene, lockedScene, SPOT_BOX, CAFE_BOX, paintBox, spotPos, HOUSE, townLot, townFence, TOWN_BG, TOWN_BG2, WALK, ST_IMG, DEB_IMG, ST_DIM, MAP, ART_TOOLS, WHEEL, EXT_FILES, extFill, STORY_IMG, iconRes, iconChest } = ART;
+const { CHAINS, CHAIN_KEYS, XMAS_CHAINS, XMAS_ART, SEOL_CHAINS, SEASON_CHAINS, SEASON_GEN1, SEASON_ART, PAINT_KEYS, SKIN_FACE, ANIMALS, UI, iconItem, iconGen, genName, hasGenArt, iconBag, iconAnimal, cafeScene, areaScene, lockedScene, SPOT_BOX, CAFE_BOX, paintBox, spotPos, HOUSE, townLot, townFence, TOWN_BG, TOWN_BG2, WALK, ST_IMG, DEB_IMG, ST_DIM, MAP, ART_TOOLS, WHEEL, EXT_FILES, extFill, STORY_IMG, iconRes, iconChest } = ART;
 const TAG = '[달콤 머지 카페]';
 const COLS = 7, ROWS = 9, START_ROWS = 6;
 const ROW_COST = { 6: 200, 7: 500, 8: 1000 };
@@ -68,7 +68,7 @@ const AREAS = [
     sp('bkcart', '책 수레', [7, 14], ['없는', '책 가득', '전구 단'], ['책을 실은 수레', '꽃과 꼬마전구']),
     sp('bkboard', '칠판 입간판', [7, 14], ['없는', '책 그림', '꽃 장식'], ['책 그림 칠판', '리본과 꽃 장식']),
   ] },
-  { k: 'plaza', name: '마을 광장', event: true, cur: 'snow', reward: { coins: 600, e: 80 }, perk: null, doneText: '공터가 다 같이 모이는 크리스마스 광장이 됐어요. 시즌 컬렉션에 저장됐어요!', spots: [
+  { k: 'plaza', name: '마을 광장', tab: '2026 크리스마스', event: true, season: 'xmas', cur: 'snow', reward: { coins: 600, e: 80 }, perk: null, doneText: '공터가 다 같이 모이는 크리스마스 광장이 됐어요. 시즌 컬렉션에 저장됐어요!', spots: [
     sp('xbase', '광장', [4, 10], ['방치된', '말끔한', '눈 덮인'], ['돌바닥과 가로등을 놓아요', '겨울 단장을 해요']),
     sp('xtree', '크리스마스 트리', [6, 14], ['없는', '반짝이는', '별 단'], ['장식볼 달린 트리', '별과 리본 장식']),
     sp('xarch', '조명 아치', [5, 12], ['없는', '불 켜진', '별 단'], ['꼬마전구 아치', '리본과 별 장식']),
@@ -76,6 +76,16 @@ const AREAS = [
     sp('xgift', '선물 더미', [4, 10], ['없는', '리본 단', '반짝이는'], ['리본 묶은 선물 상자', '꼬마전구와 눈']),
     sp('xcocoa', '핫초코 노점', [6, 13], ['없는', '김 나는', '화환 단'], ['따끈한 핫초코 가게', '화환과 등불']),
     sp('xsled', '썰매', [5, 11], ['없는', '선물 실은', '등불 단'], ['선물 자루 실은 썰매', '등불과 호랑가시']),
+  ] },
+  // 새해 한옥 정원: 크리스마스 광장과 같은 자리(지도의 시즌 자리)를 쓰고, 자리마다 어느 시즌 물건을 둘지 고름(SLOT_OF)
+  { k: 'garden', name: '새해 한옥 정원', tab: '2027 새해 한옥', event: true, season: 'seol', cur: 'bok', reward: { coins: 600, e: 80 }, perk: null, doneText: '마당이 설날 손님을 맞는 한옥 정원이 됐어요. 시즌 컬렉션에 저장됐어요!', spots: [
+    sp('hbase', '한옥 마당', [4, 10], ['빈', '말끔한', '잔치 준비한'], ['흙을 고르고 돌담을 쌓아요', '청사초롱과 오색 천을 달아요']),
+    sp('hgate', '한옥 대문', [5, 12], ['없는', '기와 얹은', '초롱 단'], ['기와 얹은 나무 대문', '청사초롱과 오색 천']),
+    sp('hplum', '매화나무', [6, 14], ['없는', '꽃 핀', '복주머니 단'], ['하얗고 분홍빛인 매화', '가지마다 복주머니']),
+    sp('hjang', '장독대', [4, 10], ['없는', '반질반질한', '금줄 두른'], ['크고 작은 장독들', '금줄과 복주머니']),
+    sp('hkite', '연 걸이', [4, 10], ['없는', '방패연 단', '꼬리연 단'], ['대나무 장대에 방패연', '꼬리연과 오색 꼬리']),
+    sp('htteok', '떡 노점', [6, 13], ['없는', '김 나는', '초롱 단'], ['알록달록 떡 노점', '청사초롱과 오색 천']),
+    sp('hyut', '윷놀이 멍석', [5, 11], ['없는', '윷 놓인', '오색 테두리'], ['멍석과 윷가락', '오색 테두리와 말판']),
   ] },
   { k: 'station', name: '구름언덕역', reward: { coins: 1200, e: 150 }, perk: '주문 코인 +20%', doneText: '기차가 다시 서고, 새 이웃들이 찾아와요.', spots: [
     sp('stwall', '역사 건물', [9, 17], ['무너진', '파란 지붕', '시계탑'], ['크림색 벽에 파란 지붕', '시계탑과 장식 기둥']),
@@ -294,7 +304,9 @@ const AREAS = [
     sp('yttrunk', '여행 가방', [14, 23], ['없는', '하나', '모자 얹은'], ['여행 가방 하나', '가방 두 개와 밀짚모자']),
   ] },
 ];
-{ const pi = AREAS.findIndex(a => a.k === 'plaza'); AREAS.push(AREAS.splice(pi, 1)[0]); }
+for (const k of ['plaza', 'garden']) { const pi = AREAS.findIndex(a => a.k === k); AREAS.push(AREAS.splice(pi, 1)[0]); }
+// 지도의 시즌 자리: 0 바닥 + 물건 6자리. 시즌마다 같은 자리에 들어갈 물건 (S.pick[자리] = 그 자리에 보일 구역 k)
+const SLOT_OF = { xbase: 0, xarch: 1, xtree: 2, xgift: 3, xsnow: 4, xcocoa: 5, xsled: 6, hbase: 0, hgate: 1, hplum: 2, hjang: 3, hkite: 4, htteok: 5, hyut: 6 };
 const STREET = {
   1: [['lamp', '가로등', .42], ['bench', '벤치', .21], ['fbox', '꽃 상자', .18], ['bike', '자전거 거치대', .2], ['tap', '수돗가', .27], ['board', '마을 게시판', .3],
     ['stand', '꽃 선반', .3], ['balloon', '풍선 수레', .36], ['bin', '휴지통', .17], ['fount', '분수', .27], ['sign', '이정표', .33], ['picnic', '피크닉 테이블', .21]],
@@ -752,7 +764,7 @@ const CH11_ON = true;
 const N11 = APP ? { lemon: 70, pizza: 71, tower: 72, duomo: 73, mask: 74, fountain: 75 } : { lemon: 68, pizza: 67, tower: 65, duomo: 66, mask: 69, fountain: 64 };
 const n11 = k => ANIMALS[N11[k]].name;
 const AREAS11 = [
-  { k: 'lemon', ch: 11, name: `${n11('lemon')} 레몬 나무 가게`, reward: { coins: 12000, e: 0 }, once: ['e', 50], perk: null, doneText: '시렁마다 노란 레몬이 주렁주렁 열렸어요.', spots: [
+  { k: 'lemon', ch: 11, name: '아말피 레몬 가게', reward: { coins: 12000, e: 0 }, once: ['e', 50], perk: null, doneText: '시렁마다 노란 레몬이 주렁주렁 열렸어요.', spots: [
     sp('lmwall', '레몬 가게', [20, 30], ['금 간', '하얀', '레몬 열린'], ['하얀 벽과 덩굴 시렁', '주렁주렁 레몬과 파란 문']),
     sp('lmwin', '진열창', [17, 27], ['깨진', '레모네이드 한 병', '레몬 가득'], ['레모네이드 유리병', '레몬청 병과 레몬 장식 줄']),
     sp('lmsign', '간판', [16, 26], ['없는', '나무', '레몬'], ['레몬 간판이 걸려요', '레몬 그림 간판']),
@@ -760,7 +772,7 @@ const AREAS11 = [
     sp('lmcrate', '레몬 상자', [16, 25], ['없는', '빈', '레몬 가득'], ['나무 상자', '레몬 담은 파란 상자']),
     sp('lmstool', '의자', [16, 25], ['없는', '나무', '레모네이드 놓인'], ['작은 나무 의자', '레모네이드 병과 컵']),
   ] },
-  { k: 'pizza', ch: 11, name: `${n11('pizza')} 화덕 피자집`, reward: { coins: 12200, e: 0 }, once: ['cut', 1], perk: null, doneText: '화덕에 불이 붙고 피자 굽는 냄새가 퍼져요.', spots: [
+  { k: 'pizza', ch: 11, name: '나폴리 피자집', reward: { coins: 12200, e: 0 }, once: ['cut', 1], perk: null, doneText: '화덕에 불이 붙고 피자 굽는 냄새가 퍼져요.', spots: [
     sp('pzwall', '피자집', [20, 30], ['무너진', '크림색', '주황 지붕'], ['기와지붕과 화덕', '불 지핀 화덕과 피자 장식']),
     sp('pzwin', '진열창', [17, 27], ['깨진', '피자 삽 하나', '피자 가득'], ['나무 피자 삽', '갓 구운 피자와 토마토 병']),
     sp('pzsign', '간판', [16, 26], ['없는', '나무', '피자'], ['피자 간판이 걸려요', '피자 그림 간판']),
@@ -768,7 +780,7 @@ const AREAS11 = [
     sp('pzbask', '바구니', [16, 25], ['없는', '빈', '토마토 가득'], ['짚 바구니', '토마토와 바질']),
     sp('pzrack', '주걱 걸이', [16, 25], ['없는', '빈', '주걱 걸린'], ['나무 받침대', '피자 주걱과 체크 수건']),
   ] },
-  { k: 'tower', ch: 11, name: `${n11('tower')} 기울어진 탑 커피 바`, reward: { coins: 12400, e: 0 }, once: ['up', 1], perk: null, doneText: '기울어진 탑에서 종이 울리고 커피 향이 퍼져요.', spots: [
+  { k: 'tower', ch: 11, name: '피사탑 에스프레소 바', reward: { coins: 12400, e: 0 }, once: ['up', 1], perk: null, doneText: '기울어진 탑에서 종이 울리고 커피 향이 퍼져요.', spots: [
     sp('cfwall', '기울어진 탑', [20, 30], ['금 간', '하얀', '금빛 띠 두른'], ['하얀 탑과 종', '금빛 아치와 주황 지붕']),
     sp('cfwin', '창', [17, 27], ['깨진', '잔 하나', '커피 도구 가득'], ['에스프레소 잔', '커피 기계와 잔, 원두 병']),
     sp('cfsign', '간판', [16, 26], ['없는', '나무', '커피잔'], ['커피 바 간판이 걸려요', '커피잔 모양 간판']),
@@ -776,7 +788,7 @@ const AREAS11 = [
     sp('cfbarrel', '커피통', [16, 25], ['없는', '빈', '원두 가득'], ['나무통', '원두와 리본']),
     sp('cfstone', '돌 받침', [16, 25], ['없는', '빈', '탑 모형 올린'], ['돌 받침', '작은 탑 모형']),
   ] },
-  { k: 'duomo', ch: 11, name: `${n11('duomo')} 둥근 지붕 과자점`, reward: { coins: 12600, e: 0 }, once: ['bag', 2], perk: null, doneText: '둥근 지붕 아래 마카롱이 알록달록 쌓였어요.', spots: [
+  { k: 'duomo', ch: 11, name: '피렌체 과자점', reward: { coins: 12600, e: 0 }, once: ['bag', 2], perk: null, doneText: '둥근 지붕 아래 마카롱이 알록달록 쌓였어요.', spots: [
     sp('dmwall', '과자점', [20, 30], ['금 간', '크림색', '주황 돔'], ['둥근 지붕과 장미 창', '주황 돔과 분홍 문']),
     sp('dmwin', '진열창', [17, 27], ['깨진', '빈 접시', '과자 가득'], ['케이크 받침과 유리병', '마카롱 탑과 케이크, 쿠키']),
     sp('dmsign', '간판', [16, 26], ['없는', '크림색', '분홍'], ['과자 간판이 걸려요', '마카롱 달린 간판']),
@@ -784,7 +796,7 @@ const AREAS11 = [
     sp('dmstand', '과자 탁자', [16, 25], ['없는', '빈', '마카롱 올린'], ['탁자와 3단 접시', '알록달록 마카롱']),
     sp('dmtrolley', '과자 수레', [16, 25], ['없는', '빈', '케이크 실은'], ['나무 수레', '케이크와 쿠키 병']),
   ] },
-  { k: 'mask', ch: 11, name: `${n11('mask')} 곤돌라 가면 공방`, reward: { coins: 12800, e: 0 }, once: ['e', 50], perk: null, doneText: '가면이 반짝이고 곤돌라가 물 위에 떴어요.', spots: [
+  { k: 'mask', ch: 11, name: '베네치아 가면 공방', reward: { coins: 12800, e: 0 }, once: ['e', 50], perk: null, doneText: '가면이 반짝이고 곤돌라가 물 위에 떴어요.', spots: [
     sp('mqwall', '가면 공방', [20, 30], ['금 간', '크림색', '분홍'], ['뾰족 창과 발코니', '분홍 벽과 가면 장식']),
     sp('mqwin', '2층 창', [17, 27], ['깨진', '가면 하나', '가면 가득'], ['하얀 가면', '가면 셋과 등불, 커튼']),
     sp('mqsign', '간판', [16, 26], ['없는', '나무', '초록'], ['가면 간판이 걸려요', '가면 그림 간판']),
@@ -792,7 +804,7 @@ const AREAS11 = [
     sp('mqrack', '가면 걸이', [16, 25], ['없는', '빈', '가면 걸린'], ['나무 걸이', '가면과 깃털']),
     sp('mqchest', '의상 상자', [16, 25], ['없는', '닫힌', '망토 든'], ['나무 상자', '망토와 가면이 든 상자']),
   ] },
-  { k: 'fountain', ch: 11, name: `${n11('fountain')} 소원 분수 광장`, reward: { coins: 13200, e: 0 }, perk: '룰렛 하루 1번 더', doneText: '분수에 다시 물이 흐르고 동전이 반짝여요. 햇살 이탈리아 완성! 11장 완성!', spots: [
+  { k: 'fountain', ch: 11, name: '트레비 분수 광장', reward: { coins: 13200, e: 0 }, perk: '룰렛 하루 1번 더', doneText: '분수에 다시 물이 흐르고 동전이 반짝여요. 햇살 이탈리아 완성! 11장 완성!', spots: [
     sp('ftwall', '소원 분수', [21, 31], ['마른', '하얀', '물 흐르는'], ['하얀 기둥과 조개 장식', '금빛 장식과 무지개 물줄기']),
     sp('ftwin', '위쪽 창', [17, 27], ['깨진', '커튼 친', '꽃 핀'], ['크림색 커튼', '등불과 제라늄']),
     sp('ftsign', '명판', [16, 26], ['없는', '돌', '황금'], ['소원 명판이 걸려요', '금테 두른 명판']),
@@ -859,7 +871,66 @@ const XMAS_STORIES = {
     ],
   },
 };
-const XMAS_MAIL_IDS = new Set(Object.values(XMAS_STORIES).map(event => event.scene));
+const SEOL_STORIES = {
+  seolTteok: {
+    scene: 'seol_tteok', resident: 'pufferfish', title: '빵빵의 떡국', reward: { x: [3] },
+    letter: '떡국 한 그릇 먹었으니 사장님도 한 살 더 먹었어! 새해 복 많이 받아!',
+    lines: [
+      ['pufferfish', '빵! 사장님, 첫 그릇은 사장님 거야. 지단도 제일 예쁜 걸로 올렸어!'],
+      ['cat', '…후후 불어야 해. 떡이 생각보다 뜨거워.'],
+      ['sloth', '…떡국… 한 그릇 먹으면… 한 살… 음냐…'],
+      ['pufferfish', '꾸벅은 숟가락 든 채로 잠들었네. 한 그릇은 따뜻하게 남겨 둘게!'],
+    ],
+  },
+  seolHangwa: {
+    scene: 'seol_hangwa', resident: 'jellyfish', title: '둥실의 한과 접시', reward: { e: 80 },
+    letter: '한과 접시 다 같이 채워서 즐거웠어~ 남은 약과는 사장님 몫으로 챙겨 뒀어!',
+    lines: [
+      ['jellyfish', '둥실둥실~ 약과는 꽃 모양이 위로 오게, 이렇게 올리면 완성!'],
+      ['husky', '쌩쌩! 한과 상자 가져왔어! 보자기 매듭은 내가 묶었어!'],
+      ['fox', '유과 한 입 먹었는데 바삭! 소리가 엄청 커. 방금 그 소리도 찍고 싶다.'],
+      ['jellyfish', '사장님도 하나 집어 봐~ 부스러기는 우리가 같이 치울게!'],
+    ],
+  },
+  seolSikhye: {
+    scene: 'seol_sikhye', resident: 'dog', title: '콩떡의 식혜 한 잔', reward: { x: [2] },
+    letter: '식혜 따르는 거 이제 안 흘리고 잘해! 사장님 잔은 언제든 채워 줄게!',
+    lines: [
+      ['dog', '킁킁, 달콤한 냄새! 사장님 잔부터 채울게. 넘치지 않게 조심조심…'],
+      ['frog', '밥알이 동동 떠 있어! 이거 꼭 작은 뗏목 같아.'],
+      ['bat', '저는 여기 처마에 매달려서 마실게요. 안 흘려요, 정말이에요.'],
+      ['dog', '다 같이 건배! 올해도 사장님 가게에 맛있는 냄새가 가득하길!'],
+    ],
+  },
+};
+// ── 시즌 표 ──
+// 시즌 하나 = 한 줄. 새 시즌은 여기에 한 줄 더하고, 재료 계열(art.js)·꾸미기 자리(AREAS, event: true)·이야기·옷만 채우면 됨.
+// on(d): 그 날짜가 시즌 기간인지. key(d): 패스·정산을 시즌마다 따로 두기 위한 이름(같은 시즌이 해마다 돌아와도 구분).
+const SEASONS = [
+  {
+    id: 'xmas', name: '크리스마스', board: '크리스마스 판', area: 'plaza', base: 'xbase', cur: 'snow', curName: '눈송이', range: '12월 1일~1월 7일', until: '1월 7일',
+    on: d => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 7), key: d => 'xmas' + (d.getMonth() === 0 ? d.getFullYear() - 1 : d.getFullYear()),
+    chains: XMAS_CHAINS, gens: [['xmas', 3], ['xmasCocoa', 2], ['xmasCandy', 4]], stories: XMAS_STORIES, mailTi: '크리스마스 선물',
+    st: { intro: 'xmas_intro', clean: 'xmas_clean', end: 'xmas_end' }, passName: '크리스마스 시즌 패스', skinF: 'rabbit_santa', skinG: 'bear_tree', btn: 'ev_xmas',
+    talk: ['광장 트리 보러 갈래?', '눈송이 많이 모았어?', '메리 크리스마스!'], cls: '',
+  },
+  {
+    id: 'seol', name: '설맞이', board: '설맞이 판', area: 'garden', base: 'hbase', cur: 'bok', curName: '복주머니', range: '1월 25일~2월 21일', until: '2월 21일',
+    // 설날은 해마다 날짜가 달라서 해마다 기간을 적어 둠 (적지 않은 해에는 열리지 않음)
+    days: {},   // 그림이 들어오면 { 2027: [[1, 25], [2, 21]] } 로 켬
+    on(d) { const r = this.days[d.getFullYear()]; if (!r) return false; const n = (d.getMonth() + 1) * 100 + d.getDate(); return n >= r[0][0] * 100 + r[0][1] && n <= r[1][0] * 100 + r[1][1]; },
+    key: d => 'seol' + d.getFullYear(),
+    chains: SEOL_CHAINS, gens: [['seolTteok', 3], ['seolHangwa', 2], ['seolSikhye', 4]], stories: SEOL_STORIES, mailTi: '설날 선물',
+    st: { intro: 'seol_intro', clean: 'seol_clean', end: 'seol_end' }, passName: '설맞이 시즌 패스', skinF: 'rabbit_hanbok', skinG: 'bear_hanbok', btn: 'ev_seol',
+    talk: ['떡국 먹었어?', '복주머니 많이 모았어?', '새해 복 많이 받아!'], cls: 'seol',
+  },
+];
+const seasonOf = id => SEASONS.find(x => x.id === id) || null;
+const curSeason = () => { const d = new Date(); return SEASONS.find(x => x.on(d)) || null; };
+const seasonOfChain = c => SEASONS.find(x => x.chains.includes(c)) || null;
+const seasonOfArea = A => A && A.season ? seasonOf(A.season) : null;
+const SEASON_STORIES = Object.assign({}, ...SEASONS.map(x => x.stories));
+const XMAS_MAIL_IDS = new Set(Object.values(SEASON_STORIES).map(event => event.scene));
 const residentIndex = key => ANIMALS.findIndex(animal => animal.key === key);
 const STORY = {
   chestnut: [
@@ -1089,6 +1160,23 @@ const STORY = {
     [5, '크리스마스 끝났다… 그래도 광장은 그대로야!'],
     [5, '내년에도 하자! 장식은 시즌 컬렉션에 잘 넣어 뒀어.'],
   ],
+  seol_intro: [
+    [1, '사장님, 곧 설날이야! 크리스마스 때 꾸민 광장 자리 기억나지?', 0],
+    [0, '이번엔 거기를 한옥 마당으로 꾸며 보자. 다 같이 떡국 먹고 윷놀이도 하고!'],
+    [3, '복주머니를 모아서 꾸미면 돼! 주방에 설맞이 판도 열어 뒀어.'],
+  ],
+  seol_clean: [
+    [2, '흙 고르니까 마당이 꽤 넓네. …볕도 잘 들고.'],
+  ],
+  garden: [
+    [1, '청사초롱에 불 켜졌다! 진짜 설날 같아.'],
+    [3, '윷 던질 사람? 나 모 나올 것 같아!'],
+    [0, '다들 와 줘서 고마워. 새해 복 많이 받아!'],
+  ],
+  seol_end: [
+    [4, '설날 잔치 끝났다… 그래도 마당은 그대로야!'],
+    [4, '꾸민 물건은 시즌 컬렉션에 잘 넣어 뒀어. 광장에서 바꿔 놓을 수도 있어!'],
+  ],
   station: [
     [0, '삐익— 기차가 다시 서기 시작했어! 소식 듣고 새 이웃들이 이사 온대.'],
     [1, '텅 비었던 거리가 이렇게 북적이다니, 꿈만 같아.'],
@@ -1138,10 +1226,12 @@ const D = k => (S && S.decor ? S.decor[k] || 0 : 0);
 const done = k => !!(S && S.areaDone && S.areaDone[k]);
 const areaCount = a => a.spots.reduce((s, d) => s + D(d.k), 0);
 const areaFull = a => areaCount(a) >= a.spots.length * 2;
-const evOn = () => { const d = new Date(), mo = d.getMonth() + 1; return mo === 12 || (mo === 1 && d.getDate() <= 7); };
-const areaOpen = i => AREAS[i].event ? (evOn() || areaCount(AREAS[i]) > 0) : (i === 0 || areaFull(AREAS[i - 1])) && chOpen(AREAS[i].ch || 1);
-const curOf = a => a.cur === 'snow' ? 'snow' : 'stars';
-for (const { scene, lines } of Object.values(XMAS_STORIES)) {
+const evOn = () => !!curSeason();
+// 시즌 꾸미기 자리는 그 시즌 그림이 들어와 있을 때만 씀 (PAINT에 없으면 숨김)
+const areaArt = A => !A.event || !!PAINT_KEYS[A.k];
+const areaOpen = i => AREAS[i].event ? areaArt(AREAS[i]) && ((curSeason() && curSeason().id === AREAS[i].season) || areaCount(AREAS[i]) > 0) : (i === 0 || areaFull(AREAS[i - 1])) && chOpen(AREAS[i].ch || 1);
+const curOf = a => a.cur || 'stars';
+for (const { scene, lines } of Object.values(SEASON_STORIES)) {
   STORY[scene] = lines.map(([key, text]) => [residentIndex(key), text]);
 }
 const MC = () => S.onEv && S.ev ? S.ev.chains : S.chains;
@@ -1185,7 +1275,7 @@ function newState() {
     board, rows: START_ROWS, chains: ['bakery', 'coffee'], orders: [],
     disc: Object.fromEntries(CHAIN_KEYS.map(c => [c, c === 'bakery' || c === 'coffee' ? [1] : []])),
     settings: { chatE: 3, sfx: 2, haptic: true, story: true, mhint: true, bgm: true, bgmV: .5 }, story: { intro: false, seen: {} }, giftDay: '', shop: { day: '', buys: 0 }, mail: { list: [], got: { [CH5_ENERGY_MAIL]: 1 }, am: '', pm: '' }, tut: { k: 0, t: 0 },
-    stats: { merges: 0, orders: 0, made: 0 }, pendingGens: [], pendingItems: [], gdisc: {}, chatBonus: 0, snow: 0, gen2: true, daily: { d: '', it: [], got: [], re: 0 }, ev: null, onEv: false, evTab: false, coll: { xmasMenuUpdate: true }, pokes: { d: '', l: [] }, seenVer: '', street: {}, vdone: {}, stBeat: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }, spin: { d: '' }, tools: { cut: 0, up: 0 }, tbuy: { d: '', cut: 0, up: 0 }, store: [], storeN: STORE_START, nextId: 1,
+    stats: { merges: 0, orders: 0, made: 0 }, pendingGens: [], pendingItems: [], gdisc: {}, chatBonus: 0, snow: 0, bok: 0, pick: {}, gen2: true, daily: { d: '', it: [], got: [], re: 0 }, ev: null, onEv: false, evTab: false, coll: { xmasMenuUpdate: true }, pokes: { d: '', l: [] }, seenVer: '', street: {}, vdone: {}, stBeat: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }, spin: { d: '' }, tools: { cut: 0, up: 0 }, tbuy: { d: '', cut: 0, up: 0 }, store: [], storeN: STORE_START, nextId: 1,
     stars: 0, decor: Object.fromEntries(ALL_SPOTS.map(d => [d.k, 0])), areaDone: {},
   };
   while (st.orders.length < 3) st.orders.push(genOrder(st));
@@ -1235,13 +1325,13 @@ function sanitize(o) {
     if (item?.b && Array.isArray(item.in)) return validItem({ ...item, in: item.in.map(savedItem) });
     return savedItem(item);
   };
-  for (const k of ['level', 'xp', 'coins', 'energy', 'eTs', 'rows', 'savedAt', 'chatBonus', 'nextId', 'stars', 'snow']) {
+  for (const k of ['level', 'xp', 'coins', 'energy', 'eTs', 'rows', 'savedAt', 'chatBonus', 'nextId', 'stars', 'snow', 'bok']) {
     if (typeof o[k] === 'number' && isFinite(o[k])) s[k] = o[k];
   }
   s.level = Math.max(1, Math.floor(s.level));
   s.rows = Math.min(ROWS, Math.max(START_ROWS, Math.floor(s.rows)));
   s.board = Array.from({ length: COLS * ROWS }, (_, i) => savedSlot(o.board[i]));
-  if (Array.isArray(o.chains)) s.chains = o.chains.filter(c => CHAINS[c] && !XMAS_CHAINS.includes(c));
+  if (Array.isArray(o.chains)) s.chains = o.chains.filter(c => CHAINS[c] && !SEASON_CHAINS.includes(c));
   if (!s.chains.length) s.chains = ['bakery', 'coffee'];
   if (o.disc && typeof o.disc === 'object') for (const c of CHAIN_KEYS) s.disc[c] = Array.isArray(o.disc[c]) ? o.disc[c].filter(n => n >= 1 && n <= CHAINS[c].items.length) : [];
   if (updateXmas && s.disc.xmas.includes(5)) {
@@ -1290,29 +1380,34 @@ function sanitize(o) {
   if (o.spin && typeof o.spin.d === 'string') s.spin = { d: o.spin.d, n: Number.isInteger(o.spin.n) && o.spin.n > 0 ? o.spin.n : 1 };
   if (o.tbuy && typeof o.tbuy.d === 'string') s.tbuy = { d: o.tbuy.d, cut: +o.tbuy.cut || 0, up: +o.tbuy.up || 0 };
   if (o.stats) for (const k in s.stats) s.stats[k] = +o.stats[k] || 0;
-  if (Array.isArray(o.pendingGens)) s.pendingGens = o.pendingGens.filter(c => CHAINS[c] && XMAS_CHAINS.indexOf(c) <= 0);
+  if (Array.isArray(o.pendingGens)) s.pendingGens = o.pendingGens.filter(c => CHAINS[c] && !SEASON_GEN1.includes(c));
   if (Array.isArray(o.pendingItems)) s.pendingItems = o.pendingItems.map(savedSlot).filter(Boolean);
   for (const a of AREAS) if (a.gen && s.areaDone[a.k] && !s.chains.includes(a.gen)) { s.chains.push(a.gen); if (!s.pendingGens.includes(a.gen)) s.pendingGens.push(a.gen); }
   s.orders = Array.isArray(o.orders) ? o.orders.filter(od => od && Array.isArray(od.req) && od.req.length && od.req.every(r => CHAINS[r.c] && r.l >= 1 && r.l <= CHAINS[r.c].items.length)).slice(0, 3) : [];
   s.orders = s.orders.map(od => od.req.filter(r => r.l >= ORD_HI).length > 1 ? genOrder(s) : od);
   while (s.orders.length < 3) s.orders.push(genOrder(s));
   if (o.ev && Array.isArray(o.ev.board)) {
+    const se = seasonOf(o.ev.sid) || SEASONS[0];
     const ev = {
+      sid: se.id,
       board: Array.from({ length: COLS * ROWS }, (_, i) => { const it = savedSlot(o.ev.board[i]); return it && !it.b ? it : null; }),
       rows: Math.min(ROWS, Math.max(START_ROWS, Math.floor(+o.ev.rows || START_ROWS))),
-      chains: [...XMAS_CHAINS],
+      chains: [...se.chains],
       orders: Array.isArray(o.ev.orders) ? o.ev.orders.filter(od => od && Array.isArray(od.req) && od.req.length &&
-        od.req.every(r => r && XMAS_CHAINS.includes(r.c) && Number.isInteger(r.l) && r.l >= 1 && r.l <= CHAINS[r.c].items.length)).slice(0, 3) : [],
+        od.req.every(r => r && se.chains.includes(r.c) && Number.isInteger(r.l) && r.l >= 1 && r.l <= CHAINS[r.c].items.length)).slice(0, 3) : [],
     };
-    if (updateXmas) ev.orders = ev.orders.map(od => ({ ...od, req: od.req.map(savedItem) }));
+    if (updateXmas && se.id === 'xmas') ev.orders = ev.orders.map(od => ({ ...od, req: od.req.map(savedItem) }));
     fillEvOrders(s, ev);
-    ensureXmasGenerators(ev.board, ev.rows);
+    ensureSeasonGens(ev.board, ev.rows, se);
     s.ev = ev;
   }
-  if (!o.gen2) for (const L of [s.board, s.store, s.pendingItems, s.ev && s.ev.board]) for (const it of L || []) if (it && it.g && !it.gl && !XMAS_CHAINS.includes(it.g)) it.gl = 2;
+  if (!o.gen2) for (const L of [s.board, s.store, s.pendingItems, s.ev && s.ev.board]) for (const it of L || []) if (it && it.g && !it.gl && !SEASON_CHAINS.includes(it.g)) it.gl = 2;
   s.gen2 = true;
   if (o.daily && typeof o.daily.d === 'string' && Array.isArray(o.daily.it)) s.daily = { d: o.daily.d, re: Math.max(0, Math.min(20, Math.floor(+o.daily.re || 0))), got: [0, 1, 2].map(i => !!(o.daily.got || [])[i]),
-    it: o.daily.it.slice(0, 3).map(x => x && CHAINS[x.g] && !XMAS_CHAINS.includes(x.g) ? { g: x.g } : x && CHAINS[x.c] && !XMAS_CHAINS.includes(x.c) ? { c: x.c, l: 1 } : null).filter(Boolean) };
+    it: o.daily.it.slice(0, 3).map(x => x && CHAINS[x.g] && !SEASON_CHAINS.includes(x.g) ? { g: x.g } : x && CHAINS[x.c] && !SEASON_CHAINS.includes(x.c) ? { c: x.c, l: 1 } : null).filter(Boolean) };
+  if (o.yut && typeof o.yut.key === 'string') { const Y = o.yut, okp = p => p === 0 || (YUT_XY[p] != null); s.yut = { key: Y.key, pos: okp(Y.pos) ? Y.pos : 0, tr: Array.isArray(Y.tr) ? Y.tr.filter(okp).slice(-40) : [], laps: Math.max(0, Math.floor(+Y.laps || 0)), n: Math.max(0, Math.min(999, Math.floor(+Y.n || 0))), free: typeof Y.free === 'string' ? Y.free : '' }; }
+  if (o.sebae && typeof o.sebae.key === 'string') s.sebae = { key: o.sebae.key, n: Math.max(0, Math.min(99, Math.floor(+o.sebae.n || 0))), last: typeof o.sebae.last === 'string' ? o.sebae.last : '' };
+  if (o.pick && typeof o.pick === 'object') for (const k in o.pick) { const A = AREAS.find(a => a.event && a.k === o.pick[k]); if (A && +k >= 0 && +k <= 6) s.pick[+k] = A.k; }
   scanGens(s);
   autoClear(s);
   const plaza = AREAS.find(a => a.k === 'plaza');
@@ -1337,18 +1432,18 @@ function fillEvOrders(s, ev) {
   while (ev.orders.length < 3) ev.orders.push(genOrder(t));
   s.nextId = t.nextId;
 }
-function ensureXmasGenerators(board, rows) {
-  for (const [c, preferred] of [['xmasCocoa', 2], ['xmasCandy', 4]]) {
+function ensureSeasonGens(board, rows, se) {
+  for (const [c, preferred] of se.gens.filter(([c]) => SEASON_GEN1.includes(c))) {
     if (board.some(it => it?.g === c)) continue;
     const i = !board[preferred] ? preferred : board.findIndex((it, n) => n < rows * COLS && !it);
     if (i >= 0) board[i] = { g: c };
   }
 }
-function newEv() {
-  const ev = { board: Array(COLS * ROWS).fill(null), rows: START_ROWS, chains: [...XMAS_CHAINS], orders: [] };
-  ev.board[3] = { g: 'xmas' };
-  ensureXmasGenerators(ev.board, ev.rows);
-  if (!S.disc.xmas.includes(1)) S.disc.xmas.push(1);
+function newEv(se) {
+  const ev = { sid: se.id, board: Array(COLS * ROWS).fill(null), rows: START_ROWS, chains: [...se.chains], orders: [] };
+  for (const [c, i] of se.gens) if (!SEASON_GEN1.includes(c)) ev.board[i] = { g: c };
+  ensureSeasonGens(ev.board, ev.rows, se);
+  for (const c of se.chains) if (!S.disc[c].includes(1)) S.disc[c].push(1);
   fillEvOrders(S, ev);
   return ev;
 }
@@ -1374,6 +1469,9 @@ const ITEM_DESC = {
   xmas: ["생강 향이 솔솔 나는 쿠키 반죽이에요.", "방긋 웃는 진저브레드맨이에요.", "사뿐이 아이싱으로 옷을 입혀 준 진저맨이에요.", "트리에 매달아 두는 크리스마스 쿠키예요.", "진저맨과 별 쿠키를 리본 달린 통에 담았어요.", "광장에서 다 함께 지은 달콤한 과자 집이에요.", "크리스마스 밤을 밝히는 눈꽃 케이크예요."],
   xmasCocoa: ['진한 코코아 향이 나는 가루예요.', '코코아를 부드럽게 갠 초콜릿 베이스예요.', '우유를 넣고 냄비에서 데웠어요.', '호랑가시나무가 그려진 머그컵에 담았어요.', '포근이 마시멜로를 세 개 띄운 핫초코예요.', '광장에서 나눠 마실 핫초코 두 잔이에요.'],
   xmasCandy: ['냄비에서 보글보글 끓는 설탕 시럽이에요.', '빨간 반죽과 하얀 반죽을 준비했어요.', '두 색을 함께 굴려 줄무늬를 만들었어요.', '끝을 구부려 사탕 지팡이를 만들었어요.', '사뿐이 트리에 달려고 초록 리본으로 묶었어요.'],
+  seolTteok: ['방앗간에 가져갈 하얀 쌀 한 됫박이에요.', '곱게 빻은 보송보송한 쌀가루예요.', '길쭉하게 뽑아낸 말랑한 가래떡이에요.', '빵빵이 어슷하게 썰어 둔 떡국 떡이에요.', '김이 모락모락 나는 떡국 한 그릇이에요.', '노랗고 하얀 지단을 올린 떡국이에요.', '반찬까지 차린 설날 떡국 상이에요.'],
+  seolHangwa: ['쫀득하게 치댄 찹쌀 반죽이에요.', '꿀을 넣어 반죽한 약과 반죽이에요.', '꽃 모양으로 찍어 낸 반질반질한 약과예요.', '튀밥을 묻힌 바삭한 유과예요.', '둥실이 예쁘게 담은 한과 접시예요.', '쌩쌩이 보자기로 싸 온 한과 선물 상자예요.'],
+  seolSikhye: ['식혜의 단맛을 내는 엿기름이에요.', '엿기름 물에 밥알을 삭혔어요.', '밥알이 동동 뜬 식혜 한 사발이에요.', '콩떡이 따르기 좋게 담아 둔 식혜 주전자예요.', '모두 나눠 마실 만큼 담근 식혜 항아리예요.'],
 };
 // 생산기 설명 (레벨별)
 const GEN_DESC = {
@@ -1393,13 +1491,15 @@ const RES_DESC = {
 };
 const CHEST_DESC = ['', '이웃이 살짝 두고 간 작은 선물 상자예요.', '민트색 포장지가 예쁜 선물 상자예요.', '왕관 리본을 단 특별한 선물 상자예요.'];
 const BAG_DESC = ['', '작은 보따리 안에 이것저것 들어 있어요.', '이웃들이 챙겨 준 선물 보따리예요.', '무엇이 나올지 두근두근 큰 선물 보따리예요.'];
-// ── 크리스마스 시즌 패스 ──
-// 시즌 기간(evOn)에만 열림. 매일 미션 3개로 패스 점수를 모아 20단계 보상을 받음. 황금 줄은 500코인으로 열림.
-const PASS_ID = () => { const d = new Date(); return 'xmas' + (d.getMonth() === 0 ? d.getFullYear() - 1 : d.getFullYear()); };
+// ── 시즌 패스 ──
+// 시즌 기간(evOn)에만 열림. 시즌마다 따로(PASS_ID = 시즌 key). 옷 보상은 시즌 표의 skinF(기본 10단계)·skinG(황금 20단계). 매일 미션 3개로 패스 점수를 모아 20단계 보상을 받음. 황금 줄은 500코인으로 열림.
+const PASS_ID = () => { const se = curSeason(); return se ? se.key(new Date()) : ''; };
 const PASS_LV = 20, PASS_STEP = 150, PASS_GOLD = 500;
 const SKINS = {
   bear_tree: { a: 0, face: 76, name: '트리 옷', how: '크리스마스 시즌 패스 황금 줄 20단계' },
   rabbit_santa: { a: 1, face: 77, name: '산타 옷', how: '크리스마스 시즌 패스 기본 줄 10단계' },
+  bear_hanbok: { a: 0, face: 78, name: '설빔 한복', how: '설맞이 시즌 패스 황금 줄 20단계' },
+  rabbit_hanbok: { a: 1, face: 79, name: '설빔 한복', how: '설맞이 시즌 패스 기본 줄 10단계' },
 };
 const PASS_MIS = {
   merges: { name: n => `재료 ${n}번 합치기`, g: [30, 50, 80] },
@@ -1407,10 +1507,12 @@ const PASS_MIS = {
   made: { name: n => `재료 ${n}개 만들기`, g: [40, 60, 100] },
 };
 // 보상: [종류, 양] (e 에너지, c 코인, cut 가위, up 강화, bag 보따리, box 선물 상자, skin 옷)
-const PASS_FREE = [['e', 30], ['c', 300], ['cut', 1], ['e', 40], ['bag', 1], ['c', 500], ['up', 1], ['e', 50], ['box', 1], ['skin', 'rabbit_santa'],
+const PASS_FREE = [['e', 30], ['c', 300], ['cut', 1], ['e', 40], ['bag', 1], ['c', 500], ['up', 1], ['e', 50], ['box', 1], ['skin', 'F'],
   ['c', 700], ['e', 50], ['cut', 1], ['bag', 2], ['c', 900], ['e', 60], ['up', 1], ['box', 2], ['c', 1200], ['e', 80]];
 const PASS_GOLDR = [['e', 60], ['bag', 1], ['c', 600], ['up', 1], ['e', 80], ['box', 1], ['cut', 2], ['c', 1000], ['bag', 2], ['e', 100],
-  ['up', 2], ['c', 1500], ['box', 2], ['cut', 2], ['e', 120], ['bag', 3], ['c', 2000], ['up', 2], ['box', 3], ['skin', 'bear_tree']];
+  ['up', 2], ['c', 1500], ['box', 2], ['cut', 2], ['e', 120], ['bag', 3], ['c', 2000], ['up', 2], ['box', 3], ['skin', 'G']];
+// 'F'·'G' 자리는 지금 시즌의 옷으로 바꿔 씀
+const passRw = r => r[0] === 'skin' && (r[1] === 'F' || r[1] === 'G') ? ['skin', evSe()[r[1] === 'F' ? 'skinF' : 'skinG']] : r;
 const iconAnimalRaw = (i, h) => { const s = SKIN_FACE[i]; delete SKIN_FACE[i]; const r = iconAnimal(i, h); if (s != null) SKIN_FACE[i] = s; return r; };
 const walkKey = ix => { if (S && S.skin) for (const k in SKINS) if (SKINS[k].a === ix && S.skin.on[k] && WALK[k]) return k; return ANIMALS[ix].key; };
 function applySkins() {
@@ -1447,11 +1549,11 @@ function giveRw(r) {
   return drawGive(r[0], r[1]);
 }
 function openPass() {
-  const P = passState(); if (!P) { toast('시즌 패스는 크리스마스 시즌(12월 1일~1월 7일)에 열려요'); return; }
+  const P = passState(); if (!P) { toast('시즌 패스는 시즌 이벤트 기간에만 열려요'); return; }
   const draw = m => {
     const lv = passLv(P), into = P.pts - lv * PASS_STEP;
     const row = n => {
-      const f = PASS_FREE[n - 1], g = PASS_GOLDR[n - 1], open = n <= lv;
+      const f = passRw(PASS_FREE[n - 1]), g = passRw(PASS_GOLDR[n - 1]), open = n <= lv;
       const cell = (r, got, row) => `<div class="ps-c ${row} ${got ? 'got' : open && (row === 'f' || P.gold) ? 'can' : ''}" ${!got && open && (row === 'f' || P.gold) ? `data-cl="${row}${n}"` : ''}><i>${rwIcon(r)}</i>${rwLabel(r) ? `<b>${esc(rwLabel(r))}</b>` : ''}${got ? '<em>✓</em>' : row === 'g' && !P.gold ? '<em class="lk">🔒</em>' : ''}</div>`;
       return `<div class="ps-r ${open ? 'on' : ''}">${cell(f, P.cf.includes(n), 'f')}<div class="ps-n"><span>${n}</span></div>${cell(g, P.cg.includes(n), 'g')}</div>`;
     };
@@ -1461,12 +1563,12 @@ function openPass() {
       <div class="ps-bar"><span>${lv >= PASS_LV ? '모두 달성!' : `${lv + 1}단계까지 ${into}/${PASS_STEP}`}</span><i style="width:${lv >= PASS_LV ? 100 : into / PASS_STEP * 100}%"></i></div>
       <h4 class="ps-mh">오늘의 미션</h4>
       ${P.m.map((x, k) => { const now = Math.min(x.g, misNow(P, x)), done = now >= x.g; return `<div class="ps-m ${x.got ? 'got' : done ? 'done' : ''}"><div class="t">${esc(PASS_MIS[x.t].name(x.g))}<span>${now}/${x.g}</span><u style="width:${now / x.g * 100}%"></u></div>${x.got ? '<b class="ok">받음</b>' : done ? `<button class="mc-btn mt" data-mis="${k}">+${x.p}</button>` : `<b>+${x.p}</b>`}</div>`; }).join('')}
-      <div class="mc-sub" style="text-align:center;margin-top:6px">미션은 매일 바뀌어요 · 시즌은 1월 7일까지</div>`;
+      <div class="mc-sub" style="text-align:center;margin-top:6px">미션은 매일 바뀌어요 · 시즌은 ${evSe().until}까지</div>`;
     m.querySelectorAll('[data-mis]').forEach(b => b.onclick = () => { const x = P.m[+b.dataset.mis]; if (x.got || misNow(P, x) < x.g) return; x.got = true; P.pts += x.p; sfx('order'); save(); draw(m); renderPassBtn(); });
     m.querySelectorAll('[data-cl]').forEach(b => b.onclick = () => {
       const row = b.dataset.cl[0], n = +b.dataset.cl.slice(1), L = row === 'f' ? P.cf : P.cg;
       if (L.includes(n) || n > passLv(P) || (row === 'g' && !P.gold)) return;
-      L.push(n); const g = giveRw((row === 'f' ? PASS_FREE : PASS_GOLDR)[n - 1]); sfx('decor'); haptic(14); renderTop(); save(); draw(m); renderPassBtn();
+      L.push(n); const g = giveRw(passRw((row === 'f' ? PASS_FREE : PASS_GOLDR)[n - 1])); sfx('decor'); haptic(14); renderTop(); save(); draw(m); renderPassBtn();
       toast(`${esc(g.txt)}${g.sub ? ` <span class="mc-mini">${esc(g.sub)}</span>` : ''}`, { icon: g.icon });
     });
     m.querySelector('[data-gold]')?.addEventListener('click', () => {
@@ -1474,15 +1576,138 @@ function openPass() {
       S.coins -= PASS_GOLD; P.gold = true; sfx('coin'); renderTop(); save(); draw(m); renderPassBtn();
     });
   };
-  const m = modal(`<h3>크리스마스 시즌 패스</h3><div class="ps-body"></div><div class="acts"><button class="mc-btn pk" data-x>닫기</button></div>`);
+  const m = modal(`<h3>${esc(evSe().passName)}</h3><div class="ps-body"></div><div class="acts"><button class="mc-btn pk" data-x>닫기</button></div>`);
   m.querySelector('.mc-card')?.classList.add('ps-card');
   draw(m);
+}
+// ── 설맞이: 윷놀이 판 ──
+// 설맞이 판 주문 1개마다 윷 1번 + 하루 1번 무료. 윷판 29칸(바깥 20 + 지름길), 모서리·가운데에 멈추면 지름길로 들어감.
+// 칸 번호: 0 출발(오른쪽 아래), 1~4 오른쪽, 5 오른쪽 위, 6~9 위, 10 왼쪽 위, 11~14 왼쪽, 15 왼쪽 아래, 16~19 아래
+// 지름길 A(5 → 가운데 → 15): a1 a2 C a3 a4 / 지름길 B(10 → 가운데 → 출발): b1 b2 C c3 c4
+const YUT_XY = (() => {
+  const m = 9, M = 91, st = (M - m) / 5, P = {};
+  for (let i = 0; i <= 5; i++) { P[i] = [M, M - i * st]; P[5 + i] = [M - i * st, m]; P[10 + i] = [m, m + i * st]; P[15 + i] = [m + i * st, M]; }
+  delete P[20];
+  const L = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  Object.assign(P, { a1: L(P[5], P[15], 1 / 6), a2: L(P[5], P[15], 2 / 6), C: [50, 50], a3: L(P[5], P[15], 4 / 6), a4: L(P[5], P[15], 5 / 6),
+    b1: L(P[10], P[0], 1 / 6), b2: L(P[10], P[0], 2 / 6), c3: L(P[10], P[0], 4 / 6), c4: L(P[10], P[0], 5 / 6) });
+  return P;
+})();
+const YUT_BIG = [5, 10, 15, 'C'];
+function yutRoute(pos) {
+  const A = [5, 'a1', 'a2', 'C', 'a3', 'a4', 15, 16, 17, 18, 19, 'end'], B = [10, 'b1', 'b2', 'C', 'c3', 'c4', 'end'];
+  if (pos === 'C') return ['c3', 'c4', 'end'];
+  if (pos === 5 || ['a1', 'a2', 'a3', 'a4'].includes(pos)) return A.slice(A.indexOf(pos) + 1);
+  if (pos === 10 || ['b1', 'b2', 'c3', 'c4'].includes(pos)) return B.slice(B.indexOf(pos) + 1);
+  const r = []; for (let i = pos + 1; i <= 19; i++) r.push(i); r.push('end'); return r;
+}
+// 칸 보상: 큰 칸(모서리·가운데)은 상자·보따리, 나머지는 에너지·코인·복주머니를 돌아가며
+function yutPrize(pos) {
+  if (pos === 0) return null;
+  if (YUT_BIG.includes(pos)) return { 5: ['box', 2], 10: ['bag', 1], 15: ['box', 2], C: ['up', 1] }[pos];
+  const k = String(pos), h = [...k].reduce((a, c) => a + c.charCodeAt(0), 0) % 4;
+  return [['e', 15], ['c', 80], ['bok', 6], ['cut', 1]][h];
+}
+const YUT_LAP = [['c', 500], ['box', 3]];   // 한 바퀴 돌 때마다
+const YUT_LAPS = { 1: ['bag', 2], 3: ['box', 3], 5: ['bag', 3] };   // 1·3·5바퀴째 더
+const YUT_NAME = { 1: '도', 2: '개', 3: '걸', 4: '윷', 5: '모', '-1': '뒷도' };
+function yutState() {
+  const se = curSeason(); if (!se || se.id !== 'seol') return null;
+  const key = se.key(new Date());
+  if (!S.yut || S.yut.key !== key) S.yut = { key, pos: 0, tr: [], laps: 0, n: 0, free: '' };
+  if (S.yut.free !== today()) { S.yut.free = today(); S.yut.n++; save(); }
+  return S.yut;
+}
+function yutGive(r) {
+  if (r[0] === 'bok') { S.bok = (S.bok || 0) + r[1]; return { icon: curIcon('bok'), txt: `복주머니 +${r[1]}` }; }
+  return giveRw(r);
+}
+const yutStick = k => ART_TOOLS && ART_TOOLS['yut_' + k] ? `<img src="${ART_TOOLS['yut_' + k]}" alt="">` :
+  `<svg viewBox="0 0 20 64"><rect x="2" y="2" width="16" height="60" rx="8" fill="${k === 'b' ? '#d9a35f' : '#fff4dc'}" stroke="#5b3a32" stroke-width="3"/>${k === 'b' ? '' : '<path d="M7 18l6 6M13 18l-6 6M7 30l6 6M13 30l-6 6M7 42l6 6M13 42l-6 6" stroke="#8a5a3a" stroke-width="2"/>'}${k === 'x' ? '<circle cx="10" cy="10" r="3.5" fill="#e2574a"/>' : ''}</svg>`;
+function openYut() {
+  const Y = yutState(); if (!Y) { toast('윷놀이는 설맞이 시즌에만 열려요'); return; }
+  let busy = false;
+  const iconOf = r => r[0] === 'bok' ? curIcon('bok') : rwIcon(r);
+  const draw = (m, sticks, res) => {
+    const nodes = Object.entries(YUT_XY).map(([k, [x, y]]) => {
+      const key = /^\d+$/.test(k) ? +k : k, big = YUT_BIG.includes(key) || key === 0, pr = yutPrize(key);
+      return `<g><circle cx="${x}" cy="${y}" r="${big ? 6.2 : 4.4}" fill="${key === 0 ? '#ffd75a' : big ? '#fff1cf' : '#fffaf0'}" stroke="#5b3a32" stroke-width="1.1"/>${pr ? `<foreignObject x="${x - (big ? 4.6 : 3.2)}" y="${y - (big ? 4.6 : 3.2)}" width="${big ? 9.2 : 6.4}" height="${big ? 9.2 : 6.4}"><div class="yt-ic">${iconOf(pr)}</div></foreignObject>` : ''}</g>`;
+    }).join('');
+    const [px, py] = YUT_XY[Y.pos];
+    const lines = `<path d="M${YUT_XY[0]} L${YUT_XY[5]} L${YUT_XY[10]} L${YUT_XY[15]} Z M${YUT_XY[5]} L${YUT_XY[15]} M${YUT_XY[10]} L${YUT_XY[0]}" fill="none" stroke="#b98a55" stroke-width="1.4" stroke-dasharray="2 2.2"/>`;
+    const mat = ART_TOOLS && ART_TOOLS.yut_mat ? `<image href="${ART_TOOLS.yut_mat}" x="0" y="0" width="100" height="100" preserveAspectRatio="none"/>` : '<rect x="1" y="1" width="98" height="98" rx="6" fill="#ecd29a" stroke="#5b3a32" stroke-width="1.4"/>';
+    const mal = ART_TOOLS && ART_TOOLS.yut_mal ? `<image href="${ART_TOOLS.yut_mal}" x="${px - 6}" y="${py - 9}" width="12" height="12"/>` : `<foreignObject x="${px - 6}" y="${py - 10}" width="12" height="12"><div class="yt-ic">${iconAnimal(1)}</div></foreignObject>`;
+    m.querySelector('.yt-body').innerHTML = `<svg class="yt-bd" viewBox="0 0 100 100">${mat}${lines}${nodes}<g class="yt-mal">${mal}</g></svg>
+      <div class="yt-st">${sticks ? sticks.map(k => `<i>${yutStick(k)}</i>`).join('') : ''}${res != null ? `<b>${YUT_NAME[res]}!</b>` : ''}</div>
+      <div class="yt-row"><span>${Y.laps}바퀴 · 남은 윷 <b>${Y.n}</b></span><button class="mc-btn pk" data-th ${Y.n > 0 && !busy ? '' : 'disabled'}>윷 던지기</button></div>
+      <div class="mc-sub" style="text-align:center">설맞이 판 주문 1개마다 윷 1번 · 매일 1번 무료 · 윷·모가 나오면 한 번 더</div>`;
+    m.querySelector('[data-th]').onclick = () => throwYut(m);
+  };
+  const throwYut = m => {
+    if (busy || Y.n <= 0) return;
+    Y.n--; busy = true;
+    const up = [0, 1, 2, 3].map(() => Math.random() < .5);   // true = 평평한 면이 위
+    const f = up.filter(Boolean).length;
+    let res = f === 0 ? 5 : f;
+    if (f === 1 && up[3]) res = -1;   // 표시된 윷 하나만 엎어지면 뒷도
+    const sticks = up.map((u, i) => u ? (i === 3 ? 'x' : 'f') : 'b');
+    if (res >= 4) Y.n++;
+    sfx('tick'); draw(m, sticks, res);
+    const steps = [];
+    if (res === -1) { if (Y.tr.length) steps.push(Y.tr[Y.tr.length - 1]); }
+    else { const r = yutRoute(Y.pos); for (let i = 0; i < res && i < r.length; i++) { steps.push(r[i]); if (r[i] === 'end') break; } }
+    let k = 0;
+    const go = () => {
+      if (k >= steps.length) {
+        busy = false;
+        const pr = yutPrize(Y.pos), out = [];
+        if (pr && res !== 0) out.push(yutGive(pr));
+        renderTop(); save(); draw(m, sticks, res);
+        if (out.length) toast(`${esc(out[0].txt)}`, { icon: out[0].icon });
+        return;
+      }
+      const nx = steps[k++];
+      if (res === -1) { Y.tr.pop(); Y.pos = nx; }
+      else if (nx === 'end') {
+        Y.laps++; Y.pos = 0; Y.tr = [];
+        const g = [...YUT_LAP, ...(YUT_LAPS[Y.laps] ? [YUT_LAPS[Y.laps]] : [])].map(yutGive);
+        sfx('levelup'); toast(`<b>${Y.laps}바퀴 완주!</b> ${g.map(x => esc(x.txt)).join(' · ')}`, { icon: g[g.length - 1].icon });
+        k = steps.length;
+      } else { Y.tr.push(Y.pos); Y.pos = nx; }
+      sfx('decor'); draw(m, sticks, res); setTimeout(go, 260);
+    };
+    setTimeout(go, 500);
+  };
+  const m = modal(`<h3>윷놀이</h3><div class="yt-body"></div><div class="acts"><button class="mc-btn wh" data-x>닫기</button></div>`);
+  m.querySelector('.mc-card')?.classList.add('yt-card');
+  draw(m);
+}
+// ── 설맞이: 이웃 세배 출석 ──
+// 시즌 동안 하루 한 번 접속하면 이웃 한 명이 세배하러 와서 세뱃봉투를 줌. 접속한 날 수로 셈(연속 아님). 7·14·21·28번째 날은 큰 봉투
+const SEBAE_LINES = ['새해 복 많이 받으세요!', '올해도 가게에 손님이 북적북적하길!', '사장님, 올해도 잘 부탁해요!', '건강하고 행복한 한 해 보내세요!', '새해에는 맛있는 일만 가득하길!'];
+function sebaeCheck(t = 0) {
+  const se = curSeason(); if (!se || se.id !== 'seol') return;
+  if ($('.mc-story') || $('.mc-modal')) { if (t < 40) setTimeout(() => sebaeCheck(t + 1), 3000); return; }
+  const key = se.key(new Date());
+  if (!S.sebae || S.sebae.key !== key) S.sebae = { key, n: 0, last: '' };
+  const B = S.sebae; if (B.last === today()) return;
+  B.last = today(); B.n++;
+  const big = B.n % 7 === 0, a = mailWriter(), A = ANIMALS[a];
+  const rw = big ? [['c', B.n >= 28 ? 1000 : 500], ['box', B.n >= 28 ? 3 : 2]] : [Math.random() < .5 ? ['c', 100 + 50 * Math.floor(Math.random() * 5)] : ['e', 20 + 5 * Math.floor(Math.random() * 5)]];
+  const g = rw.map(r => giveRw(r)); renderTop(); save();
+  const env = ART_TOOLS && ART_TOOLS[big ? 'sebae2' : 'sebae1'] ? `<img src="${ART_TOOLS[big ? 'sebae2' : 'sebae1']}" alt="">` : UI.gift;
+  sfx('levelup');
+  modal(`<h3>${esc(A.name)}의 세배</h3><div class="sb-wrap"><i class="sb-face">${iconAnimal(a)}</i><p class="sb-say">${esc(pick(SEBAE_LINES))}</p></div>
+    <div class="sb-env"><i>${env}</i><span>${big ? '큰 세뱃봉투' : '세뱃봉투'}</span></div>
+    <div class="mc-rewards">${g.map(x => `<span><i>${x.icon}</i>${esc(x.txt)}</span>`).join('')}</div>
+    <p class="mc-sub">세배 ${B.n}일째${big ? '' : ` · ${7 - B.n % 7}일 더 오면 큰 세뱃봉투`}</p>
+    <div class="acts"><button class="mc-btn pk" data-x>고마워!</button></div>`);
 }
 function openWardrobe() {
   S.skin = S.skin || { own: {}, on: {} };
   const draw = m => {
     m.querySelector('.wd-body').innerHTML = [0, 1].map(a => {
-      const ks = Object.keys(SKINS).filter(k => SKINS[k].a === a), cur = ks.find(k => S.skin.on[k]) || '';
+      const ks = Object.keys(SKINS).filter(k => SKINS[k].a === a && WALK[k]), cur = ks.find(k => S.skin.on[k]) || '';
       const card = (k, face, name, own, how) => `<button class="wd-c ${cur === k ? 'on' : ''} ${own ? '' : 'lk'}" ${own ? `data-wear="${a}:${k}"` : ''}><i>${face}</i><b>${esc(name)}</b>${own ? (cur === k ? '<em>입는 중</em>' : '') : `<small>${esc(how)}</small><span class="lock">🔒</span>`}</button>`;
       return `<div class="wd-r"><h4>${esc(ANIMALS[a].name)}</h4><div class="wd-g">${card('', iconAnimalRaw(a), '기본 옷', true)}${ks.map(k => card(k, iconAnimal(SKINS[k].face), SKINS[k].name, !!S.skin.own[k], SKINS[k].how)).join('')}</div></div>`;
     }).join('');
@@ -1500,12 +1725,16 @@ function openWardrobe() {
 function renderPassBtn() {
   const b = $('.mc-passb'); if (!b || !S) return;
   const on = evOn() && !S.onEv; b.style.display = on ? '' : 'none';
-  if (on && !b._ic) { b._ic = 1; b.querySelector('i').innerHTML = iconAnimal(SKINS.bear_tree.face); }
+  if (on && b._ic !== evSe().id) { b._ic = evSe().id; b.querySelector('i').innerHTML = iconAnimal(SKINS[evSe().skinG].face); }
   if (on) b.querySelector('.dot').style.display = passReady() ? '' : 'none';
   $('.tw-pass')?.classList.toggle('new', evOn() && passReady());
+  const y = $('.mc-yutb');
+  if (y) { const on = !!S.onEv && evSe().id === 'seol'; y.style.display = on ? '' : 'none';
+    if (on && !y._ic) { y._ic = 1; y.querySelector('i').innerHTML = ART_TOOLS && ART_TOOLS.yut ? `<img src="${ART_TOOLS.yut}" alt="">` : yutStick('f'); }
+    if (on) y.querySelector('.dot').style.display = S.yut && S.yut.n > 0 ? '' : 'none'; }
 }
 // 시즌 이벤트 버튼: 이벤트마다 전용 아이콘을 만들면 icon만 바꾸면 됨
-const EV_BTN = { name: '크리스마스', icon: () => ART_TOOLS && ART_TOOLS.ev_xmas ? `<img src="${ART_TOOLS.ev_xmas}" alt="">` : iconGen('xmas') };
+const EV_BTN = { get name() { return evSe().name; }, icon: () => { const se = evSe(); return ART_TOOLS && ART_TOOLS[se.btn] ? `<img src="${ART_TOOLS[se.btn]}" alt="">` : iconGen(se.chains[0]); } };
 function setTab(ev) {
   if (!!ev === !!S.onEv || !S.ev) return;
   cancelDrag(); sel = -1;
@@ -1513,22 +1742,23 @@ function setTab(ev) {
   if (!S.onEv) placePending();
   renderAll(); save();
 }
+// 시즌 시작·끝 확인. 지금 시즌과 다른 시즌의 판이 남아 있으면(시즌이 끝났거나 다른 시즌으로 넘어감) 그 판과 재화를 정산하고 지움
 function checkEvent() {
-  if (evOn()) {
-    if (!S.ev) { S.ev = newEv(); return 'start'; }
-    return null;
-  }
-  if (S.ev) {
+  const se = curSeason();
+  let end = null;
+  if (S.ev && (!se || S.ev.sid !== se.id)) {
+    const old = seasonOf(S.ev.sid) || SEASONS[0];
     if (S.onEv) swapEv();
     let gain = 0;
     S.ev.board.forEach(it => { if (it && it.c) gain += sellPrice(it.l); else if (it && it.g) gain += 20; });
     S.ev = null; S.evTab = false;
-    if (areaFull(AREAS.find(a => a.k === 'plaza'))) S.coll.xmas = true;
-    settleSeason({ id: 'xmas', cur: 'snow', curName: '눈송이', season: '크리스마스', gain });
-    return { end: true, gain };
+    if (areaFull(AREAS.find(a => a.k === old.area))) S.coll[old.id] = true;
+    settleSeason({ id: old.id, cur: old.cur, curName: old.curName, season: old.name, gain });
+    end = { end: true, gain, se: old };
   }
-  if (S.snow > 0) settleSeason({ id: 'xmas', cur: 'snow', curName: '눈송이', season: '크리스마스', gain: 0 });
-  return null;
+  for (const x of SEASONS) if (x !== se && S[x.cur] > 0) settleSeason({ id: x.id, cur: x.cur, curName: x.curName, season: x.name, gain: 0 });
+  if (se && !S.ev) { S.ev = newEv(se); return end ? Object.assign(end, { start: se }) : 'start'; }
+  return end;
 }
 // 시즌이 끝나면 남은 시즌 재화를 코인·선물 상자로 바꿔 우편함으로 보냄(시즌마다 한 번). 재화 1개 = 10코인, 30개마다 작은 선물 상자 1개(최대 5개)
 function settleSeason({ id, cur, curName, season, gain }) {
@@ -1671,28 +1901,33 @@ function completeOrder(id) {
   const cardEl = $(`.mc-ord[data-id="${id}"]`);
   const from = cardEl ? cardEl.getBoundingClientRect() : null;
   S.coins += coinsOf(od);
-  if (S.onEv) S.snow += starsOf(od); else S.stars += starsOf(od);
+  if (S.onEv && S.ev) { const c = (seasonOf(S.ev.sid) || SEASONS[0]).cur; S[c] = (S[c] || 0) + starsOf(od); if (S.ev.sid === 'seol' && yutState()) S.yut.n++; } else S.stars += starsOf(od);
   sfx('order');
   if (od.en) addEnergy(od.en, true);
   S.stats.orders++;
   S.orders[oi] = genOrder(S);
   fx.push({ t: 'order', id: S.orders[oi].id });
-  if (from) { if (!S.onEv) flyCoins(from, Math.min(6, 2 + Math.floor(od.coins / 15)), '#mc-co', UI.coin); flyCoins(from, starsOf(od), S.onEv ? '#mc-co' : '#mc-cafeb', S.onEv ? SNOW : UI.star); }
+  if (from) { if (!S.onEv) flyCoins(from, Math.min(6, 2 + Math.floor(od.coins / 15)), '#mc-co', UI.coin); flyCoins(from, starsOf(od), S.onEv ? '#mc-co' : '#mc-cafeb', S.onEv ? evCurIcon() : UI.star); }
   gainXp(xpOf(od));
   placePending();
   renderAll(); save();
 }
 
 const SNOW = '<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><g stroke="#5b3a32" stroke-width="4.2"><path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5"/></g><g stroke="#bfe6ff" stroke-width="2.2"><path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5"/><path d="M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></g></svg>';
+// 복주머니(설맞이 재화) 아이콘: 그림이 있으면 그림, 없으면 간단한 그림
+const BOK = '<svg viewBox="0 0 24 24"><path d="M8.5 7.5 Q6 3.5 9 3.2 L12 5 L15 3.2 Q18 3.5 15.5 7.5Z" fill="#f4c64e" stroke="#5b3a32" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 8 Q3 12 4.5 17 Q6.5 21.5 12 21.5 Q17.5 21.5 19.5 17 Q21 12 16 8Z" fill="#e2574a" stroke="#5b3a32" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="15" r="3.2" fill="#f4c64e" stroke="#5b3a32" stroke-width="1.2"/></svg>';
+const curIcon = cur => cur === 'snow' ? SNOW : cur === 'bok' ? (ART_TOOLS && ART_TOOLS.bok ? `<img src="${ART_TOOLS.bok}" alt="">` : BOK) : UI.star;
+const evSe = () => (S && S.ev && seasonOf(S.ev.sid)) || curSeason() || SEASONS[0];
+const evCurIcon = () => curIcon(evSe().cur);
 // ---------- generators & gift bags ----------
 const GEN_MAX = 8;
-const genMax = c => XMAS_CHAINS.indexOf(c) > 0 ? 1 : hiOpen() ? 8 : 5;
+const genMax = c => SEASON_GEN1.includes(c) ? 1 : hiOpen() ? 8 : 5;
 const jo = (w, a, b) => { const c = String(w).charCodeAt(String(w).length - 1) - 0xAC00; return c >= 0 && c < 11172 && c % 28 ? a : b; };
 const GEN_ODDS = [null, [.12, 0, 0, 0, 0], [.25, 0, 0, 0, 0], [.30, .08, 0, 0, .05], [.35, .15, 0, 0, .10], [.35, .22, .05, 0, .15], [.35, .25, .08, 0, .18], [.35, .28, .12, .03, .20], [.35, .30, .15, .06, .25]]; // p(lv2), p(lv3), p(lv4), p(lv5), p(double)
 const glOf = it => it.gl || 1;
 // Lv.1 생산기는 재료를 못 만듦(Lv.2부터 생산). 크리스마스 생산기는 Lv.1도 생산
-const genIdle = it => !!(it && it.g && glOf(it) < 2 && !XMAS_CHAINS.includes(it.g));
-const newGen = c => XMAS_CHAINS.includes(c) ? { g: c } : { g: c, gl: 2 };   // 새로 받는 생산기는 Lv.2
+const genIdle = it => !!(it && it.g && glOf(it) < 2 && !SEASON_CHAINS.includes(it.g));
+const newGen = c => SEASON_CHAINS.includes(c) ? { g: c } : { g: c, gl: 2 };   // 새로 받는 생산기는 Lv.2
 const GEN_IDLE_MSG = 'Lv.1 생산기는 아직 재료를 못 만들어요. 같은 생산기 두 개를 합쳐 Lv.2로 만들어 주세요!';
 const superLv = gl => gl >= 8 ? 7 : gl >= 7 ? 6 : gl >= 6 ? 5 : gl >= 4 ? 4 : 3;
 const superCost = gl => gl >= 8 ? 12 : gl >= 7 ? 8 : gl >= 6 ? 5 : 3;
@@ -1833,8 +2068,8 @@ function dropAny(from, to) {
   const A = getIt(from), B = getIt(to);
   if (!A) return;
   const toSt = to >= STB, fromSt = from >= STB;
-  if ((toSt && XMAS_CHAINS.indexOf(A.g) > 0) || (fromSt && XMAS_CHAINS.indexOf(B?.g) > 0)) {
-    toast('이 생산기는 크리스마스 판에서만 쓸 수 있어요.');
+  if ((toSt && SEASON_GEN1.includes(A.g)) || (fromSt && SEASON_GEN1.includes(B?.g))) {
+    toast(`이 생산기는 ${(seasonOfChain(toSt ? A.g : B.g) || SEASONS[0]).board}에서만 쓸 수 있어요.`);
     renderAll();
     return;
   }
@@ -1870,8 +2105,8 @@ function setToolMode(k) {
 function toBox(i) {
   const it = S.board[i];
   if (!it) return;
-  if (XMAS_CHAINS.indexOf(it.g) > 0) {
-    toast('이 생산기는 크리스마스 판에서만 쓸 수 있어요.');
+  if (SEASON_GEN1.includes(it.g)) {
+    toast(`이 생산기는 ${(seasonOfChain(it.g) || SEASONS[0]).board}에서만 쓸 수 있어요.`);
     renderBoard();
     return;
   }
@@ -1905,6 +2140,7 @@ function storeSortKey(it) {
 function openBox() {
   if (toolMode) setToolMode(null);
   const m = modal(`<h3>보관함</h3><div class="mc-boxbody"></div><div class="acts"><button class="mc-btn wh" data-sort>자동정렬</button><button class="mc-btn wh" data-x>닫기</button></div>`);
+  m.querySelector('.mc-card').classList.add('mc-bxcard');
   const body = m.querySelector('.mc-boxbody');
   const draw = () => {
     const used = S.store.filter(Boolean).length;
@@ -1929,7 +2165,7 @@ function openBox() {
       sfx('drop'); draw(); renderAll(); save();
       return;
     }
-    // 늘리기 확인 창이 보관함 창을 닫으니, 끝나면 보관함을 다시 열어 줌
+    // 늘리기 확인 창은 보관함 창 위에 뜸 (보관함은 그대로)
     if (ev.target.closest('[data-more]')) { sfx('ui'); await buyStoreSlot(); if (m.isConnected) draw(); else openBox(); }
   });
 }
@@ -1937,7 +2173,7 @@ async function buyStoreSlot() {
   const n = S.storeN, cost = STORE_COST(n);
   if (!cost || n >= STORE_MAX) return;
   if (S.coins < cost) { sfx('error'); toast(`코인이 부족해요 (${cost} 필요)`); return; }
-  if (!(await confirmBox('보관함 칸을 하나 늘릴까요?', `${cost} 코인으로 늘리기`))) return;
+  if (!(await confirmBox(`${cost}코인으로 보관함을 한 칸 늘릴까요?`, '구매', true))) return;
   S.coins -= cost; S.storeN++; S.store.length = S.storeN;
   sfx('decor'); renderAll(); save();
 }
@@ -2026,17 +2262,17 @@ function gainXp(n) {
   if (ups.length) setTimeout(() => showLevelUp(ups), 450);
 }
 function awardXmasMenu(state, c) {
-  const event = XMAS_STORIES[c];
+  const event = SEASON_STORIES[c], se = seasonOfChain(c);
   if (state.mail.got[event.scene]) return false;
   const a = residentIndex(event.resident), from = ANIMALS[a].name;
   state.story.seen[event.scene] = true;
   state.mail.got[event.scene] = 1;
-  mailPush({ id: event.scene, k: 'r', a, from, ti: '크리스마스 선물', t: event.letter, rw: mailRw(event.reward) }, state);
+  mailPush({ id: event.scene, k: 'r', a, from, ti: se ? se.mailTi : '시즌 선물', t: event.letter, rw: mailRw(event.reward) }, state);
   return true;
 }
 function discover(c, l) {
-  if (S.onEv && XMAS_CHAINS.includes(c) && l === CHAINS[c].items.length && awardXmasMenu(S, c)) {
-    const event = XMAS_STORIES[c];
+  if (S.onEv && SEASON_STORIES[c] && l === CHAINS[c].items.length && awardXmasMenu(S, c)) {
+    const event = SEASON_STORIES[c];
     playStory(event.scene);
     toast(`${ANIMALS[residentIndex(event.resident)].name}의 선물이 우편함에 도착했어요.`, { icon: MAIL_ICON() });
     save();
@@ -2387,6 +2623,15 @@ html,body{margin:0;height:100%;background:transparent!important;overflow:hidden}
 .mc-snowp{display:flex;align-items:center;gap:2px;font-size:14px;padding-left:2px}
 .mc-snowp i{display:inline-block;width:16px;height:16px}
 #mc.ev .mc-board{background:#cfe3ef}
+.yt-card{max-width:440px}.yt-bd{display:block;width:100%;max-width:360px;margin:0 auto;aspect-ratio:1}.yt-ic{width:100%;height:100%}.yt-ic>*,.yt-ic img,.yt-ic svg{width:100%;height:100%;display:block}
+.yt-st{display:flex;justify-content:center;align-items:center;gap:6px;min-height:58px;margin:6px 0}.yt-st i{width:16px;height:52px}.yt-st i>*{width:100%;height:100%}.yt-st b{font-size:22px;color:#c8553d;margin-left:8px}
+.yt-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0}
+.mc-yutb{background:#c8553d!important}.mc-yutb i{display:flex;justify-content:center}.mc-yutb i svg{width:auto;height:100%}
+.sb-wrap{display:flex;align-items:center;gap:12px;justify-content:center}.sb-face{width:84px;height:84px;flex:none}.sb-face>*{width:100%;height:100%}.sb-say{font-size:17px;margin:0}
+.sb-env{display:flex;flex-direction:column;align-items:center;margin:8px 0}.sb-env i{width:72px;height:72px}.sb-env i>*{width:100%;height:100%}
+.cf-pk{display:inline-block;margin-top:4px;font:inherit;font-size:12px;line-height:1;padding:5px 9px;border-radius:99px;border:2px solid #5b3a32;background:#fff;color:#5b3a32;cursor:pointer}.cf-pk.on{background:#ffe6a8;border-color:#c49a6c;color:#8a6a4a;cursor:default}
+.cf-pkh{justify-content:space-between;flex-wrap:wrap;gap:6px}.cf-pkb{font-size:12px;padding:5px 10px}
+#mc.ev.ev-seol .mc-tab.on{background:#c8553d}#mc.ev.ev-seol .mc-board{background:#ecd9bd}#mc.ev.ev-seol .c{background:#fff8ee}#mc.ev.ev-seol .c.alt{background:#f6ead6}
 #mc.ev .c{background:#f4fbff}#mc.ev .c.alt{background:#e8f4fb}
 .mc-rw i svg,.cf-perk i svg{width:100%;height:100%}
 .mc-sw{position:relative;display:flex;align-items:center;gap:1px;height:30px;padding:0 9px 0 5px;font-family:inherit;font-size:14px;color:#5b3a32;background:#fff;border:2.5px solid #5b3a32;border-radius:999px;box-shadow:0 2px 0 #5b3a32;cursor:pointer;flex-shrink:0;white-space:nowrap}
@@ -2481,8 +2726,10 @@ html,body{margin:0;height:100%;background:transparent!important;overflow:hidden}
 .mc-notes{max-height:46vh;overflow-y:auto;text-align:left;margin:4px 0 10px;display:flex;flex-direction:column;gap:8px}
 .mc-notes .nt b{font-weight:normal;color:#e04a68;font-size:15px}
 .mc-notes ul{margin:2px 0 0;padding-left:18px;font-size:14px;line-height:1.45}
+.mc-modal.mc-over{z-index:55}
 .mc-modal{position:absolute;inset:0;background:rgba(60,35,30,.42);display:flex;align-items:center;justify-content:center;z-index:50;animation:mcfade .15s}
 @keyframes mcfade{from{opacity:0}}
+.mc-bxcard{display:flex;flex-direction:column;overflow:hidden}.mc-bxcard .mc-boxbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}.mc-bxcard>h3,.mc-bxcard>.acts{flex:none}
 .mc-card{background:#fff7ec;border:3px solid #5b3a32;border-radius:20px;width:min(92%,390px);max-height:88%;overflow:auto;padding:16px;box-shadow:0 5px 0 #5b3a32;animation:mcin .25s cubic-bezier(.3,1.5,.5,1)}
 .mc-card h3{margin:0 0 10px;font-weight:normal;font-size:21px;text-align:center}
 .mc-card .acts{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
@@ -2828,6 +3075,7 @@ html,body{margin:0;height:100%;background:transparent!important;overflow:hidden}
 .mc-ordw{display:flex;align-items:stretch;flex-shrink:0;min-width:0}
 .mc-ordw .mc-orders{flex:1;min-width:0}
 .mc-ordw .mc-orders{padding-left:6px}
+.mc-evw{display:flex;flex:none;gap:6px;align-items:stretch;scroll-snap-align:start}.mc-evw .mc-evb{margin-left:0}
 .mc-evb{flex:0 0 58px;margin:2px 0 5px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;font-family:inherit;font-size:12px;line-height:1.1;color:#fff;background:#d84a4a;border:2.5px solid #5b3a32;border-radius:14px;box-shadow:0 3px 0 #5b3a32;cursor:pointer;position:relative}.mc-evb::after{content:'';position:absolute;inset:-2.5px;border-radius:14px;box-shadow:0 0 0 4px rgba(216,74,74,.25);pointer-events:none;will-change:opacity;animation:supg 1.6s ease-in-out infinite alternate}.mc-evb.home::after{display:none}
 .mc-evb i{display:block;width:38px;height:38px;background:#fff;border-radius:50%;border:2px solid #5b3a32;padding:2px}
 .mc-evb.home{background:#ffd75a;color:#5b3a32;animation:none}
@@ -2945,7 +3193,7 @@ function buildUI() {
         <button class="mc-stk mc-shopb2" data-act="shop" title="상점">${ART_TOOLS && ART_TOOLS.shop ? `<img src="${ART_TOOLS.shop}" alt="">` : ICO.shop}</button>
         ${APP ? '' : `<button class="mc-ib" data-act="close" title="닫기">${ICO.close}</button>`}
       </div>
-      <div class="mc-ordw"><button class="mc-evb" data-act="evsw"></button><button class="mc-evb mc-passb" data-act="pass" title="시즌 패스" style="display:none"><i></i><span>패스</span><b class="dot"></b></button><div class="mc-orders"></div></div><div class="mc-osb"><i></i></div>
+      <div class="mc-ordw"><span class="mc-evw"><button class="mc-evb" data-act="evsw"></button><button class="mc-evb mc-passb" data-act="pass" title="시즌 패스" style="display:none"><i></i><span>패스</span><b class="dot"></b></button><button class="mc-evb mc-passb mc-yutb" data-act="yut" title="윷놀이" style="display:none"><i></i><span>윷놀이</span><b class="dot"></b></button></span><div class="mc-orders"></div></div><div class="mc-osb"><i></i></div>
       <div class="mc-wrap"><div class="mc-board"></div><div class="mc-tmode"></div></div>
       <div class="mc-bot"><button class="mc-fab mc-boxb" data-act="box" title="보관함"><i class="${ART_TOOLS && ART_TOOLS.box ? 'pic' : ''}">${ART_TOOLS && ART_TOOLS.box ? `<img src="${ART_TOOLS.box}" alt="">` : ICO.box}<b class="n"></b></i><span>보관함</span></button><div class="mc-info"></div><button class="mc-fab mc-cafeb" data-act="cafe" id="mc-cafeb" title="동네 꾸미기"><span class="ic ${ART_TOOLS && ART_TOOLS.town ? 'pic' : ''}">${ART_TOOLS && ART_TOOLS.town ? `<img src="${ART_TOOLS.town}" alt="">` : HOUSE}</span><span class="sv"><span class="v"></span><span class="st">${UI.star}</span></span><span class="dot"></span></button></div>
       <div class="mc-toasts"></div>
@@ -2964,6 +3212,7 @@ function buildUI() {
     else if (act === 'cafe') openTownSafe();
     else if (act === 'set') openSettings();
     else if (act === 'pass') openPass();
+    else if (act === 'yut') openYut();
     else if (act === 'order') completeOrder(+a.dataset.id);
     else if (act === 'order-evo') openEvoIt({ c: a.dataset.chain, l: +a.dataset.level });
     else if (act === 'sell') sellSelected();
@@ -3010,7 +3259,7 @@ function renderMode() {
   const eb = $('.mc-evb');
   if (eb) {
     eb.style.display = S.ev ? '' : 'none';
-    const k = S.onEv ? 'home' : 'ev';
+    const k = S.onEv ? 'home' : 'ev' + evSe().id;
     if (eb.dataset.k !== k) {
       eb.dataset.k = k;
       eb.classList.toggle('home', !!S.onEv);
@@ -3018,6 +3267,7 @@ function renderMode() {
     }
   }
   $('#mc')?.classList.toggle('ev', !!S.onEv);
+  $('#mc')?.classList.toggle('ev-seol', !!S.onEv && evSe().id === 'seol');
   if (superOn && S.energy < SUPER_COST) superOn = false;
   b.classList.toggle('on', superOn);
   b.classList.toggle('dis', !superOn && S.energy < SUPER_COST);
@@ -3085,7 +3335,7 @@ function watchLayout() {
 
 // ---------- render ----------
 function renderAll() {
-  if (S.onEv) ensureXmasGenerators(S.board, S.rows);
+  if (S.onEv && S.ev) ensureSeasonGens(S.board, S.rows, seasonOf(S.ev.sid) || SEASONS[0]);
   applySkins(); renderTop(); renderOrders(); renderBoard(); renderInfo(); renderMode(); renderBoxBtn(); renderPassBtn();
 }
 
@@ -3110,8 +3360,9 @@ function renderTop() {
   }
   $('#mc-en .t').textContent = t;
   const co = $('#mc-co'), sn = !!S.onEv;
-  if (co.dataset.sn !== String(sn)) { co.dataset.sn = sn; co.querySelector('.ic').innerHTML = sn ? SNOW : UI.coin; }
-  co.querySelector('.v').textContent = sn ? S.snow : S.coins;
+  const snk = sn ? (S.ev && S.ev.sid) || 'xmas' : '';
+  if (co.dataset.sn !== snk) { co.dataset.sn = snk; co.querySelector('.ic').innerHTML = sn ? evCurIcon() : UI.coin; }
+  co.querySelector('.v').textContent = sn ? S[evSe().cur] || 0 : S.coins;
   $('#mc-cafeb .v').textContent = S.stars;
   $('#mc-cafeb').classList.toggle('can', canDecor() || mailUnread() > 0);
 }
@@ -3149,12 +3400,12 @@ function renderOrders() {
       const name = esc(CHAINS[r.c].items[r.l - 1]);
       return `<button type="button" class="rq ${have ? 'have' : ''}" data-act="order-evo" data-chain="${r.c}" data-level="${r.l}" title="${name} 머지 단계 보기" aria-label="${name} 머지 단계 보기">${iconItem(r.c, r.l)}${have ? `<span class="ok">${ICO.check}</span>` : ''}</button>`;
     }).join('');
-    const rw = `<span class="mc-rw"><i>${UI.coin}</i>${coinsOf(od)}</span><span class="mc-rw"><i>${S.onEv ? SNOW : UI.star}</i>${starsOf(od)}</span>${od.en ? `<span class="mc-rw"><i>${UI.bolt}</i>${od.en}</span>` : ''}`;
+    const rw = `<span class="mc-rw"><i>${UI.coin}</i>${coinsOf(od)}</span><span class="mc-rw"><i>${S.onEv ? evCurIcon() : UI.star}</i>${starsOf(od)}</span>${od.en ? `<span class="mc-rw"><i>${UI.bolt}</i>${od.en}</span>` : ''}`;
     const go = ready ? `<span class="stamp">전달하기</span>` : '';
     return `<div class="mc-ord ${ready ? 'ready' : ''}" data-id="${od.id}" ${ready ? `data-act="order"` : ''} title="${esc(ANIMALS[od.a].name)} 손님"><div class="hd"><div class="fc">${iconAnimal(od.a, ready)}</div><div class="rws">${rw}</div>${go}</div><div class="row">${reqs}</div></div>`;
   }).join('');
   // 주문표가 그대로면 다시 그리지 않음
-  { const O = $('.mc-orders'); if (O.__h !== oh || !O.firstChild === !!oh) { O.innerHTML = oh; O.__h = oh; } }
+  { const O = $('.mc-orders'), W = $('.mc-evw'); if (O.__h !== oh || [...O.children].some(c => c !== W) !== !!oh) { if (W) W.remove(); O.innerHTML = oh; O.__h = oh; } if (W && O.firstChild !== W) O.prepend(W); }
   for (const f of fx.filter(f => f.t === 'order')) {
     const el = $(`.mc-ord[data-id="${f.id}"]`);
     el?.animate([{ transform: 'scale(.5) rotate(-4deg)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.3,1.6,.5,1)' });
@@ -3673,9 +3924,16 @@ function toast(html, opt = {}) {
   setTimeout(() => { t.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: 250 }).onfinish = () => t.remove(); }, opt.ms || 2600);
 }
 const NOTES = [
+  ['2.21.97', [
+    '6장부터 11장까지 이웃들도 아침·저녁으로 편지를 보내 줘요.',
+    '11장 가게 이름이 짧아졌어요: 아말피 레몬 가게, 나폴리 피자집, 피사탑 에스프레소 바, 피렌체 과자점, 베네치아 가면 공방, 트레비 분수 광장.',
+    '10장 가게 꾸미기 화면에서 건물이 너무 위쪽에 있던 것을 아래로 내렸어요.',
+    '보관함 칸이 많아져도 창 안에서 스크롤돼서 자동정렬·닫기 버튼이 늘 보여요. 칸을 늘릴 때 보관함 창이 닫히지 않아요.',
+    '크리스마스·패스 버튼이 주문표와 같이 옆으로 넘어가서, 주문표를 가리지 않아요.',
+  ]],
   ['2.21.94', [
     '새 마을 「두근두근 세계 여행」이 열렸어요! 첫 나라는 11장 햇살 이탈리아예요. 별빛 등대를 완성하고 반짝 바닷가 마을 거리를 모두 꾸미면 떠날 수 있어요.',
-    '11장: 가게 6곳과 거리 소품 24개, 새 이웃 6명, 새 이야기 그림 3장. 소원 분수 광장을 완성하면 룰렛을 하루에 한 번 더 돌릴 수 있어요.',
+    '11장: 가게 6곳과 거리 소품 24개, 새 이웃 6명, 새 이야기 그림 3장. 트레비 분수 광장을 완성하면 룰렛을 하루에 한 번 더 돌릴 수 있어요.',
     '햇살 이탈리아 마을에서는 전용 배경 음악이 나와요. 설정 → 배경 음악에서 듣고 싶은 곡을 직접 고를 수도 있어요.',
     'Lv.1 생산기는 이제 재료를 만들지 못해요. 같은 생산기 두 개를 합쳐 Lv.2로 만들면 재료가 나와요. 갖고 있던 Lv.1 생산기는 모두 Lv.2로 올려 드렸고, 새로 받는 생산기도 Lv.2예요. (크리스마스 생산기는 그대로예요.)',
     '상점에 「오늘의 물건」 3칸이 생겼어요. Lv.1 재료(10코인)나 Lv.1 생산기(400코인)가 나오고, 매일 자정에 바뀌어요. 코인으로 새로고침할 수 있어요.',
@@ -3912,9 +4170,15 @@ function modal(html, onMount, sticky) {
   onMount?.(m);
   return m;
 }
-function confirmBox(html, okLabel) {
+function confirmBox(html, okLabel, over) {
   return new Promise(res => {
-    const m = modal(`<p>${html}</p><div class="acts"><button class="mc-btn wh" data-no>취소</button><button class="mc-btn pk" data-yes>${esc(okLabel)}</button></div>`);
+    let m;
+    if (over) {   // 지금 열린 창을 닫지 않고 그 위에 띄움
+      m = document.createElement('div'); m.className = 'mc-modal mc-over';
+      m.innerHTML = `<div class="mc-card"><p>${html}</p><div class="acts"><button class="mc-btn wh" data-no>취소</button><button class="mc-btn pk" data-yes>${esc(okLabel)}</button></div></div>`;
+      m.addEventListener('click', ev => { if (ev.target === m) { m.remove(); res(false); } });
+      $('.mc-panel').appendChild(m);
+    } else m = modal(`<p>${html}</p><div class="acts"><button class="mc-btn wh" data-no>취소</button><button class="mc-btn pk" data-yes>${esc(okLabel)}</button></div>`);
     m.querySelector('[data-no]').onclick = () => { m.remove(); res(false); };
     m.querySelector('[data-yes]').onclick = () => { m.remove(); res(true); };
     m.addEventListener('click', ev => { if (ev.target === m) res(false); });
@@ -3974,7 +4238,7 @@ function openShop(fromEmpty) {
   const price = energyPrice(S.shop.buys);
   if (S.tbuy.d !== today()) S.tbuy = { d: today(), cut: 0, up: 0 };
   // 오늘의 물건 3칸: 열린 계열의 Lv.1 재료(10코인) 또는 Lv.1 생산기(400코인, 25%). 칸마다 한 번, 자정에 바뀜. 코인 새로고침은 30부터 두 배씩
-  const dRoll = () => { const ch = mainChains().filter(c => !XMAS_CHAINS.includes(c)); return [0, 1, 2].map(() => Math.random() < .25 ? { g: pick(ch) } : { c: pick(ch), l: 1 }); };
+  const dRoll = () => { const ch = mainChains().filter(c => !SEASON_CHAINS.includes(c)); return [0, 1, 2].map(() => Math.random() < .25 ? { g: pick(ch) } : { c: pick(ch), l: 1 }); };
   if (!S.daily || S.daily.d !== today() || S.daily.it.length < 3) S.daily = { d: today(), it: dRoll(), got: [false, false, false], re: 0 };
   const dPrice = it => it.g ? 400 : 10, rePrice = 30 * 2 ** S.daily.re;
   const card = (ic, name, sub, btn) => `<div class="sh-c"><div class="ic">${ic}</div><b>${name}</b>${sub ? `<span class="mc-sub">${sub}</span>` : '<span class="mc-sub">&nbsp;</span>'}${btn}</div>`;
@@ -4056,13 +4320,13 @@ function evoModal(name, tiles, sub = '같은 것 2개를 합치면 다음 단계
 }
 function openDex() {
   scanGens(S);
-  const KEYS = CHAIN_KEYS.filter(c => !XMAS_CHAINS.includes(c) || S.onEv || S.disc[c].length);
+  const KEYS = CHAIN_KEYS.filter(c => !SEASON_CHAINS.includes(c) || (S.onEv && MC().includes(c)) || S.disc[c].length);
   const total = KEYS.reduce((s, c) => s + maxLvOf(c), 0);
   const found = KEYS.reduce((s, c) => s + S.disc[c].filter(n => n <= maxLvOf(c)).length, 0);
   modal(`<button class="mc-xbtn" data-x aria-label="닫기">×</button><h3>메뉴 도감 <span class="mc-sub">${found}/${total}</span></h3>
     <div class="mc-sub" style="text-align:center">경험치 ${S.xp}/${xpNeed(S.level)} · 다음 레벨까지 ${xpNeed(S.level) - S.xp}</div>
     <div class="mc-dexlist">${KEYS.map(c => {
-      const ch = CHAINS[c], open = S.chains.includes(c) || MC().includes(c) || S.pendingGens.includes(c) || XMAS_CHAINS.includes(c);
+      const ch = CHAINS[c], open = S.chains.includes(c) || MC().includes(c) || S.pendingGens.includes(c) || SEASON_CHAINS.includes(c);
       const lvU = Object.keys(UNLOCKS).find(k => UNLOCKS[k] === c);
       return `<div class="mc-sec"><h4>${esc(ch.name)} <span class="mc-sub">· ${esc(ch.gen)}${open ? '' : lvU ? ` · Lv.${lvU}에 열려요` : (a => a ? ` · ${a.name} 완성하면 열려요` : '')(AREAS.find(a => a.gen === c))}</span></h4>
         <div class="mc-dex">${ch.items.slice(0, maxLvOf(c)).map((nm, k) => { const has = S.disc[c].includes(k + 1); return `<div class="${has ? '' : 'un'}" title="${has ? esc(nm) : '???'}">${iconItem(c, k + 1)}</div>`; }).join('')}</div>${hasGenArt(c) ? `<div class="mc-dexgl">생산기</div><div class="mc-dex mc-dexg">${Array.from({ length: genMax(c) }, (_, q) => q + 1).map(l => { const has = (S.gdisc[c] || 0) >= l; return `<div class="${has ? '' : 'un'}" title="${has ? esc(genName(c, l)) + ' Lv.' + l : '???'}">${iconGen(c, l)}</div>`; }).join('')}</div>` : ''}</div>`;
@@ -4225,20 +4489,20 @@ function showCfPop(k) {
   const v = $('.mc-cafe'), box = v && v.querySelector('.cf-sel'); if (!box) return;
   const A = AREAS[curArea];
   if (!areaOpen(curArea)) { box.innerHTML = ''; return; }
-  const cu = curOf(A), gate0 = A.event && D('xbase') < 1;
+  const cu = curOf(A), baseK = A.event ? seasonOfArea(A).base : '', gate0 = A.event && D(baseK) < 1;
   let d = k && A.spots.find(x => x.k === k);
   if (!d || D(d.k) >= 2) {
-    d = A.spots.filter(x => D(x.k) < 2 && !(gate0 && x.k !== 'xbase')).sort((p, q) => p.costs[D(p.k)] - q.costs[D(q.k)])[0];
+    d = A.spots.filter(x => D(x.k) < 2 && !(gate0 && x.k !== baseK)).sort((p, q) => p.costs[D(p.k)] - q.costs[D(q.k)])[0];
   }
   if (!d) { box.innerHTML = `<div class="cf-done"><b>${esc(A.name)} 완성!</b><span class="mc-sub">${A.perk ? `완성 보너스 · ${esc(A.perk)} 적용 중` : '마을에서 구경해 보세요'}</span></div>`; cfPop = null; return; }
   cfPop = d.k;
   v.querySelectorAll('.cf-mk').forEach(e => e.classList.toggle('sel', e.dataset.k === d.k));
-  const lv = D(d.k), cost = d.costs[lv], gate = gate0 && d.k !== 'xbase', ok = S[cu] >= cost && !gate;
+  const lv = D(d.k), cost = d.costs[lv], gate = gate0 && d.k !== baseK, ok = S[cu] >= cost && !gate;
   const next = Object.assign({}, S.decor, { [d.k]: lv + 1 });
   box.innerHTML = `<div class="cf-card"><div class="th">${areaScene(A.k, next, paintBox(A.k, d.k) || SPOT_BOX[d.k])}</div>
     <div class="tx"><b>${esc(d.look[lv + 1])} ${esc(d.name)}</b><span class="cf-pips"><i class="${lv >= 1 ? 'on' : ''}"></i><i></i></span>
     <div class="mc-sub">${esc(d.perk ? '보너스 · ' + d.perk(lv + 1) : d.desc[lv])}</div></div>
-    <button class="mc-btn ${ok ? 'pk' : 'wh'}" data-cf="up" data-k="${d.k}" ${ok ? '' : 'disabled'}>${lv === 0 ? '꾸미기' : '업그레이드'}<span class="c"><i>${cu === 'snow' ? SNOW : UI.star}</i>${cost}</span></button></div>`;
+    <button class="mc-btn ${ok ? 'pk' : 'wh'}" data-cf="up" data-k="${d.k}" ${ok ? '' : 'disabled'}>${lv === 0 ? '꾸미기' : '업그레이드'}<span class="c"><i>${curIcon(cu)}</i>${cost}</span></button></div>`;
 }
 function openCafe(ai) {
   if ($('.mc-cafe')) return;
@@ -4264,6 +4528,8 @@ function openCafe(ai) {
       else if (a === 'up') { if (D(b.dataset.k) >= 1) cfPop = null; upgradeDecor(b.dataset.k); }
       else if (a === 'mk') { jelly(b, .4, 300); showCfPop(b.dataset.k); const c = v.querySelector('.cf-card'); c && jelly(c, .25, 300); }
       else if (a === 'list') { v.classList.toggle('lst'); stPop = null; renderTown(true); }
+      else if (a === 'pick') setPick(AREAS[curArea], [b.dataset.k]);
+      else if (a === 'pickall') setPick(AREAS[curArea], AREAS[curArea].spots.map(d => d.k));
       else if (a === 'area') { curArea = +b.dataset.i; cfPop = null; v.querySelector('.cf-list').scrollTop = 0; renderCafe(); }
       return;
     }
@@ -4453,7 +4719,7 @@ function loadStory() {
   return storyJob;
 }
 // 이야기 일러스트 주소 (웹앱은 파일, 플러그인은 받아 둔 그림)
-const cgSrc = (cg, th) => { if (XMAS_MAIL_IDS.has(cg)) return `${APP ? 'story/' : XMAS_ART}${cg}.webp`; if (APP) return `story/${th ? 't_' : ''}${cg}.webp`; const u = STORY_IMG && STORY_IMG[(th ? 't_' : '') + cg]; return u && u[0] !== '@' ? u : null; };
+const cgSrc = (cg, th) => { if (XMAS_MAIL_IDS.has(cg)) return `${APP ? 'story/' : SEASON_ART(cg.startsWith('seol') ? 'seol' : 'christmas')}${cg}.webp`; if (APP) return `story/${th ? 't_' : ''}${cg}.webp`; const u = STORY_IMG && STORY_IMG[(th ? 't_' : '') + cg]; return u && u[0] !== '@' ? u : null; };
 async function openTownSafe() {
   if (extReady) return openTown();
   const m = modal(`<h3>마을 그림 불러오는 중</h3><p>잠시만 기다려 주세요 <span class="mc-sub mc-extp">${extDone}/${extNames.length}</span></p>`, null, true);
@@ -4474,7 +4740,7 @@ function openTown() {
   townCh = (AREAS[defaultArea()] && AREAS[defaultArea()].ch) || 1;
   v.innerHTML = `<div class="tw-hud"><div class="mc-pill tw-en" data-tw="shop"><span class="ic">${UI.bolt}</span><span class="v"></span><span class="pl">${ICO.plus}</span></div><div class="mc-pill tw-co" data-tw="shop"><span class="ic">${UI.coin}</span><span class="v"></span></div><div class="mc-sp"></div><div class="mc-pill cf-st"><span class="ic">${UI.star}</span><span class="v"></span>&nbsp;</div></div>
     <div class="tw-wrap"><div class="tw-scroll"><div class="tw-street"></div></div><div class="cf-ti tw-ti"></div>
-      <div class="tw-side l"><button class="tw-spin" data-tw="spin" title="오늘의 룰렛">${WHEEL ? `<img src="${WHEEL.btn}" alt="" draggable="false">` : '🎡'}<span class="dot"></span><span class="lb">룰렛</span></button><button class="tw-spin tw-draw" data-tw="draw" title="행운 뽑기">${DRAW_ICON()}<span class="lb">뽑기</span></button><button class="tw-spin tw-ward" data-tw="ward" title="옷장"><span class="wi">${WHEEL && WHEEL.ward ? `<img src="${WHEEL.ward}" alt="" draggable="false">` : iconAnimal(SKINS.bear_tree.face)}</span><span class="lb">옷장</span></button>${evOn() ? `<button class="tw-spin tw-pass" data-tw="pass" title="시즌 패스">${iconAnimal(SKINS.bear_tree.face)}<span class="dot"></span><span class="lb">패스</span></button>` : ''}<button class="tw-spin tw-pet" data-tw="petall" title="모두 쓰다듬기" style="display:none">${iconAnimal(1)}<span class="cnt"></span><span class="lb">쓰다듬기</span></button></div>
+      <div class="tw-side l"><button class="tw-spin" data-tw="spin" title="오늘의 룰렛">${WHEEL ? `<img src="${WHEEL.btn}" alt="" draggable="false">` : '🎡'}<span class="dot"></span><span class="lb">룰렛</span></button><button class="tw-spin tw-draw" data-tw="draw" title="행운 뽑기">${DRAW_ICON()}<span class="lb">뽑기</span></button><button class="tw-spin tw-ward" data-tw="ward" title="옷장"><span class="wi">${WHEEL && WHEEL.ward ? `<img src="${WHEEL.ward}" alt="" draggable="false">` : iconAnimal(SKINS.bear_tree.face)}</span><span class="lb">옷장</span></button>${evOn() ? `<button class="tw-spin tw-pass" data-tw="pass" title="시즌 패스">${iconAnimal(SKINS[evSe().skinG].face)}<span class="dot"></span><span class="lb">패스</span></button>` : ''}<button class="tw-spin tw-pet" data-tw="petall" title="모두 쓰다듬기" style="display:none">${iconAnimal(1)}<span class="cnt"></span><span class="lb">쓰다듬기</span></button></div>
       <div class="tw-side r"><button class="tw-spin tw-alb" data-tw="album" title="이야기 앨범">${ALBUM_ICON()}<span class="lb">앨범</span></button><button class="tw-spin tw-lst" data-tw="list" title="목록">${ICO.book}<span class="lb">목록</span></button></div>
       <button class="tw-spin tw-mail" data-tw="mail" title="우편함">${MAIL_ICON()}<span class="lb">우편함</span></button>
       <button class="tw-arr l" data-tw="arrL">‹</button><button class="tw-arr r" data-tw="arrR">›</button></div>
@@ -4525,7 +4791,7 @@ function openTown() {
     const a = b.dataset.tw;
     if (a === 'back') { pastView = -1; v.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160 }).onfinish = () => v.remove(); renderTop(); }
     else if (a === 'shop') openShop(false);
-    else if (a === 'lot') { jelly(b, .4, 360); openCafe(+b.dataset.i); }
+    else if (a === 'lot') { jelly(b, .4, 360); let i = +b.dataset.i; if (AREAS[i].event) { const cs = curSeason(), j = cs ? AREAS.findIndex(x => x.season === cs.id) : -1; if (j >= 0 && areaOpen(j)) i = j; else if (!areaOpen(i)) i = AREAS.findIndex((x, n) => x.event && areaOpen(n)); } openCafe(i); }
     else if (a === 'spin') openSpin();
     else if (a === 'album') openReplay();
     else if (a === 'mail') openMail();
@@ -4609,7 +4875,9 @@ function renderTown(first) {
   const sc = v.querySelector('.tw-scroll'), st = v.querySelector('.tw-street');
   stPos = {};
   const ST = STREET[townCh], lots = chLots(townCh), nG = lots.length + 1;
-  const chapterAreas = AREAS.filter((A, i) => A.event ? areaOpen(i) : chOf(A) === townCh);
+  // 시즌 자리는 지도에 하나(광장 자리)만: 어느 시즌 구역이든 열려 있으면 보임
+  const evOpen = EV_AREAS().some(a => areaOpen(AREAS.indexOf(a)));
+  const chapterAreas = AREAS.filter((A, i) => A.event ? A.k === 'plaza' && evOpen : chOf(A) === townCh);
   const shopN = lots.reduce((s, A) => s + areaCount(A), 0), shopT = lots.reduce((s, A) => s + A.spots.length * 2, 0);
   const tot = shopT + ST.length * 3, dn = shopN + stDone(townCh);
   const nx = nextTask(townCh);
@@ -4632,9 +4900,9 @@ function renderTown(first) {
   addGap(0);
   AREAS.forEach((A, i) => {
     if (!chapterAreas.includes(A)) return;
-    const open = areaOpen(i);
-    const L = Object.fromEntries(A.spots.map(d => [d.k, S.decor[d.k] || 0]));
-    const t = (open && townLot(A.k, L)) || townFence(A.name);
+    const open = A.event ? evOpen : areaOpen(i);
+    const L = Object.fromEntries((A.event ? EV_AREAS().flatMap(a => a.spots) : A.spots).map(d => [d.k, S.decor[d.k] || 0]));
+    const t = (A.event ? townLot('plaza', L, lotPick()) : open && townLot(A.k, L)) || townFence(A.name);
     const [lx, ly, lw, lh] = t.lot, kf = (open ? (A.k === 'station' ? 1.19 : 1) : .72) * .5 / 880;
     seq.push({ t: 'lot', i, A, open, svg: t.svg, wf: lw * kf, hf: lh * kf, up: (t.ground - ly) * kf, w: lw * kf + .04 });
     if (!A.event) addGap(lots.indexOf(A) + 1);
@@ -4785,7 +5053,7 @@ function renderTown(first) {
       foot.push([cx - RX, cy - RY, cx + RX, cy + RY]); bodies.push([cx - RX * .8, cy - RY - .1 * u, cx + RX * .8, cy + RY]);
     } else if (s.plz) {
       const o = s.o, cy = y - .02 * u;
-      const P0 = townLot(o.A.k, Object.fromEntries(o.A.spots.map(d => [d.k, S.decor[d.k] || 0])));
+      const P0 = townLot('plaza', Object.fromEntries(EV_AREAS().flatMap(a => a.spots).map(d => [d.k, S.decor[d.k] || 0])), lotPick());
       if (P0) {
         const [lx, ly, lw, lh] = P0.lot, fy = P0.ground - 70, sc = (RX - PW / 2 - .02 * u) / 620;
         objs.push({ h: `<button class="tw-lot" data-tw="lot" data-i="${o.i}" aria-label="${esc(o.A.name)}" title="${esc(o.A.name)}" style="left:${(cx - (750 - lx) * sc).toFixed(1)}px;top:${(cy - (fy - ly) * sc).toFixed(1)}px;width:${(lw * sc).toFixed(1)}px;height:${(lh * sc).toFixed(1)}px;z-index:${Math.round(cy * 10)}">${P0.svg}</button>` });
@@ -5196,7 +5464,7 @@ const TALK = {
 };
 const pokeLine = key => {
   const ex = [];
-  if (S.ev) ex.push('광장 트리 보러 갈래?', '눈송이 많이 모았어?', '메리 크리스마스!');
+  if (S.ev) ex.push(...evSe().talk);
   if (done('station')) ex.push('기차 타고 새 이웃이 왔대!');
   return pick([...TALK[key], ...ex]);
 };
@@ -5375,7 +5643,7 @@ function renderCafe(anim) {
   if (!v) return;
   const A = AREAS[curArea], open = areaOpen(curArea);
   v.querySelector('.cf-st .v').textContent = S[curOf(A)];
-  v.querySelector('.cf-st .ic').innerHTML = A.event ? SNOW : UI.star;
+  v.querySelector('.cf-st .ic').innerHTML = curIcon(curOf(A));
   const chapter = A.event && $('.mc-town') ? townCh : chOf(A);
   const sx = v.querySelector('.cf-strip').scrollLeft;
   v.querySelector('.cf-strip').innerHTML = AREAS.map((a, i) => {
@@ -5384,15 +5652,15 @@ function renderCafe(anim) {
     const full = op && areaFull(a);
     return `<button class="cf-tab ${i === curArea ? 'on' : ''}" data-cf="area" data-i="${i}">
       <div class="th">${op ? areaScene(a.k, S.decor) : lockedScene(a.name)}</div>
-      <div class="nm">${op ? '' : `<i>${UI.lock}</i>`}${esc(a.name)}${full ? ' ✓' : ''}</div></button>`;
+      <div class="nm">${op ? '' : `<i>${UI.lock}</i>`}${esc(a.event && a.tab ? a.tab : a.name)}${full ? ' ✓' : ''}</div></button>`;
   }).join('');
   v.querySelector('.cf-strip').scrollLeft = sx;
-  const cuA = curOf(A), gateA = A.event && D('xbase') < 1;
+  const seA = seasonOfArea(A), cuA = curOf(A), gateA = A.event && D(seA.base) < 1;
   v.querySelector('.cf-scene').innerHTML = (open ? areaScene(A.k, S.decor, '0 0 320 240', anim) : lockedScene(A.name)) +
     (false ? A.spots.map(d => {
       const lv = D(d.k), p = spotPos(A.k, d.k); if (lv >= 2 || !p) return '';
-      const cost = d.costs[lv], can = S[cuA] >= cost && !(gateA && d.k !== 'xbase');
-      return `<button class="cf-mk ${can ? 'can' : ''} ${lv === 0 ? 'new' : ''}" data-cf="mk" data-k="${d.k}" style="left:${Math.min(91, Math.max(9, p[0])).toFixed(1)}%;top:${Math.min(92, Math.max(8, p[1])).toFixed(1)}%"><i>${cuA === 'snow' ? SNOW : UI.star}</i>${cost}</button>`;
+      const cost = d.costs[lv], can = S[cuA] >= cost && !(gateA && d.k !== seA.base);
+      return `<button class="cf-mk ${can ? 'can' : ''} ${lv === 0 ? 'new' : ''}" data-cf="mk" data-k="${d.k}" style="left:${Math.min(91, Math.max(9, p[0])).toFixed(1)}%;top:${Math.min(92, Math.max(8, p[1])).toFixed(1)}%"><i>${curIcon(cuA)}</i>${cost}</button>`;
     }).join('') : '');
   v.querySelector(`.cf-mk[data-k="${cfPop}"]`)?.classList.add('sel');
   showCfPop(cfPop);
@@ -5402,15 +5670,16 @@ function renderCafe(anim) {
   const list = v.querySelector('.cf-list');
   const scroll = list.scrollTop;
   if (!open) {
-    list.innerHTML = `<div class="cf-row cf-lockrow"><div class="th">${UI.lock}</div><div class="tx"><b>${A.event ? '크리스마스 시즌(12월 1일~1월 7일)에 열려요' : `${esc(AREAS[curArea - 1].name)}${eul(AREAS[curArea - 1].name)} 다 꾸미면 열려요`}</b>
+    list.innerHTML = `<div class="cf-row cf-lockrow"><div class="th">${UI.lock}</div><div class="tx"><b>${A.event ? `${seA.name} 시즌(${seA.range})에 열려요` : `${esc(AREAS[curArea - 1].name)}${eul(AREAS[curArea - 1].name)} 다 꾸미면 열려요`}</b>
       <div class="mc-sub">${A.perk ? `완성 보너스 · ${esc(A.perk)}` : ''}${A.gen ? ` · 새 생산기 ${esc(CHAINS[A.gen].gen)}` : ''}</div></div></div>`;
     return;
   }
   const cu = curOf(A);
   const rows = A.spots.map(d => ({ d, lv: D(d.k) }))
-    .sort((a, b) => (a.lv >= 2) - (b.lv >= 2) || (A.event ? (b.d.k === 'xbase') - (a.d.k === 'xbase') : 0) || (a.lv >= 2 ? 0 : a.d.costs[a.lv] - b.d.costs[b.lv]));
-  const gate = A.event && D('xbase') < 1;
-  const head = A.event ? `<div class="cf-perk ${S.coll.xmas ? 'on' : ''}"><i>${SNOW}</i><span>${evOn() ? `크리스마스 판 주문으로 눈송이를 모아 꾸며요 · 보유 <b>${S.snow}</b>` : '시즌이 끝났어요 · 꾸민 장식은 그대로 남아요'}${S.coll.xmas ? ' · 시즌 컬렉션 ✓' : ''}</span></div>` : A.perk ? `<div class="cf-perk ${done(A.k) ? 'on' : ''}"><i>${UI.gift}</i><span>구역 완성 보너스 · <b>${esc(A.perk)}</b>${A.gen ? ` + 새 생산기 ${esc(CHAINS[A.gen].gen)}` : ''}${done(A.k) ? ' (적용 중)' : ''}</span></div>` : '';
+    .sort((a, b) => (a.lv >= 2) - (b.lv >= 2) || (A.event ? (b.d.k === seA.base) - (a.d.k === seA.base) : 0) || (a.lv >= 2 ? 0 : a.d.costs[a.lv] - b.d.costs[b.lv]));
+  const gate = A.event && D(seA.base) < 1;
+  const seNow = A.event && curSeason() && curSeason().id === seA.id;
+  const head = A.event ? `<div class="cf-perk ${S.coll[seA.id] ? 'on' : ''}"><i>${curIcon(cu)}</i><span>${seNow ? `${seA.board} 주문으로 ${seA.curName}${eul(seA.curName)} 모아 꾸며요 · 보유 <b>${S[cu] || 0}</b>` : '시즌이 끝났어요 · 꾸민 장식은 그대로 남아요'}${S.coll[seA.id] ? ' · 시즌 컬렉션 ✓' : ''}</span></div>${pickHead(A)}` : A.perk ? `<div class="cf-perk ${done(A.k) ? 'on' : ''}"><i>${UI.gift}</i><span>구역 완성 보너스 · <b>${esc(A.perk)}</b>${A.gen ? ` + 새 생산기 ${esc(CHAINS[A.gen].gen)}` : ''}${done(A.k) ? ' (적용 중)' : ''}</span></div>` : '';
   list.innerHTML = head + rows.map(({ d, lv }) => {
     const max = lv >= 2, cost = d.costs[lv];
     const next = Object.assign({}, S.decor, { [d.k]: Math.min(2, lv + 1) });
@@ -5418,8 +5687,8 @@ function renderCafe(anim) {
     const sub = d.perk ? (max ? `${d.perk(2)} 적용 중` : `보너스 · ${d.perk(lv + 1)}`) : (max ? d.desc[1] : d.desc[lv]);
     return `<div class="cf-row ${max ? 'done' : ''}" data-k="${d.k}"><div class="th">${areaScene(A.k, next, paintBox(A.k, d.k) || SPOT_BOX[d.k])}</div>
       <div class="tx"><b>${esc(d.look[max ? 2 : lv + 1])} ${esc(d.name)}</b>${pips}
-      <div class="mc-sub">${esc(sub)}</div></div>
-      ${max ? '<span class="cf-ok">완성!</span>' : `<button class="mc-btn ${S[cu] >= cost && !(gate && d.k !== 'xbase') ? 'pk' : 'wh'}" data-cf="up" data-k="${d.k}" ${S[cu] < cost || (gate && d.k !== 'xbase') ? 'disabled' : ''}><i>${cu === 'snow' ? SNOW : UI.star}</i>${cost}</button>`}</div>`;
+      <div class="mc-sub">${esc(sub)}</div>${A.event && lv >= 1 ? pickBtn(A, d) : ''}</div>
+      ${max ? '<span class="cf-ok">완성!</span>' : `<button class="mc-btn ${S[cu] >= cost && !(gate && d.k !== seA.base) ? 'pk' : 'wh'}" data-cf="up" data-k="${d.k}" ${S[cu] < cost || (gate && d.k !== seA.base) ? 'disabled' : ''}><i>${curIcon(cu)}</i>${cost}</button>`}</div>`;
   }).join('');
   list.scrollTop = scroll;
   if (anim) {
@@ -5430,6 +5699,37 @@ function renderCafe(anim) {
     }
   }
 }
+// ── 지도의 시즌 자리: 자리마다 어느 시즌 물건을 보일지 ──
+// 그 자리에 꾸민 물건이 있는 시즌 구역 중에서 S.pick을 따르고, 없으면 지금 시즌 → 뒤쪽(최근) 시즌 순으로 고름
+const EV_AREAS = () => AREAS.filter(a => a.event && areaArt(a));
+const slotSpot = (A, slot) => A.spots.find(d => SLOT_OF[d.k] === slot);
+function pickShown(slot) {
+  const has = EV_AREAS().filter(A => { const d = slotSpot(A, slot); return d && D(d.k) >= 1; });
+  if (!has.length) return null;
+  const p = has.find(A => A.k === S.pick[slot]); if (p) return p.k;
+  const cs = curSeason(), c = cs && has.find(A => A.season === cs.id);
+  return (c || has[has.length - 1]).k;
+}
+function lotPick() {
+  const b = pickShown(0), bA = b && AREAS.find(a => a.k === b);
+  const items = [1, 2, 3, 4, 5, 6].map(slot => { const k = pickShown(slot), A = k && AREAS.find(a => a.k === k); return A ? [A.k, slotSpot(A, slot).k] : null; }).filter(Boolean);
+  // 광장 그림 순서(뒤 → 앞)대로: 아치(1)·트리(2)·선물(3)·눈사람(4)·노점(5)·썰매(6)
+  return { base: bA ? [bA.k, D(slotSpot(bA, 0).k)] : ['plaza', 0], items };
+}
+function pickHead(A) {
+  if (EV_AREAS().filter(a => areaCount(a) > 0).length < 2 || areaCount(A) < 1) return '';
+  const n = A.spots.filter(d => pickShown(SLOT_OF[d.k]) === A.k).length, can = A.spots.some(d => D(d.k) >= 1 && pickShown(SLOT_OF[d.k]) !== A.k);
+  return `<div class="cf-perk cf-pkh"><span>마을 광장에 이 테마 물건 <b>${n}</b>/${A.spots.length}개를 놓았어요</span>${can ? `<button class="mc-btn pk cf-pkb" data-cf="pickall">모두 이 테마로</button>` : ''}</div>`;
+}
+function pickBtn(A, d) {
+  const slot = SLOT_OF[d.k];
+  if (!EV_AREAS().some(o => o !== A && D((slotSpot(o, slot) || {}).k) >= 1)) return '';
+  return pickShown(slot) === A.k ? '<span class="cf-pk on">광장에 놓는 중</span>' : `<button class="cf-pk" data-cf="pick" data-k="${d.k}">광장에 놓기</button>`;
+}
+function setPick(A, keys) {
+  for (const k of keys) if (D(k) >= 1) S.pick[SLOT_OF[k]] = A.k;
+  sfx('decor'); save(); renderCafe(); if ($('.mc-town')) renderTown();
+}
 function upgradeDecor(k) {
   const ai = AREAS.findIndex(a => a.spots.some(d => d.k === k));
   if (ai < 0 || !areaOpen(ai)) return;
@@ -5437,20 +5737,22 @@ function upgradeDecor(k) {
   const lv = D(k);
   if (lv >= 2) return;
   const cost = d.costs[lv], cu = curOf(A);
-  if (A.event && k !== 'xbase' && D('xbase') < 1) { toast('먼저 공터를 치워서 광장을 만들어요!'); return; }
-  if (S[cu] < cost) { toast(cu === 'snow' ? '눈송이가 부족해요. 크리스마스 판 주문을 완료하면 받아요!' : '별이 부족해요. 주문을 완료하면 별을 받아요!'); return; }
+  const se = seasonOfArea(A);
+  if (A.event && k !== se.base && D(se.base) < 1) { toast(se.id === 'seol' ? '먼저 한옥 마당부터 꾸며요!' : '먼저 공터를 치워서 광장을 만들어요!'); return; }
+  if (S[cu] < cost) { toast(se ? `${se.curName}${jo(se.curName, '이', '가')} 부족해요. ${se.board} 주문을 완료하면 받아요!` : '별이 부족해요. 주문을 완료하면 별을 받아요!'); return; }
   S[cu] -= cost;
-  if (k === 'xbase' && lv === 0) setTimeout(() => playStory('xmas_clean'), 600);
+  if (se && k === se.base && lv === 0) setTimeout(() => playStory(se.st.clean), 600);
   S.decor[k] = lv + 1;
+  if (A.event) S.pick[SLOT_OF[k]] = A.k;   // 새로 꾸민 시즌 물건은 지도 자리에 바로 놓음
   sfx('decor');
   tickEnergy();
   renderCafe(k);
   renderTop();
-  toast(`<b>${esc(d.name)} 꾸미기 완료!</b> ${esc(d.perk ? d.perk(lv + 1) : d.desc[lv])}`, { icon: cu === 'snow' ? SNOW : UI.star });
+  toast(`<b>${esc(d.name)} 꾸미기 완료!</b> ${esc(d.perk ? d.perk(lv + 1) : d.desc[lv])}`, { icon: curIcon(cu) });
   if (areaFull(A) && !done(A.k)) {
     S.areaDone[A.k] = true;
     autoClear(S);
-    if (A.event) S.coll.xmas = true;
+    if (A.event) S.coll[se.id] = true;
     S.coins += A.reward.coins; if (A.reward.e) addEnergy(A.reward.e, true);
     const onceR = A.once ? drawGive(A.once[0], A.once[1]) : null;
     const boxR = A.event ? null : drawGive('box', 2);
@@ -5575,6 +5877,55 @@ const LETTERS = {
   turtle: ['말차 팥 붕어빵을 천천히 음미하는 중이에요.', '서두르지 않아도 괜찮아요. 천천히 해요, 사장님.'],
   gull: ['세 단 콘 아이스크림… 언젠가 꼭 먹고 말 거예요!', '바닷바람이 시원해요. 놀러 오세요!'],
   flamingo: ['분홍 파르페를 보면 제 생각 나죠?', '축제 때 쓸 사탕 화관을 미리 만들어 뒀어요.'],
+  // 6장
+  seaotter: ['레몬 젤라또 한 통 남겨 뒀어. 녹기 전에 와!', '제일 아끼는 조약돌 옆에 둘 만큼 예쁜 걸 찾았어. 사장님 줄게.'],
+  puffin: ['또박또박 배달 왔습니다! 이번 편지는 제가 직접 썼어요.', '오늘 소포는 산더미였지만 사장님 것부터 챙겼어요!'],
+  hseal: ['뽀글! 오늘 시장에서 제일 싱싱한 걸로 골라 뒀어!', '비 오는 날엔 노란 모자 쓰고 장 보러 와. 미끄러지지 말고!'],
+  octopus: ['문문~ 앞치마 터진 데 있으면 가져와. 금방 기워 줄게.', '줄무늬 천이 남아서 작은 주머니를 만들었어~'],
+  albatross: ['허허, 오늘은 바람이 순하구먼. 사장님도 잠깐 쉬어 가게.', '옛 항해 일지를 보다가 사장님 생각이 났지. 안경은 또 어디 뒀더라…'],
+  sealion: ['첨벙! 여객선 표 한 장 남겨 뒀어. 언제든 타러 와!', '선장 모자 새로 닦았어. 반짝반짝하지?'],
+  // 7장
+  monkey: ['야자수 꼭대기에서 제일 큰 코코넛을 땄어. 사장님 몫이야!', '바나나 하나 남겨 뒀어. 내 간식이지만 특별히!'],
+  parrot: ['재잘재잘! 사장님한테 어울릴 꽃목걸이를 엮어 뒀어!', '오늘 섬에서 있었던 일, 만나면 하나도 빠짐없이 얘기해 줄게!'],
+  hippo: ['망고 빙수 큰 그릇으로 담아 뒀어. 숟가락도 큰 걸로!', '더운 날엔 물에 들어가 있는 게 최고야. 사장님도 시원하게 지내.'],
+  sloth: ['…편지… 쓰다가… 잠들었어… 그래도… 보낼게…', '…해먹에서… 사장님 생각했어… 천천히… 와도 돼…'],
+  toucan: ['쫑긋! 오늘 방송에서 사장님 가게 얘기를 했어!', '헤드폰으로 들으니 먼 바다에서도 파도가 인사하더라.'],
+  frog: ['폴짝! 새 지도를 그렸어. 다음엔 같이 탐험 가자!', '비가 와서 신나게 뛰어놀았어. 사장님 몫의 빗방울도 모아 뒀어!'],
+  // 8장
+  jellyfish: ['둥실둥실~ 바다 젤리 하나 남겨 뒀어. 말랑말랑해!', '물 위에 떠서 낮잠 자다가 사장님 꿈을 꿨어~'],
+  seahorse: ['방울방울~ 동그란 진주를 하나 찾았어. 사장님 줄게!', '꼬리로 꼭 붙잡고 편지를 썼어. 글씨가 좀 흔들렸지?'],
+  pufferfish: ['빵! 갓 구운 조개빵을 같이 보내. 따끈할 때 먹어!', '반죽하다가 놀라서 빵빵해졌어. 그래도 빵은 잘 구웠어!'],
+  axolotl: ['…빛이끼가 새로 자랐어. 보러 와도 돼.', '(빼꼼) …편지 쓰는 거, 생각보다 재밌었어.'],
+  starfish: ['총총! 사장님 가게 가는 길에 등불을 하나 더 달아 뒀어.', '별 모양 등불에 리본을 묶었어. 예쁘지?'],
+  dolphin: ['잠수정 정비 끝! 바닷속 구경 시켜 줄게.', '고글 쓰고 보니까 진주보다 반짝이는 조개가 있더라. 보낼게!'],
+  // 9장
+  capybara: ['느긋느긋~ 족욕탕 물을 데워 뒀어. 쉬다 가.', '머리 위 유자가 잘 익었어. 하나 보낼게.'],
+  crane: ['뚜루뚜루! 맥반석 달걀 잘 까지는 걸로 골라 뒀어!', '식혜 한 병이랑 달걀을 같이 보내. 같이 먹어야 맛있어!'],
+  chinchilla: ['보송보송~ 딸기 우유 한 병 시원하게 넣어 뒀어.', '털을 빗었더니 더 보송해졌어. 만지러 와!'],
+  goat: ['메에~ 햇볕에 바싹 말린 수건 한 장 보낼게.', '양머리 수건 마는 법, 다음에 알려 줄게!'],
+  panda: ['유자청 한 병 담갔어. 따뜻한 물에 타 마셔.', '만두 빚었어. 따끈할 때 먹으러 와.'],
+  mandarinduck: ['노을이 탕에 비치는 시간이에요. 오늘 하루도 수고하셨어요.', '따뜻한 물 받아 둘게요. 편히 쉬다 가세요.'],
+  // 10장
+  quokka: ['방긋! 분홍 별사탕 하나 남겨 뒀어!', '오늘도 방긋방긋 웃었어. 사장님도 웃는 하루 보내!'],
+  raccoon: ['사장님한테 어울릴 유리병을 골라 뒀어. 편지 담아 보내 봐.', '조개 도장 꾹 찍어서 보내. 내 편지라는 표시야.'],
+  fennec: ['초승달 크루아상 갓 구웠어. 꿀 발라 먹어.', '큰 귀로 들으니 사장님 가게도 오늘 바빴구나.'],
+  swan: ['사장님 가게까지 오는 지도를 새로 그렸어요.', '나침반이 오늘은 사장님 쪽을 가리키더라고요.'],
+  flyingsquirrel: ['오늘 밤엔 별이 엄청 잘 보여! 망원경 닦아 놨어.', '돔 꼭대기에서 날다가 별똥별을 봤어. 사장님 소원도 빌었어!'],
+  walrus: ['허허, 오늘도 등불은 든든하다네. 걱정 말게.', '아침에 등불 기름을 채우다 사장님 생각이 났다네.'],
+  // 11장 리스판
+  kara: ['어머, 편지 받았어? 우연히 우체통 앞을 지나가다가 써 봤어.', '어머, 분수에 동전 하나 던졌어. 무슨 소원인지는 사장님이 맞혀 봐.'],
+  dennis: ['…우연이야. 원두가 남아서 보내는 거야.', '첫 잔은 사장님 몫으로 남겨 뒀어. 식기 전에 와.'],
+  isabella: ['편지는 오랜만에 써 봐요. 우표는 여기 붙이는 게 맞나요?', '포장지를 열 번쯤 골랐어요. 마음에 드셨으면 좋겠어요.'],
+  giulia: ['피자 한 판 남겨 뒀어. 느긋하게 와서 먹고 가.', '데니스랑 카라도 편지 썼다며? 내 거부터 읽어.'],
+  dapo: ['레몬이 남아서 보내. 다른 뜻은 없어.', '…편지 같은 건 안 쓰는데. 이번만이야.'],
+  rainier: ['좋은 편지는 짧은 법이라 선물을 대신 넉넉히 담았습니다.', '곤돌라 물길을 새로 익혔어요. 첫 손님 자리는 사장님 몫입니다.'],
+  // 11장 웹앱판
+  canary: ['짹! 시렁에서 제일 노란 레몬을 골라 뒀어. 사장님 몫이야!', '레모네이드 한 병 만들어 놨어. 햇살 맛이 날 거야!'],
+  chefbeaver: ['화덕 장작을 새로 다듬었어. 오늘 피자는 더 바삭할 거야!', '치즈를 얼마나 길게 늘릴 수 있나 재 봤어. 내 키만큼이었어!'],
+  chamois: ['탑 꼭대기에서 에스프레소를 마셨어. 한 방울도 안 쏟았어.', '탑이 또 조금 기운 것 같아… 그래도 커피 맛은 똑바로야.'],
+  bolognese: ['마카롱을 색깔별로 쌓다가 하나 먹어 버렸어. 비밀이야.', '분홍 리본으로 과자 상자를 묶어 보냈어. 열어 봐!'],
+  peacock: ['사장님한테 어울릴 가면을 만드는 중이야. 기대해!', '곤돌라 타고 운하를 한 바퀴 돌았어. 다음엔 같이 타자!'],
+  wolf: ['분수 동전을 세다가 제일 반짝이는 걸 챙겨 뒀어. 짤랑!', '오늘 빈 소원은 비밀이야. 그래도 사장님이랑 관련 있어.'],
 };
 const mailUnread = () => S && S.mail ? S.mail.list.filter(x => !x.got).length : 0;
 function mailPush(x, state = S) {
@@ -5687,8 +6038,9 @@ function openReplay() {
   const cur = curVillage(), num = {};
   MAIN_SCENES.forEach(([k], i) => num[k] = i + 1);
   // 시즌 이벤트 이야기는 별도 섹션 (본편 번호와 따로)
-  const SEASON_SCENES = [...XMAS_CHAINS.map(c => [XMAS_STORIES[c].scene, XMAS_STORIES[c].title]), ['plaza', '크리스마스 광장']];
-  SEASON_SCENES.forEach(([k], i) => num[k] = i + 1);
+  // 시즌 칸: 시즌마다 따로 (이야기 3개 + 완성 장면)
+  const SEASON_SECS = SEASONS.map(x => ({ x, L: [...x.chains.map(c => [x.stories[c].scene, x.stories[c].title]), [x.area, AREAS.find(a => a.k === x.area).name]] }));
+  SEASON_SECS.forEach(({ L }) => L.forEach(([k], i) => num[k] = i + 1));
   const cell = ([k, t]) => {
     const ok = seen(k), cg = STORY_CG[k];
     const u = ok && cg ? cgSrc(cg, true) : null;
@@ -5707,10 +6059,9 @@ function openReplay() {
       idx += `<button class="al-ix" data-ix="v${vi}">${esc(V.name)}</button>`;
     } else body += `<div class="al-sec al-vh"><h3 class="al-vn">${esc(V.name)}</h3></div>` + vChs(vi).map(chSec).join('');
   });
-  if (S.ev || SEASON_SCENES.some(([k]) => seen(k))) {
-    const season = SEASON_SCENES.map(cell).join('');
-    body += `<div class="al-sec" data-sec="xmas"><h4>크리스마스 시즌</h4><div class="al-grid">${season}</div></div>`;
-    if (idx) idx += '<button class="al-ix" data-ix="xmas">크리스마스</button>';
+  for (const { x, L } of SEASON_SECS) if ((S.ev && S.ev.sid === x.id) || L.some(([k]) => seen(k))) {
+    body += `<div class="al-sec" data-sec="${x.id}"><h4>${esc(x.name)} 시즌</h4><div class="al-grid">${L.map(cell).join('')}</div></div>`;
+    if (idx) idx += `<button class="al-ix" data-ix="${x.id}">${esc(x.name)}</button>`;
   }
   const main = `<h3>이야기 앨범</h3><div class="al-body"><div class="al-scr">${body}</div></div>${idx ? `<nav class="al-idx">${idx}</nav>` : ''}<div class="acts"><button class="mc-btn wh" data-x>닫기</button></div>`;
   const inner = vi => `<div class="al-ih"><button class="mc-btn wh al-bk" data-bk>‹ 앨범</button><h3>${esc(VILLAGES[vi].name)}</h3></div><div class="al-body"><div class="al-scr">${vChs(vi).map(chSec).join('')}</div></div><div class="acts"><button class="mc-btn wh" data-x>닫기</button></div>`;
@@ -6108,36 +6459,36 @@ if (CH11_ON) {
       [70, '짹! 손님이다! 레몬 나무 좀 살려 줘. 새콤한 레모네이드 대접할게!'],
     ],
     lemon: [
-      [70, '짹짹! 새콤 레몬 나무 가게 다시 열었어! 레모네이드 한 잔 받아!'],
+      [70, '짹짹! 아말피 레몬 가게 다시 열었어! 레모네이드 한 잔 받아!'],
       [1, '새콤해! 눈이 번쩍 떠져!'],
       [70, '레몬은 햇살을 많이 받아야 새콤해져. 이 마을은 햇살이 제일 맛있어!'],
-      [71, '다음은 화덕 피자집! 치즈 쭉쭉 늘려 줄게!'],
+      [71, '다음은 나폴리 피자집! 치즈 쭉쭉 늘려 줄게!'],
     ],
     pizza: [
-      [71, '쭉쭉 화덕 피자집 다시 열었어! 화덕 장작은 내가 직접 다듬었지.'],
+      [71, '나폴리 피자집 다시 열었어! 화덕 장작은 내가 직접 다듬었지.'],
       [0, '치즈가 쭉쭉 늘어나! 수첩에 이탈리아 레시피가 한 줄 생겼어!'],
       [71, '저기 기울어진 탑 보여? 아슬이가 매일 걱정하고 있어.', 0],
       [72, '탑 커피 바를 열어 줘. 잔이 미끄러지기 전에…', 0],
     ],
     tower: [
-      [72, '기울어진 탑 커피 바, 다시 열었어. 아슬아슬해도 한 방울도 안 쏟아.'],
+      [72, '피사탑 에스프레소 바, 다시 열었어. 아슬아슬해도 한 방울도 안 쏟아.'],
       [1, '탑이 기울었는데 어떻게 안 쏟아져?', 0],
       [72, '절벽에서 자라서 균형은 자신 있어.'],
       [0, '에스프레소, 쓰지만 고소해!'],
       [73, '달콤한 게 필요하면 과자점으로 와. 몽실몽실한 마카롱이 있어.'],
     ],
     duomo: [
-      [73, '몽실 둥근 지붕 과자점 다시 열었어! 마카롱 한 접시 받아.'],
+      [73, '피렌체 과자점 다시 열었어! 마카롱 한 접시 받아.'],
       [0, '알록달록 예쁘다!'],
       [62, '호호, 내 젊을 적에도 이 과자점은 줄이 길었단다.'],
       [74, '다음은 내 가면 공방! 곤돌라도 태워 줄게. 깃털처럼 우아하게.'],
     ],
     mask: [
-      [74, '알록 곤돌라 가면 공방 다시 열었어! 자, 다들 곤돌라에 타!'],
+      [74, '베네치아 가면 공방 다시 열었어! 자, 다들 곤돌라에 타!'],
       [1, '물 위를 미끄러져 가!'],
       [0, '이탈리아 레시피를 수첩에 적어 둬야지. 피자, 마카롱, 에스프레소…'],
       [70, '짹! 나는 뱃머리에 앉을래!'],
-      [75, '마지막은 소원 분수 광장이야. 동전은 내가 넉넉히 챙겨 뒀어. 짤랑짤랑.'],
+      [75, '마지막은 트레비 분수 광장이야. 동전은 내가 넉넉히 챙겨 뒀어. 짤랑짤랑.'],
     ],
     fountain: [
       [75, '소원 분수에 다시 물이 흘러! 짤랑, 고마워!'],
@@ -6156,13 +6507,13 @@ if (CH11_ON) {
       [68, '…뭘 봐. 구경났어? 레몬 가게 주인이 나다. 도와줄 거면 빨리 와.', 0],
     ],
     lemon: [
-      [68, '흥, 레몬 나무 가게 다시 열었다. …고맙다는 말은 한 번만 한다.'],
+      [68, '흥, 아말피 레몬 가게 다시 열었다. …고맙다는 말은 한 번만 한다.'],
       [1, '레모네이드 진짜 새콤해!'],
       [68, '당연하지. 무대에 서던 시절부터 내 레모네이드는 유명했어.'],
-      [67, '다음은 내 화덕 피자집이야. 급할 거 없으니까 천천히 와, 사장님.'],
+      [67, '다음은 내 나폴리 피자집이야. 급할 거 없으니까 천천히 와, 사장님.'],
     ],
     pizza: [
-      [67, '화덕 피자집 다시 열었어. 첫 판은 사장님 거야, 편하게 먹어.'],
+      [67, '나폴리 피자집 다시 열었어. 첫 판은 사장님 거야, 편하게 먹어.'],
       [0, '수첩에 이탈리아 레시피가 한 줄 생겼어!'],
       [67, '…저기 기둥 뒤에 또 있네. 데니스는 왜 맨날 사장님만 따라다닌대.', 0],
       [65, '…우연이야. 지나가던 길이었어.', 0],
@@ -6170,7 +6521,7 @@ if (CH11_ON) {
       [65, '탑 커피 바를 열어 주면, 매일 첫 잔은 사장님 거야.'],
     ],
     tower: [
-      [65, '기울어진 탑 커피 바, 다시 열었어. 약속대로 첫 잔은 사장님 거야.'],
+      [65, '피사탑 에스프레소 바, 다시 열었어. 약속대로 첫 잔은 사장님 거야.'],
       [1, '탑이 기울었는데 커피는 안 쏟아져?', 0],
       [65, '쏟아지기 전에 마시면 돼.'],
       [64, '어머, 데니스. 사장님께 커피만 드리는 거야? 나는 꽃도 준비했는데.'],
@@ -6178,7 +6529,7 @@ if (CH11_ON) {
       [66, '둘 다, 손님이 말씀하실 틈은 드려야지. …저, 과자점도 좀 봐 주시겠어요?', 0],
     ],
     duomo: [
-      [66, '둥근 지붕 과자점, 다시 열었어요. 마카롱 좀 드셔 보세요.'],
+      [66, '피렌체 과자점, 다시 열었어요. 마카롱 좀 드셔 보세요.'],
       [0, '알록달록 예쁘다!'],
       [66, '실은 오븐을 직접 켜 본 건 처음이에요. 그런데 이 눈금은 왜 이렇게 돌리는 거죠? 재미있네요.'],
       [66, '아이들은… 바빠서 못 오는 거겠죠. 가게 일도 있을 테니까요.', 0],
@@ -6186,14 +6537,14 @@ if (CH11_ON) {
       [69, '다음은 제 가면 공방이죠? 곤돌라도 준비해 두겠습니다. 등장은 근사해야 하니까요.'],
     ],
     mask: [
-      [69, '곤돌라 가면 공방, 다시 열었습니다. 자, 다들 타시죠. 이야기는 물 위에서 해야 제맛이니까요.'],
+      [69, '베네치아 가면 공방, 다시 열었습니다. 자, 다들 타시죠. 이야기는 물 위에서 해야 제맛이니까요.'],
       [1, '곤돌라다! 물 위를 미끄러져 가!'],
       [0, '이탈리아 레시피를 수첩에 적어 둬야지. 피자, 마카롱, 에스프레소…'],
       [68, '흔들지 마. 멀미 난다고.', 0],
       [64, '사장님 옆자리는 내 거야.', 0],
       [65, '내가 먼저 앉았어.', 0],
       [69, '두 분, 자리는 그대로. 한쪽으로 쏠리면 다 같이 젖습니다.'],
-      [64, '…마지막은 내 소원 분수 광장이야. 꼭 와 줘, 사장님.'],
+      [64, '…마지막은 내 트레비 분수 광장이야. 꼭 와 줘, 사장님.'],
     ],
     fountain: [
       [64, '소원 분수에 다시 물이 흘러! 고마워, 사장님.'],
@@ -6226,7 +6577,7 @@ if (CH11_ON) {
   MAIN_SCENES.push(['ch11_start', '햇살 이탈리아 도착'], ['mask', '곤돌라 산책'], ['fountain', '소원 분수']);
   Object.assign(STORY_CG, APP ? { ch11_start: 'ev30a', mask: 'ev31a', fountain: 'ev32a' } : { ch11_start: 'ev30', mask: 'ev31', fountain: 'ev32' });
 }
-for (const { scene } of Object.values(XMAS_STORIES)) STORY_CG[scene] = scene;
+for (const { scene } of Object.values(SEASON_STORIES)) STORY_CG[scene] = scene;
 function playStory(key, cb) {
   { const nx = STORY_NEXT[key]; if (nx && STORY[nx] && !S.story.seen[nx]) { const c0 = cb; cb = () => playStory(nx, c0); } }
   const lines = STORY[key];
@@ -6300,8 +6651,9 @@ async function openGame() {
         // 2.21.27 업데이트 선물: 왕관 선물 상자 3개
         if (prevVer ? verCmp(prevVer, '2.21.27') < 0 : S.level > 1) { for (let k = 0; k < 3; k++) placeItem({ x: 3 }); renderBoard(); toast(`업데이트 선물로 <b>${esc(CHEST[3].name)}</b> 3개가 도착했어요!`, { icon: iconChest(3) }); } S.seenVer = VER; if (prevVer ? NOTES.some(([v]) => verCmp(v, prevVer) > 0) : S.level > 1) setTimeout(() => { if (!$('.mc-story') && !$('.mc-modal')) openNotes(prevVer ? (verCmp(prevVer, '2.13.2') > 0 && verCmp(prevVer, '2.15.0') <= 0 ? '2.13.2' : prevVer) : NOTES[4][0]); }, 500); }
       if (!S.story.intro) { S.story.intro = true; save(); playStory('intro'); }
-      else if (evr === 'start' && !S.story.seen.xmas_intro) setTimeout(() => playStory('xmas_intro'), 400);
-      else if (evr && evr.end) { playStory('xmas_end'); toast('크리스마스 판에 남은 물건과 눈송이 값을 우편함으로 보냈어요.'); }
+      else if (evr && evr.end) { const o = evr.se; playStory(o.st.end); toast(`${o.board}에 남은 물건과 ${o.curName} 값을 우편함으로 보냈어요.`); }
+      else if (evr === 'start' && curSeason() && !S.story.seen[curSeason().st.intro]) setTimeout(() => playStory(curSeason().st.intro), 400);
+      setTimeout(() => sebaeCheck(), 1500);
       save();
       if (S.pendingGens.length || S.pendingItems.length) { placePending(); renderAll(); save(); }
     });
