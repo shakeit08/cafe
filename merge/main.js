@@ -3765,7 +3765,7 @@ function renderInfo0() {
   const mxl = maxLvOf(it.c), next = it.l < mxl ? (S.disc[it.c].includes(it.l + 1) ? ch.items[it.l] : '???') : null;
   const ds = (ITEM_DESC[it.c] || [])[it.l - 1];
   box.innerHTML = `<div class="ii evo" data-act="evo" title="머지 단계 보기">${iconItem(it.c, it.l)}<span class="q">?</span></div><div class="tx"><b>${esc(ch.items[it.l - 1])}</b>
-    <div class="mc-sub"><span class="lvp">${esc(ch.name)} · </span>${ds ? esc(ds) : next ? `같은 것 2개 → ${esc(next)}` : '최고 단계예요 ✨'}</div></div>
+    <div class="mc-sub">${ds ? esc(ds) : next ? `같은 것 2개 → ${esc(next)}` : '최고 단계예요 ✨'}</div></div>
     <div class="mc-sellw"><span class="sl">판매</span><button class="mc-sellb" data-act="sell" title="판매"><i>${UI.coin}</i><b>+${sellPrice(it.l)}</b></button></div>`;
 }
 

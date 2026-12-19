@@ -1,4 +1,4 @@
-# 달콤 머지 카페 — 작업 인수인계 (v2.21.97 배포, 2026-12-20 / 설맞이 시즌은 코드만 들어가 있고 꺼져 있음)
+# 달콤 머지 카페 — 작업 인수인계 (v2.21.98 배포, 2026-12-20 / 설맞이 시즌은 코드만 들어가 있고 꺼져 있음)
 
 새 채팅에서는 **GitHub `shakeit08/cafe` 저장소의 `assets-src` 브랜치**를 받으면 바로 이어서 작업할 수 있습니다(웹앱 사이트는 main만 쓰므로 이 브랜치는 사이트에 영향 없음).
 
@@ -57,8 +57,8 @@ git clone --branch assets-src --single-branch https://github.com/shakeit08/cafe 
 
 | 대상 | 버전 | 위치 |
 |---|---|---|
-| 리스 플러그인 | 2.21.97 | `shakeit08/risu-plugins` → `sweet_merge_cafe.js`(약 2.5MB) + `sweet_merge_cafe_img/f/*.webp|png`(그림 한 장씩, 플러그인이 쓰는 것 약 2,460장) + `sweet_merge_cafe_bgm/*.mp3`(7곡) + `sweet_merge_cafe_mail.json`(개발자 편지) |
-| 웹앱(PWA) | 2.21.97 | `shakeit08/cafe` main 루트(클라우드플레어 Workers: worker.js, wrangler.jsonc) → `game.js`, `face.js`, `index.html`, `sw.js`, `img/*.bin` 묶음(424개), `img/christmas/`(지우면 안 됨), `story/`, `bgm/` |
+| 리스 플러그인 | 2.21.98 | `shakeit08/risu-plugins` → `sweet_merge_cafe.js`(약 2.5MB) + `sweet_merge_cafe_img/f/*.webp|png`(그림 한 장씩, 플러그인이 쓰는 것 약 2,460장) + `sweet_merge_cafe_bgm/*.mp3`(7곡) + `sweet_merge_cafe_mail.json`(개발자 편지) |
+| 웹앱(PWA) | 2.21.98 | `shakeit08/cafe` main 루트(클라우드플레어 Workers: worker.js, wrangler.jsonc) → `game.js`, `face.js`, `index.html`, `sw.js`, `img/*.bin` 묶음(424개), `img/christmas/`(지우면 안 됨), `story/`, `bgm/` |
 | 디버그(다 깬 저장, 11장까지) | 2.21.94 무렵 | 아티팩트 slug `63799f4c-ab43-4ea3-a780-a83a1e334d3a` (https://claude.ai/artifact/DHT4HobawKcczwbRJdrPRj) |
 
 - 웹앱 배포: webapp의 `game.js face.js index.html sw.js manifest.webmanifest` 복사 + `img/*.bin`은 새 빌드에 없는 옛 묶음을 지우고(`.bin`만! `img/christmas/` 폴더는 건드리지 않기) 새 것 추가 + `story/`, `bgm/`은 `--update=none`으로 추가.
@@ -211,6 +211,7 @@ sh build_debug.sh           # 디버그 → /home/claude/webapp_debug (미리보
 ## 4. 남은 일 / 아이디어
 
 - **지금 할 일:** 설맞이 그림 받기 → 넣기 → seol.days 켜기 → 미리보기 → "업데이트해" 때 배포(1월 25일 전에). 배포 때 VER 올리기, 업데이트 소식은 "로그 올려" 할 때만.
+- 2.21.98(로그 없음): 생산품 설명칸 앞의 계열 이름(「베이커리 · 」) 뺌.
 - 2.21.97 업데이트 소식에 들어간 것: 6~11장 이웃 편지, 11장 가게 이름, 10장 가게 화면 건물 위치, 보관함 창 스크롤·칸 늘리기 확인 창, 크리스마스·패스 버튼이 주문표와 같이 넘어감.
 
 - **11장 「햇살 이탈리아」는 끝남(2.21.96 배포).** 기획 ch11/ch11_plan.md, 프롬프트 ch11/gen_ch11.py → ch11_prompts.md → 체크리스트 아티팩트 slug `85e5ea63-5951-4958-a154-f521a4b9b2f3`. 원본 그림은 ch11/got/(`11_11장그림.zip`).
