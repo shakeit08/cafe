@@ -801,10 +801,10 @@ const AREAS11 = [
     sp('ftlamp', '가로등', [16, 25], ['없는', '꺼진', '불 켜진'], ['검은 가로등', '초록 가로등과 꽃바구니']),
   ] },
 ];
-const STREET11 = [['lamp', '로마 가로등', .36], ['cafetable', '카페 테이블', .22], ['olivepot', '올리브 화분', .27], ['cypress', '사이프러스 나무', .42], ['vespa', '스쿠터', .26], ['laundry', '빨랫줄', .34],
-  ['tap', '식수대', .26], ['column', '옛 기둥', .36], ['tomatocrate', '토마토 상자', .18], ['oiljar', '올리브유 항아리', .22], ['pastarack', '파스타 건조대', .28], ['flowercart', '꽃 수레', .3],
-  ['easel', '풍경화 이젤', .3], ['postcards', '엽서 판매대', .32], ['postbox', '빨간 우체통', .3], ['bench', '벤치', .2], ['plateshelf', '도자기 접시 진열대', .3], ['geranium', '제라늄 화단', .18],
-  ['signpost', '이정표', .34], ['flagline', '삼색 깃발 줄', .26], ['well', '돌 우물', .3], ['bicycle', '자전거', .28], ['steps', '돌계단 화분', .22], ['gramophone', '축음기', .26]];
+const STREET11 = [['lamp', '로마 가로등', .42], ['cafetable', '카페 테이블', .27], ['olivepot', '올리브 화분', .24], ['cypress', '사이프러스 나무', .44], ['vespa', '스쿠터', .23], ['laundry', '빨랫줄', .32],
+  ['tap', '식수대', .23], ['column', '옛 기둥', .36], ['tomatocrate', '토마토 상자', .17], ['oiljar', '올리브유 항아리', .2], ['pastarack', '파스타 건조대', .24], ['flowercart', '꽃 수레', .25],
+  ['easel', '풍경화 이젤', .28], ['postcards', '엽서 판매대', .3], ['postbox', '빨간 우체통', .24], ['bench', '벤치', .21, 'road'], ['plateshelf', '도자기 접시 진열대', .3], ['geranium', '제라늄 화단', .17],
+  ['signpost', '이정표', .32], ['flagline', '삼색 깃발 줄', .26], ['well', '돌 우물', .3], ['bicycle', '자전거', .23], ['steps', '돌계단 화분', .2], ['gramophone', '축음기', .22]];
 const STREET_TALK11 = APP ? [
   [[70, '짹! 가로등에 불이 들어왔어!'], [71, '밤에도 피자 배달 갈 수 있겠다.']],
   [[71, '카페 테이블은 내가 다듬었어. 흔들리지 않을 거야.'], [72, '잔을 올려도 안 미끄러지겠네.']],
@@ -4758,7 +4758,7 @@ function renderTown(first) {
   const spPts = allPts.length ? allPts : [[cw / 2, HT], [cw / 2, 0]];
   let pads = '';
   const DK = c11 ? 'd11' : c10 ? 'd10' : c9 ? 'd9' : c8 ? 'd8' : c7 ? 'd7' : c6 ? 'd6' : c5 ? 'd5' : c4 ? 'd4' : c3 ? 'd3' : c2 ? 'd2' : 'd1', DI = MAP[DK] || [], DD = (ST_DIM.map || {})[DK] || [];
-  const DH = c11 ? [.44, .4, .36, .22, .4, .36, .2, .12, .26, .2, .18, .16, .3, .14, .3, .18] : c10 ? [.44, .4, .26, .2, .36, .42, .16, .08, .14, .12, .16, .14, .3, .14, .2, .18] : c9 ? [.44, .4, .22, .24, .34, .36, .16, .08, .14, .12, .16, .1, .3, .14, .18, .18] : c8 ? [.42, .32, .18, .3, .3, .3, .12, .08, .1, .12, .16, .2, .24, .12, .14, .1] : c7 ? [.44, .32, .3, .18, .3, .34, .12, .08, .1, .1, .14, .2, .14, .1, .1, .08] : c6 ? [.44, .36, .32, .22, .3, .26, .12, .14, .12, .1, .12, .1, .12, .08, .08, .1] : c5 ? [.44, .32, .42, .16, .14, .1, .08, .1, .16, .1, .1, .14, .16, .1, .12, .14] : c4 ? [.44, .3, .42, .16, .2, .1, .14, .1, .12, .12, .1, .1, .12, .1, .12, .12] : c3 ? [.42, .42, .46, .38, .2, .18, .1, .18, .12, .14, .12, .14, .22, .14, .16, .14] : c2 ? [.4, .32, .24, .1, .14, .1, .18, .18, .2, .16, .15, .16, .22, .1, .1, .42] : [.5, .4, .5, .2, .16, .16, .13, .12, .1, .1, .14, .13, .13, .12, .1, .13];
+  const DH = c11 ? [.44, .4, .36, .22, .4, .36, .2, .12, .26, .16, .14, .16, .38, .14, .3, .14] : c10 ? [.44, .4, .26, .2, .36, .42, .16, .08, .14, .12, .16, .14, .3, .14, .2, .18] : c9 ? [.44, .4, .22, .24, .34, .36, .16, .08, .14, .12, .16, .1, .3, .14, .18, .18] : c8 ? [.42, .32, .18, .3, .3, .3, .12, .08, .1, .12, .16, .2, .24, .12, .14, .1] : c7 ? [.44, .32, .3, .18, .3, .34, .12, .08, .1, .1, .14, .2, .14, .1, .1, .08] : c6 ? [.44, .36, .32, .22, .3, .26, .12, .14, .12, .1, .12, .1, .12, .08, .08, .1] : c5 ? [.44, .32, .42, .16, .14, .1, .08, .1, .16, .1, .1, .14, .16, .1, .12, .14] : c4 ? [.44, .3, .42, .16, .2, .1, .14, .1, .12, .12, .1, .1, .12, .1, .12, .12] : c3 ? [.42, .42, .46, .38, .2, .18, .1, .18, .12, .14, .12, .14, .22, .14, .16, .14] : c2 ? [.4, .32, .24, .1, .14, .1, .18, .18, .2, .16, .15, .16, .22, .1, .1, .42] : [.5, .4, .5, .2, .16, .16, .13, .12, .1, .1, .14, .13, .13, .12, .1, .13];
   const imgObj = (src, dm, hf, cx, by, u, chk) => {
     if (!src || !dm) return false;
     const hh = hf * u, ww = dm[0] / dm[1] * hh;
@@ -4818,7 +4818,8 @@ function renderTown(first) {
     const j = o.j, g = Math.floor(j * nG / ST.length);
     const an = (ring && /_stand$|_cart$/.test(o.k)) ? { x: ring.cx + (rnd(j, 51) - .5) * RX, y: ring.cy - RY - .12 * Ub } : g === 0 ? { x: cw * .5, y: Y[0] + .45 * Ub } : (() => { const lo = lotByIdx[g - 1]; const c = lo && centers[lo.i]; return c ? { x: c.cx, y: c.base + .26 * c.u } : { x: cw / 2, y: Y[0] }; })();
     const lv = o.lv, dw = ST_DIM.deb[j % 8], dim = lv >= 2 ? ST_DIM[o.k][lv - 2] : ST_DIM[o.k][0];
-    const tier = ST[j][2] >= .3 ? .36 : .23;
+    const tier = c11 ? ST[j][2] : ST[j][2] >= .3 ? .36 : .23;   // 11장은 소품마다 정해 둔 크기 그대로, 그 전 장들은 큰 것·작은 것 두 단계
+    const byRoad = ST[j][3] === 'road';   // 길 바로 옆에 놓을 소품(벤치)
     let best = null, bestS = -1e9;
     for (let rr = 0; rr < 34; rr++) {
       const NN = rr === 0 ? 1 : 12 + rr;
@@ -4828,11 +4829,15 @@ function renderTown(first) {
         const hh = (lv === 0 ? .17 : tier) * u, w = Math.max(.2 * u, lv === 0 ? dw[0] / dw[1] * .17 * u : dim[0] / dim[1] * tier * u);
         if (x - w / 2 < 3 || x + w / 2 > cw - 3 || y > HT - 4 || y - hh < Y[L - 1] - .1 * U[L - 1]) continue;
         const f = [x - w * .42, y - .08 * u, x + w * .42, y + .01 * u];
-        if (!free(f) || !offRoad(x, y - .03 * u, .01 * u) || !offRoad(x - w * .35, y - .02 * u, 0) || !offRoad(x + w * .35, y - .02 * u, 0)) continue;
+        const sw = c11 ? 6 : 0;   // 11장은 길 양옆 인도만큼 더 띄움
+        if (!free(f) || !offRoad(x, y - .03 * u, .01 * u + sw) || !offRoad(x - w * .35, y - .02 * u, sw) || !offRoad(x + w * .35, y - .02 * u, sw)) continue;
         const R = [x - w * .44, y - hh * .92, x + w * .44, y];
         if (pRects.some(q => ovA(R, q) > 0) || bodies.some(q => ovA(R, q) > (R[2] - R[0]) * (R[3] - R[1]) * .12)) continue;
         const near = pCent.reduce((s, c) => Math.min(s, Math.hypot(c[0] - x, (c[1] - y) * 1.4)), 1e9);
-        const sc = Math.min(near, .9 * Ub) - .45 * Math.hypot(x - an.x, (y - an.y) * 1.3);
+        // 길 옆 소품: 소품 윗변과 길 사이 거리를 재서, 길 바로 아래(길을 밟지 않는 자리)에 붙임
+        const rd = byRoad ? roads.reduce((m, r) => r.pts.reduce((m2, p, k) => k ? Math.min(m2, dSeg(x, y - hh, r.pts[k - 1], p) - r.w / 2) : m2, m), 1e9) : 0;
+        if (byRoad && rd < sw + 3) continue;
+        const sc = Math.min(near, .9 * Ub) - .45 * Math.hypot(x - an.x, (y - an.y) * 1.3) - 3 * rd;
         if (sc > bestS) { bestS = sc; best = { x, y, w, hh, u, f, R }; }
       }
       if (best && rr > 14) break;
@@ -4864,6 +4869,21 @@ function renderTown(first) {
   if (c8) { // 조개빵 가게 위 빈터
     const lo = lotsSeq.find(o => o.A.k === 'shellbun'), c = lo && centers[lo.i];
     if (c) [[3, -.16, -.74], [12, -.68, -.565], [10, -.445, -.9], [15, -.73, -.92]].forEach(([d, dx, dy]) => deco(d, c.cx + dx * c.u, c.base + dy * c.u, c.u, true));
+  }
+  if (c11) { // 길 양옆에 가로수(사이프러스·레몬·올리브)를 번갈아 심음. 가게·소품·길과 겹치는 자리는 건너뜀
+    let q = 0;
+    roads.forEach(r => {
+      let acc = 0;
+      for (let i = 1; i < r.pts.length; i++) {
+        const [x0, y0] = r.pts[i - 1], [x1, y1] = r.pts[i], L = Math.hypot(x1 - x0, y1 - y0); if (L < .01) continue;
+        acc += L; if (acc < .8 * Ub) continue;
+        // 한쪽에 자리가 없으면 반대쪽에 심어 봄
+        for (const side of q % 2 ? [1, -1] : [-1, 1]) {
+          const off = r.w / 2 + 8 + .26 * Ub, x = x1 - (y1 - y0) / L * side * off, y = y1 + (x1 - x0) / L * side * off + .1 * Ub;
+          if (deco([0, 2, 0, 1][q % 4], x, y, uAt(y) * .75, true)) { q++; acc = 0; break; }
+        }
+      }
+    });
   }
   if (c8 || c9 || c10 || c11) { // 빈 땅 메우기: 격자로 훑어서 주변이 빈 곳에 소품(아주 넓게 빈 곳엔 큰 바위·산호)
     const g0 = .45 * Ub;
