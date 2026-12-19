@@ -330,6 +330,16 @@ ANIMALS.push({ key: 'capybara', name: '느긋', art: ANIMALS[0].art, ch2: 'footb
 ANIMALS.push({ key: 'quokka', name: '방긋', art: ANIMALS[0].art, ch2: 'starcandy' }, { key: 'raccoon', name: '모카', art: ANIMALS[0].art, ch2: 'bottle' },
   { key: 'fennec', name: '사하', art: ANIMALS[0].art, ch2: 'moonbread' }, { key: 'swan', name: '비단', art: ANIMALS[0].art, ch2: 'compass' },
   { key: 'flyingsquirrel', name: '호두', art: ANIMALS[0].art, ch2: 'observatory' }, { key: 'walrus', name: '북실', art: ANIMALS[0].art, ch2: 'lighthouse' });
+// 62·63은 대화 전용 얼굴(꿀단 할머니·바다랑) 자리라 비워 둠(손님·주민으로는 안 나옴)
+ANIMALS.push({ key: 'npc_grandma', name: '꿀단 할머니', art: ANIMALS[0].art, ch2: '__npc' }, { key: 'npc_turtle', name: '바다랑', art: ANIMALS[0].art, ch2: '__npc' });
+// 11장 이웃: 64~69 리스판, 70~75 웹앱판. 쓰지 않는 판의 이웃은 꺼 둠(ch2 = '__off')
+ANIMALS.push({ key: 'kara', name: '카라', art: ANIMALS[0].art, ch2: 'fountain' }, { key: 'dennis', name: '데니스', art: ANIMALS[0].art, ch2: 'tower' },
+  { key: 'isabella', name: '이사벨라', art: ANIMALS[0].art, ch2: 'duomo' }, { key: 'giulia', name: '줄리아', art: ANIMALS[0].art, ch2: 'pizza' },
+  { key: 'dapo', name: '다포', art: ANIMALS[0].art, ch2: 'lemon' }, { key: 'rainier', name: '레이니에르', art: ANIMALS[0].art, ch2: 'mask' });
+ANIMALS.push({ key: 'canary', name: '새콤', art: ANIMALS[0].art, ch2: 'lemon' }, { key: 'chefbeaver', name: '쭉쭉', art: ANIMALS[0].art, ch2: 'pizza' },
+  { key: 'chamois', name: '아슬', art: ANIMALS[0].art, ch2: 'tower' }, { key: 'bolognese', name: '몽실', art: ANIMALS[0].art, ch2: 'duomo' },
+  { key: 'peacock', name: '알록', art: ANIMALS[0].art, ch2: 'mask' }, { key: 'wolf', name: '짤랑', art: ANIMALS[0].art, ch2: 'fountain' });
+{ const app = !!globalThis.__MC_APP; for (let i = 64; i < 76; i++) if ((i < 70) === app) ANIMALS[i].ch2 = '__off'; }
 
 const UI = {
   bolt: svg(po('M27 5 L45 5 L36 26 L50 26 L22 60 L28 37 L14 37 Z', '#ffd75a', 3.5) + p('M36 26 L50 26 L22 60 L28 37 Z', 'rgba(242,155,58,.55)') + e(31, 11, 3.2, 1.8, '#fff3b0') + po('M27 5 L45 5 L36 26 L50 26 L22 60 L28 37 L14 37 Z', 'none', 3.5)),
@@ -689,7 +699,6 @@ for (const [a, d] of Object.entries(PAINT_D || {})) {
   PAINT[a] = Object.assign({}, d, { behind: d.behind || [], fg: d.fg ? d.fg.map(f => Object.assign({}, f, { u: toUrl(f.u) })) : null, base: d.base.map(toUrl), cut: d.cut ? d.cut.map(c => Object.assign({}, c, { u: toUrl(c.u) })) : null, p: { 1: m(d.p[1]), 2: m(d.p[2]) }, K: d.W / 320 });
 }
 // 바닥 받침이 그려진 소품(5장~)은 따로 그림자를 깔지 않음
-for (const a of ['parasol', 'melon', 'shell', 'surf', 'castle', 'yacht', 'gelato', 'market', 'sail', 'museum', 'ferry', 'hpost', 'coconut', 'lei', 'mango', 'hammock', 'radio', 'raft', 'jelly', 'pearl', 'shellbun', 'moss', 'lantern', 'sub', 'footbath', 'egg', 'milk', 'towel', 'yuzu', 'bathhouse', 'starcandy', 'bottle', 'moonbread', 'compass', 'observatory', 'lighthouse']) if (PAINT[a]) PAINT[a].noSh = true;
 const CAFE_BOX = PAINT.cafe ? PAINT.cafe.box : null;
 const PAINT_DEFS = '<defs><filter id="cfDs" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#5b3a32" flood-opacity=".28"/></filter><filter id="cfBl" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="7"/></filter></defs>';
 function spotPos(area, k) {
@@ -715,7 +724,6 @@ function paintScene(area, L, vb, anim) {
     const op = P.open[sp];
     if (op && P.fill[wl]) inner += `<rect x="${op[0]}" y="${op[1]}" width="${op[2]}" height="${op[3]}" fill="${P.fill[wl]}"/>`;
     const ground = P.ground.includes(sp);
-    if (ground && !P.noSh) inner += `<ellipse cx="${(x + w / 2).toFixed(1)}" cy="${(y + hh).toFixed(1)}" rx="${(w * .42).toFixed(1)}" ry="13" fill="rgba(91,58,50,.3)" filter="url(#cfBl)"/>`;
     inner += `<image href="${P.p[lv][sp]}" x="${x}" y="${y}" width="${w}" height="${hh}" preserveAspectRatio="none"${ground ? '' : ' filter="url(#cfDs)"'}/>`;
     // 같은 장식을 반대쪽 창문에도 (창문이 두 개인 가게)
     const tw = P.twin && P.twin[sp] && P.twin[sp][lv];
@@ -735,7 +743,6 @@ function propSvg(P, sp, lv, wl, rect) {
   const op = P.open[sp];
   if (op && P.fill[wl]) inner += `<rect x="${op[0]}" y="${op[1]}" width="${op[2]}" height="${op[3]}" fill="${P.fill[wl]}"/>`;
   const ground = P.ground.includes(sp);
-  if (ground && !P.noSh) inner += `<ellipse cx="${(x + w / 2).toFixed(1)}" cy="${(y + hh).toFixed(1)}" rx="${(w * .42).toFixed(1)}" ry="13" fill="rgba(91,58,50,.3)" filter="url(#cfBl)"/>`;
   inner += `<image href="${P.p[lv][sp]}" x="${x}" y="${y}" width="${w}" height="${hh}" preserveAspectRatio="none"${ground ? '' : ' filter="url(#cfDs)"'}/>`;
   const tw = P.twin && P.twin[sp] && P.twin[sp][lv];
   if (tw && rect === rectOf(P, sp, lv, wl)) inner += `<image href="${P.p[lv][sp]}" x="${tw[0]}" y="${tw[1]}" width="${tw[2]}" height="${tw[3]}" preserveAspectRatio="none"${ground ? '' : ' filter="url(#cfDs)"'}/>`;

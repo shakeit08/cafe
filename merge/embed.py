@@ -7,6 +7,16 @@ def pre(v):
 C = lambda f: (f[:-5] + '_c.json') if os.path.exists(f[:-5] + '_c.json') and not os.environ.get('MC_RAW') else f
 L = lambda f: json.load(open(C(f)))
 O, P, T1, T2 = L('ovr.json'), L('paint.json'), L('townbg.json'), L('townbg2.json')
+# 판(리스 플러그인 / 웹앱)마다 이웃이 다른 장: 쓰지 않는 판의 이웃 그림(걷기·얼굴)은 빼고 만듦. MC_ED=risu|app
+ED = os.environ.get('MC_ED', '')
+ED_WALK = {'risu': ['kara', 'dennis', 'isabella', 'giulia', 'dapo', 'rainier'], 'app': ['canary', 'chefbeaver', 'chamois', 'bolognese', 'peacock', 'wolf']}
+ED_FACE = {'risu': range(64, 70), 'app': range(70, 76)}
+for ed in ED_WALK:
+    if ED and ed != ED:
+        for k in ED_WALK[ed]: O['walk'].pop(k, None)
+        for fk in ('animal', 'animalDot'):
+            for i in ED_FACE[ed]:
+                if i < len(O[fk]): O[fk][i] = ''
 EXT = {}
 
 # ---- MC_EXT=1 (리스 플러그인): 마을·가게 그림을 장별 묶음 파일로 빼고 토큰(@번호)으로 바꿔 둠
@@ -55,6 +65,7 @@ if os.environ.get('MC_EXT'):
     O['story'] = {}
     for f in ([] if os.environ.get('MC_NO_STORY') else sorted(os.listdir('story'))):
         if not f.endswith('.webp'): continue
+        if ED == 'risu' and re.match(r'(t_)?ev\d+a\.webp$', f): continue  # 웹앱판 전용 이야기 그림
         if URLMODE:
             raw = open(os.path.join('story', f), 'rb').read()
             if re.match(r'ev(1[4-9]|[2-9]\d)\.webp$', f):  # 6장부터: 웹앱은 무손실 원본, 리스 플러그인용은 화질 95 (크기 그대로)
