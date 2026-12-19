@@ -822,7 +822,7 @@ function lockedScene(name) {
 const esc2 = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 return { CHAINS, CHAIN_KEYS, XMAS_CHAINS, XMAS_ART, SEOL_CHAINS, SEASON_CHAINS, SEASON_GEN1, SEASON_ART, PAINT_KEYS, SKIN_FACE, ART_ITEMS, ART_GENS, ANIMALS, UI, iconItem, iconGen, genName, hasGenArt, iconBag, iconAnimal, cafeScene, areaScene, lockedScene, SPOT_BOX, CAFE_BOX, paintBox, spotPos, HOUSE, townLot, townFence, TOWN_BG, TOWN_BG2, WALK, ST_IMG, DEB_IMG, ST_DIM, MAP, ART_TOOLS, WHEEL, EXT_FILES, extFill, STORY_IMG, iconRes, iconChest };
 })();
-const VER = '2.21.97';
+const VER = '2.21.98';
 // ===================== GAME =====================
 const { CHAINS, CHAIN_KEYS, XMAS_CHAINS, XMAS_ART, SEOL_CHAINS, SEASON_CHAINS, SEASON_GEN1, SEASON_ART, PAINT_KEYS, SKIN_FACE, ANIMALS, UI, iconItem, iconGen, genName, hasGenArt, iconBag, iconAnimal, cafeScene, areaScene, lockedScene, SPOT_BOX, CAFE_BOX, paintBox, spotPos, HOUSE, townLot, townFence, TOWN_BG, TOWN_BG2, WALK, ST_IMG, DEB_IMG, ST_DIM, MAP, ART_TOOLS, WHEEL, EXT_FILES, extFill, STORY_IMG, iconRes, iconChest } = ART;
 const TAG = '[달콤 머지 카페]';
@@ -4590,7 +4590,7 @@ function renderInfo0() {
   const mxl = maxLvOf(it.c), next = it.l < mxl ? (S.disc[it.c].includes(it.l + 1) ? ch.items[it.l] : '???') : null;
   const ds = (ITEM_DESC[it.c] || [])[it.l - 1];
   box.innerHTML = `<div class="ii evo" data-act="evo" title="머지 단계 보기">${iconItem(it.c, it.l)}<span class="q">?</span></div><div class="tx"><b>${esc(ch.items[it.l - 1])}</b>
-    <div class="mc-sub"><span class="lvp">${esc(ch.name)} · </span>${ds ? esc(ds) : next ? `같은 것 2개 → ${esc(next)}` : '최고 단계예요 ✨'}</div></div>
+    <div class="mc-sub">${ds ? esc(ds) : next ? `같은 것 2개 → ${esc(next)}` : '최고 단계예요 ✨'}</div></div>
     <div class="mc-sellw"><span class="sl">판매</span><button class="mc-sellb" data-act="sell" title="판매"><i>${UI.coin}</i><b>+${sellPrice(it.l)}</b></button></div>`;
 }
 
