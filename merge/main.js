@@ -1294,7 +1294,7 @@ function validItem(it) {
   if (it.c && CHAINS[it.c] && Number.isInteger(it.l) && it.l >= 1 && it.l <= CHAINS[it.c].items.length) return { c: it.c, l: it.l };
   if (Number.isInteger(it.x) && it.x >= 1 && it.x <= 3) { const n = Number.isInteger(it.n) ? Math.max(1, Math.min(CHEST[it.x].n, it.n)) : CHEST[it.x].n; return n < CHEST[it.x].n ? { x: it.x, n } : { x: it.x }; }
   if (RES[it.r] && Number.isInteger(it.l) && it.l >= 1 && it.l <= RES_MAX) return { r: it.r, l: it.l };
-  if (it.tool === 'cut' || it.tool === 'up') { const n = Math.max(1, Math.min(99, Math.floor(+it.n || 1))); return n > 1 ? { tool: it.tool, n } : { tool: it.tool }; }
+  if (it.tool === 'cut' || it.tool === 'up') { const n = Math.max(1, Math.min(999, Math.floor(+it.n || 1))); return n > 1 ? { tool: it.tool, n } : { tool: it.tool }; }
   if (Number.isInteger(it.b) && it.b >= 1 && it.b <= 3 && Array.isArray(it.in)) {
     const inn = it.in.map(x => x && !x.b ? validItem(x) : null).filter(Boolean);
     if (inn.length) return { b: it.b, in: inn };
@@ -2017,9 +2017,14 @@ const hiOpen = () => !!(S && S.areaDone && S.areaDone.maple);
 const menuCap = () => !hiOpen() ? 7 : 10 + [6, 7, 8].filter(ch => CHS.includes(ch) && chOpen(ch)).length;
 const maxLvOf = c => CHAINS[c] ? Math.min(CHAINS[c].items.length, menuCap()) : 7;
 const tN = it => (it && it.n) || 1;
+// 가위·스프링클 한 묶음은 99개까지. 넘치면 새 묶음
+const T_MAX = 99;
+const setTN = (x, n) => { if (n > 1) x.n = n; else delete x.n; };
+// 같은 도구 두 묶음 합치기: B를 99개까지 채우고 남은 건 A에 남김. 다 들어가면 true
+const tMerge = (A, B) => { const t = tN(A) + tN(B); setTN(B, Math.min(T_MAX, t)); if (t <= T_MAX) return true; setTN(A, t - T_MAX); return false; };
 const tBadge = it => tN(it) > 1 ? `<span class="tn">${tN(it)}</span>` : '';
 const takeTool = from => { const t = S.board[from]; if (tN(t) > 1) t.n--; else S.board[from] = null; };
-const giveTool = (from, k) => { const t = S.board[from]; if (t && t.tool === k) t.n = tN(t) + 1; else S.board[from] = { tool: k }; };
+const giveTool = (from, k) => { const t = S.board[from]; if (t && t.tool === k && tN(t) < T_MAX) t.n = tN(t) + 1; else if (t && t.tool === k) placeItem({ tool: k }); else S.board[from] = { tool: k }; };
 function useToolAt(k, i, from) {
   const it = S.board[i];
   if (!it || !it.c) { sfx('error'); toast('재료 위에 끌어다 놓아 주세요.', { icon: toolIcon(k) }); renderAll(); return false; }
@@ -2057,7 +2062,7 @@ function sprinkleFx(r) {
   d.animate([{ transform: `translate(${x}px,${y}px) scale(.3) rotate(-20deg)`, opacity: 0 }, { transform: `translate(${x}px,${y}px) scale(1) rotate(0)`, opacity: 1, offset: .35 }, { transform: `translate(${x}px,${y}px) scale(1.25) rotate(12deg)`, opacity: 0 }], { duration: 750, easing: 'ease-out' }).onfinish = () => d.remove();
 }
 function dropAny(from, to) {
-  if (from < STB && to < STB) { const A = S.board[from], B = S.board[to]; if (A && A.tool && B && B.tool === A.tool) { B.n = tN(B) + tN(A); S.board[from] = null; sel = to; sfx('merge', 2); fx.push({ t: 'merge', i: to }); renderAll(); save(); return; } if (A && A.tool && B && B.c) { useToolAt(A.tool, to, from); return; } return drop(from, to); }
+  if (from < STB && to < STB) { const A = S.board[from], B = S.board[to]; if (A && A.tool && B && B.tool === A.tool) { if (tN(B) >= T_MAX || tN(A) >= T_MAX) return drop(from, to); if (tMerge(A, B)) S.board[from] = null; sel = to; sfx('merge', 2); fx.push({ t: 'merge', i: to }); renderAll(); save(); return; } if (A && A.tool && B && B.c) { useToolAt(A.tool, to, from); return; } return drop(from, to); }
   if (from >= TLB) {
     const k = TK[from - TLB];
     if (to < STB && S.board[to] && S.board[to].c) { sel = to; useToolAt(k, to); }
@@ -2074,7 +2079,7 @@ function dropAny(from, to) {
     return;
   }
   if (!B) { setIt(to, A); setIt(from, null); sfx('drop'); if (!toSt) fx.push({ t: 'land', i: to }); }
-  else if (A.tool && B.tool === A.tool) { B.n = tN(B) + tN(A); setIt(from, null); sfx('merge', 2); if (!toSt) fx.push({ t: 'merge', i: to }); }
+  else if (A.tool && B.tool === A.tool && tN(A) < T_MAX && tN(B) < T_MAX) { if (tMerge(A, B)) setIt(from, null); else setIt(from, A); setIt(to, B); sfx('merge', 2); if (!toSt) fx.push({ t: 'merge', i: to }); }
   else if (chestMerge(A, B)) { setIt(to, chestMerge(A, B)); setIt(from, null); sfx('merge', A.x + 2); if (!toSt) fx.push({ t: 'merge', i: to }); }
   else if (resMerge(A, B)) { setIt(to, resMerge(A, B)); setIt(from, null); S.stats.merges++; sfx('merge', A.l + 1); if (!toSt) fx.push({ t: 'merge', i: to }); }
   else if (A.c && B.c && A.c === B.c && A.l === B.l && A.l < maxLvOf(A.c)) {
@@ -2110,8 +2115,8 @@ function toBox(i) {
     renderBoard();
     return;
   }
-  const hs = it.tool ? S.store.findIndex((x, n) => n < S.storeN && x && x.tool === it.tool) : -1;
-  if (hs >= 0) { S.store[hs].n = tN(S.store[hs]) + tN(it); S.board[i] = null; if (sel === i) sel = -1; sfx('drop'); jelly($('.mc-boxb'), .4, 360); toast(`<b>${esc(TOOLS[it.tool].name)}</b>을(를) 보관함에 넣었어요.`, { icon: toolIcon(it.tool) }); placePending(); renderAll(); save(); return; }
+  const hs = it.tool ? S.store.findIndex((x, n) => n < S.storeN && x && x.tool === it.tool && tN(x) < T_MAX) : -1;
+  if (hs >= 0) { if (!tMerge(it, S.store[hs])) { const e = S.store.findIndex((x, n) => n < S.storeN && !x); if (e >= 0) S.store[e] = it; else if (S.store.length < S.storeN) S.store.push(it); else { sfx('drop'); toast('보관함 묶음이 99개로 가득 차서 남은 건 판에 두었어요.'); renderAll(); save(); return; } } S.board[i] = null; if (sel === i) sel = -1; sfx('drop'); jelly($('.mc-boxb'), .4, 360); toast(`<b>${esc(TOOLS[it.tool].name)}</b>을(를) 보관함에 넣었어요.`, { icon: toolIcon(it.tool) }); placePending(); renderAll(); save(); return; }
   const k = S.store.findIndex((x, n) => n < S.storeN && !x);
   const slot = k >= 0 ? k : (S.store.length < S.storeN ? S.store.length : -1);
   if (slot < 0) { sfx('error'); toast('보관함이 꽉 찼어요! 보관함에서 칸을 늘릴 수 있어요.'); renderBoard(); return; }
@@ -3924,6 +3929,9 @@ function toast(html, opt = {}) {
   setTimeout(() => { t.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: 250 }).onfinish = () => t.remove(); }, opt.ms || 2600);
 }
 const NOTES = [
+  ['2.21.99', [
+    '가위·스프링클이 99개를 넘으면 다시 열 때 99개로 줄어들던 문제를 고쳤어요. 이제 한 묶음에 99개까지 모이고, 넘치는 건 새 묶음으로 쌓여요.',
+  ]],
   ['2.21.97', [
     '6장부터 11장까지 이웃들도 아침·저녁으로 편지를 보내 줘요.',
     '11장 가게 이름이 짧아졌어요: 아말피 레몬 가게, 나폴리 피자집, 피사탑 에스프레소 바, 피렌체 과자점, 베네치아 가면 공방, 트레비 분수 광장.',
@@ -4204,7 +4212,7 @@ function drawGive(k, v) {
   if (k === 's') { S.stars += v; return { icon: UI.star, txt: `별 +${v}` }; }
   if (k === 'box') { const ok = placeItem({ x: v }); renderBoard(); return { icon: iconChest(v), txt: CHEST[v].name, sub: ok ? '판에 놓았어요' : '판에 자리가 나면 와요' }; }
   if (k === 'bag') { const ok = placeItem(makeBag(v)); renderBoard(); return { icon: iconBag(v), txt: BAG_NAMES[v], sub: ok ? '판에 놓았어요' : '판에 자리가 나면 와요' }; }
-  const h = S.store.find((x, n) => n < S.storeN && x && x.tool === k), e = S.store.findIndex((x, n) => n < S.storeN && !x);
+  const h = S.store.find((x, n) => n < S.storeN && x && x.tool === k && tN(x) < T_MAX), e = S.store.findIndex((x, n) => n < S.storeN && !x);
   let sub = '보관함에 넣었어요';
   if (h) h.n = tN(h) + 1; else if (e >= 0) S.store[e] = { tool: k }; else sub = placeItem({ tool: k }) ? '판에 놓았어요' : '판에 자리가 나면 와요';
   renderInfo(); renderBoard();
@@ -4284,7 +4292,7 @@ function openShop(fromEmpty) {
     const k = b.dataset.tbuy, T = TOOLS[k];
     if (S.coins < T.price || S.tbuy[k] >= 1) return;
     S.coins -= T.price; S.tbuy[k] = 1; sfx('coin');
-    { const h = S.store.find((x, n) => n < S.storeN && x && x.tool === k), e = S.store.findIndex((x, n) => n < S.storeN && !x); if (h) h.n = tN(h) + 1; else if (e >= 0) S.store[e] = { tool: k }; else placeItem({ tool: k }); }
+    { const h = S.store.find((x, n) => n < S.storeN && x && x.tool === k && tN(x) < T_MAX), e = S.store.findIndex((x, n) => n < S.storeN && !x); if (h) h.n = tN(h) + 1; else if (e >= 0) S.store[e] = { tool: k }; else placeItem({ tool: k }); }
     m.remove(); renderTop(); renderInfo(); save();
     toast(`<b>${esc(T.name)}</b>을 샀어요! ${S.store.some(x => x && x.tool === k) ? '보관함에 넣어 뒀어요.' : '판에 놓았어요.'}`, { icon: toolIcon(k) });
   }));
