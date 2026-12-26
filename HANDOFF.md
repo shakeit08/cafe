@@ -1,4 +1,4 @@
-# 달콤 머지 카페 — 작업 인수인계 (v2.21.100 배포, 2026-12-23 / 설맞이 시즌은 코드만 들어가 있고 꺼져 있음)
+# 달콤 머지 카페 — 작업 인수인계 (v2.22.0 배포, 2026-12-26 / 설맞이 시즌은 2027-01-25에 저절로 열림)
 
 새 채팅에서는 **GitHub `shakeit08/cafe` 저장소의 `assets-src` 브랜치**를 받으면 바로 이어서 작업할 수 있습니다(웹앱 사이트는 main만 쓰므로 이 브랜치는 사이트에 영향 없음).
 
@@ -31,6 +31,7 @@ git clone --branch assets-src --single-branch https://github.com/shakeit08/cafe 
 - 요청한 것만 바꾸기. 요청 안 한 구조·크기·문구는 건드리지 않기. 시키지 않은 기능 넣지 않기(예: 생산기에서 주스·금화가 나오게 하지 않기).
 - 요청하지 않은 안내·고지 문구를 결과물에 넣지 않기.
 - 사용자가 직접 해야 하는 작업은 단계를 빠뜨리지 말고 처음부터 안내하기.
+- 버전 올리는 기준(2026-12-23 정함): 새 마을·새 장·새 시즌 이벤트처럼 큰 내용은 가운데 숫자를 올리고 끝자리는 0부터(예: 설맞이 = 2.22.0). 버그 수정·문구·배치 같은 작은 수정은 끝자리만.
 - 빌드할 때마다 `build.sh`의 `VER=`를 올리기. 단, 사용자가 "버전 업 하지 마"라고 하면 올리지 않음(그 경우 리스는 업데이트 버튼이 안 뜸 → 다음 업데이트 때 같이 전달됨).
 - 인게임 업데이트 내역(NOTES)은 "로그 올려"라고 할 때만 추가. 리스 전용 내용은 `...(APP ? [] : [...])`로 웹앱에서 숨김. 큰 업데이트만 쓰기.
 - **iOS 확대(줌) 관련 수정(2.21.42/43)은 앞으로 어떤 업데이트 로그에도 언급 금지.**
@@ -57,8 +58,8 @@ git clone --branch assets-src --single-branch https://github.com/shakeit08/cafe 
 
 | 대상 | 버전 | 위치 |
 |---|---|---|
-| 리스 플러그인 | 2.21.100 | `shakeit08/risu-plugins` → `sweet_merge_cafe.js`(약 2.5MB) + `sweet_merge_cafe_img/f/*.webp|png`(그림 한 장씩, 플러그인이 쓰는 것 약 2,460장) + `sweet_merge_cafe_bgm/*.mp3`(7곡) + `sweet_merge_cafe_mail.json`(개발자 편지) |
-| 웹앱(PWA) | 2.21.100 | `shakeit08/cafe` main 루트(클라우드플레어 Workers: worker.js, wrangler.jsonc) → `game.js`, `face.js`, `index.html`, `sw.js`, `img/*.bin` 묶음(424개), `img/christmas/`(지우면 안 됨), `story/`, `bgm/` |
+| 리스 플러그인 | 2.22.0 | `shakeit08/risu-plugins` → `sweet_merge_cafe.js`(약 2.5MB) + `sweet_merge_cafe_img/f/*.webp|png`(그림 한 장씩, 플러그인이 쓰는 것 약 2,460장) + `sweet_merge_cafe_bgm/*.mp3`(7곡) + `sweet_merge_cafe_mail.json`(개발자 편지) |
+| 웹앱(PWA) | 2.22.0 | `shakeit08/cafe` main 루트(클라우드플레어 Workers: worker.js, wrangler.jsonc) → `game.js`, `face.js`, `index.html`, `sw.js`, `img/*.bin` 묶음(431개), `img/christmas/`·`img/seol/`(지우면 안 됨), `story/`, `bgm/` |
 | 디버그(다 깬 저장, 11장까지) | 2.21.94 무렵 | 아티팩트 slug `63799f4c-ab43-4ea3-a780-a83a1e334d3a` (https://claude.ai/artifact/DHT4HobawKcczwbRJdrPRj) |
 
 - 웹앱 배포: webapp의 `game.js face.js index.html sw.js manifest.webmanifest` 복사 + `img/*.bin`은 새 빌드에 없는 옛 묶음을 지우고(`.bin`만! `img/christmas/` 폴더는 건드리지 않기) 새 것 추가 + `story/`, `bgm/`은 `--update=none`으로 추가.
@@ -148,12 +149,21 @@ sh build_debug.sh           # 디버그 → /home/claude/webapp_debug (미리보
 - **시즌 표 SEASONS(main.js):** 시즌 하나 = 한 줄(id, 이름, 판 이름, 꾸미기 구역, 바닥 키, 재화 cur/curName, 기간 on(d)·key(d), 재료 계열 chains, 생산기 자리 gens, 이야기 stories, 시작·정돈·끝 이야기 st, 패스 이름, 옷 skinF(기본 10단계)·skinG(황금 20단계), 버튼 그림 btn, 마을 대사 talk). 크리스마스도 이 표로 옮김(동작 그대로인 것 12월 날짜로 확인). 설날은 해마다 날짜가 달라서 seol.days에 해마다 적어야 열림(지금 2027만).
 - **판 바뀜:** checkEvent가 S.ev.sid와 지금 시즌을 비교해, 시즌이 끝나거나 다른 시즌으로 넘어가면 판·재화를 정산(settleSeason 우편)하고 새 판을 염. 1월 8일 크리스마스 정산 확인함.
 - **재료(art.js SEOL_CHAINS):** seolTteok 떡국 7단계(생산기 떡방아), seolHangwa 한과 6단계(조청 가마솥), seolSikhye 식혜 5단계(맷돌). 시즌 생산기는 전부 Lv.1 하나(SEASON_GEN1). 그림은 빌드에 넣지 않고 저장소에 직접: 웹앱 img/seol/, 리스 sweet_merge_cafe_img/seol/ (<계열>-1~N.webp, <계열>-gen.webp). 이야기 그림 seol_tteok/seol_hangwa/seol_sikhye.webp는 웹앱 story/, 리스 seol 폴더.
+- **설맞이 생산기 3단계(2026-12-24 추가, 아직 배포 안 함):** art.js SEASON_GEN_LV(설맞이 3, 크리스마스 1), 그림 <계열>-gen.webp·-gen2.webp·-gen3.webp. 합칠 생산기는 보상 'sgen'(giveSgen: 가장 덜 키운 계열의 Lv.1을 시즌 판에, 자리가 없으면 S.ev.gq에 대기, 세 계열 다 채울 만큼 있으면 선물 상자 2단계)으로: 윷판 10번·가운데 칸, 바퀴마다, 세배 큰 봉투, 패스(seol.passGen 기본 5·14단계, 황금 9·16단계 — 크리스마스 패스는 그대로). 생산기 Lv.2·3 그림 프롬프트는 seol_prompts.md 1-4, 레퍼런스 ref_설맞이생산기_Lv1.
+- **받은 그림(2026-12-24):** 떡국 시트·한과 시트(유과를 매끈하게 고친 나노바나나본, 오른쪽 아래 제미나이 표시 지울 것) 확정. 식혜 시트는 3번 잣만 고치는 중.
+- **솜이 크기(2026-12-24):** 귀 때문에 머리가 작아 보여서 걷기(WALK_SC.rabbit)와 얼굴(art.js SOMI_FACE)을 7% 키움. 기본·산타·한복 모두.
+- **설맞이 전체 시험 통과(2026-12-24):** seol.days 켬(2027-01-25~02-21), build.sh VER=2.22.0. 시험은 /home/claude/tt/e2e_run.py(시작~정산), e2e_run2.py(이야기·정원), merge/tests/sandbox_seol_test.py(리스 환경). 마당 이야기(seol_clean)는 base1 시즌이라 1→2단계에서 나옴. 리스에 올릴 시즌 그림은 seol/risu_img/에 모아 둠(31장). 시즌은 게임을 새로 열 때 시작·정산됨(크리스마스와 같음).
+- **설맞이 그림 모두 들어옴(2026-12-24):** 윷가락·멍석은 tools/seol/yut_add.py(ovr tool yut_f/b/x/mat), 이야기 4장은 seol/story/. 떡국 그림의 잘못 뜬 김은 tteok_steam.py로 지움. 남은 일은 2.22.0 배포와 시즌 그림 올리기(웹앱 img/seol/·story/, 리스 sweet_merge_cafe_img/seol/ — 이야기는 .q95를 이름만 바꿔서).
+- **설맞이 이야기 그림(2026-12-24):** 배포용은 seol/story/(seol_hangwa.webp 무손실 = 웹앱 story/, .q95.webp = 리스 sweet_merge_cafe_img/seol/). 한옥 정원 완성 장면은 seol_garden.webp(STORY_CG.garden). 제미나이 표시 지우기는 tools/seol/story_unmark.py.
+- **설맞이 한복 옷(2026-12-24):** 걷기는 tools/seol/walk_add.py(솜이 walk_rabbit_hanbok2_fix.png = rabbit_eye5.py로 5번 눈선 굵게, 보리 walk_bear_hanbok.png), 얼굴은 face_add.py(animal/animalDot 78 보리·79 솜이). 뒤쪽 발의 갈색은 그림자라 그대로 둠. 주민 말풍선 그림은 시즌 표 SEASONS의 bub.
+- **설맞이 아이콘(2026-12-24):** 6개를 tools/seol/icons_add.py로 잘라 ovr.json tool에 넣음(ev_seol, bok, sebae1, sebae2, yut(X 표시 수정본), yut_mal). 패스 버튼 그림은 아이콘이 아니라 한복 보리 얼굴(3-3)이라 얼굴을 넣어야 채워짐.
+- **한옥 정원 그림·배치 확정(2026-12-24):** 해돋이 하늘 + 흙 마당 + 담 뒤 소나무 + 앞 화단. 가운데는 대문 대신 **한옥**(키는 그대로 hgate). 배경은 seol/cut/garden_base1.png(꾸미기 전)·garden_base2.png(꾸민 뒤), 2304×1728. 꾸미기 전 배경이 곧 1단계라 설맞이가 시작될 때 hbase가 1단계에서 시작(SEASONS seol.base1), 마당은 한 번(복주머니 10)만 꾸밈. 앞 화단은 garden_front1/2.png로 잘라 PAINT.garden.fg에 넣어, 장독대가 화단 뒤로 들어감(behind = hgate·hplum·hkite·hjang). 다시 만드는 순서(merge 폴더): tools/seol/garden_bg_line.py → garden_floor.py → garden_pine.py → garden_front.py → garden_add.py → paintio.py split. 받은 그림은 seol/got/(garden_house, garden_props1의 매화·연 걸이(좌우 반전), garden_props2b의 장독대·노점·멍석). 새로 뽑은 둥근 매화나무·그네형 연 걸이는 안 씀. 마을 지도에서는 PAINT.garden.townRect로 연 걸이·노점·멍석 자리만 따로 둠(연 걸이가 둥근 마당 안에 들어오게).
 - **재화:** 복주머니 S.bok (아이콘 ART_TOOLS.bok, 없으면 코드 그림).
 - **꾸미기 자리:** AREAS에 garden(새해 한옥 정원, event, season 'seol', 바닥 hbase + hgate·hplum·hjang·hkite·htteok·hyut). PAINT.garden이 없으면 숨김(areaArt). 지도에는 시즌 자리가 광장 하나뿐이고, **자리마다 어느 시즌 물건을 보일지 고름**: SLOT_OF(0 바닥 + 1~6), S.pick[자리]=구역 k, pickShown/lotPick, art.js townLot(area, L, pick)이 섞어서 그림(바닥 색 LOT_GROUND). 꾸미기 화면 탭 이름 「2026 크리스마스」·「2027 새해 한옥」(AREAS tab), 줄마다 「광장에 놓기」, 위에 「모두 이 테마로」. 새로 꾸민 물건은 바로 광장에 놓임.
 - **패스:** PASS_FREE/GOLDR의 ['skin','F'/'G']가 지금 시즌 옷으로 바뀜(passRw). 옷 SKINS bear_hanbok(얼굴 78)·rabbit_hanbok(얼굴 79), 걷기 키도 같은 이름 — 그림 넣을 때 얼굴 번호 78·79에 맞출 것.
 - **윷놀이(openYut):** 설맞이 판 위 버튼(.mc-yutb). 설맞이 판 주문 1개마다 윷 1번 + 하루 1번 무료. 윷판 29칸은 코드로 그림(YUT_XY, 지름길 yutRoute), 뒷도(표시된 윷 하나만 엎어짐)·윷/모 한 번 더·칸 보상(yutPrize)·바퀴 보상(YUT_LAP, YUT_LAPS 1·3·5). 저장 S.yut. 그림: ART_TOOLS.yut(버튼)·yut_f/yut_b/yut_x(윷가락)·yut_mat(멍석)·yut_mal(말), 없으면 코드 그림.
 - **세배 출석(sebaeCheck):** 설맞이 기간에 그날 첫 접속 때 이웃(mailWriter와 같은 고르기) 세배 + 세뱃봉투, 접속한 날 수로 7일째마다 큰 봉투. 저장 S.sebae. 그림 ART_TOOLS.sebae1/sebae2.
-- **이야기:** SEOL_STORIES(이웃 무작위로 뽑음: 떡국 빵빵·치즈·꾸벅 / 한과 둥실·쌩쌩·단풍 / 식혜 콩떡·폴짝·반짝), STORY seol_intro·seol_clean·garden·seol_end. 앨범 시즌 칸은 시즌마다 따로.
+- **이야기:** SEOL_STORIES(이웃 무작위로 뽑음: 떡국 빵빵·치즈·꾸벅 / 한과 둥실·쌩쌩·단풍 / 식혜 콩떡·폴짝·반짝), STORY seol_intro·seol_clean·garden·seol_end. 앨범은 「시즌 이벤트」 한 칸에 시즌 표지(크리스마스·설맞이)를 모으고, 누르면 그 시즌 그림이 나옴(2026-12-24).
 - **그림 프롬프트:** 브랜치 seol/seol_prompts.md(레퍼런스는 seol/refs/) → 체크리스트 아티팩트 slug `a995831f-04f9-4b7e-b361-e76b9215dcdf`. 레퍼런스 설맞이_레퍼런스.zip(12장)을 사용자에게 줌. 널뛰기판은 빼고 윷놀이 멍석(바꾸려면 2-2b). 크리스마스 광장 소품·바탕 그림은 눈이 있어서 레퍼런스로 안 씀(ref_광장바탕은 눈 없는 0·1단계만).
 - **그림 받은 뒤 할 일:** 재료 시트 3장 자르기 → seol 폴더 / 한옥 마당 바탕(2-0, 2×2 → 4:3, 광장 바탕과 같은 구도) + 소품 시트 2장 → PAINT.garden(광장 rect 자리에 맞춤, 소품 2단계) / 한복 걷기 2장·얼굴 → ovr walk·animal 78·79 / 아이콘 6개·윷가락·멍석 → ovr tool / 이야기 그림 3장. 그 뒤 디버그 미리보기.
 - **시험 방법:** /home/claude/tt/run.py <날짜> <저장|max> <이름> <단계 파일> (Date를 바꿔치기, 'shot'·'print'·'dump'·'shotif'). 12월 저장을 dump해서 2027-01-26으로 열면 시즌이 넘어가는 것까지 볼 수 있음.
@@ -211,12 +221,14 @@ sh build_debug.sh           # 디버그 → /home/claude/webapp_debug (미리보
 ## 4. 남은 일 / 아이디어
 
 - **지금 할 일:** 설맞이 그림 받기 → 넣기 → seol.days 켜기 → 미리보기 → "업데이트해" 때 배포(1월 25일 전에). 배포 때 VER 올리기, 업데이트 소식은 "로그 올려" 할 때만.
+- 2.22.0(로그 올림, 2026-12-26): 설맞이 시즌 전체(1/25~2/21), 앨범 시즌 이벤트 칸, 웹앱 마을 그림 빨리 불러오기, 솜이 7% 크게. 설맞이 배포 남은 일은 모두 끝남.
 - 2.21.100(로그 올림): 설명칸(ITEM_DESC·GEN_DESC·RES_DESC·CHEST_DESC·BAG_DESC) 문장 끝 「~예요」·마침표 빼고 명사로 끝냄. 새 설명도 이 말투로. 버전 세 번째 자리는 100처럼 세 자리도 됨(리스 compareVersions는 숫자 비교).
 - 2.21.99(로그 올림): 가위·스프링클 한 묶음 최대 99개(T_MAX, tMerge), 넘치면 새 묶음. 예전엔 불러올 때 99로 잘려서 줄어듦 → 불러올 때 한도는 999.
 - 2.21.98(로그 없음): 생산품 설명칸 앞의 계열 이름(「베이커리 · 」) 뺌.
 - 2.21.97 업데이트 소식에 들어간 것: 6~11장 이웃 편지, 11장 가게 이름, 10장 가게 화면 건물 위치, 보관함 창 스크롤·칸 늘리기 확인 창, 크리스마스·패스 버튼이 주문표와 같이 넘어감.
 
 - **11장 「햇살 이탈리아」는 끝남(2.21.96 배포).** 기획 ch11/ch11_plan.md, 프롬프트 ch11/gen_ch11.py → ch11_prompts.md → 체크리스트 아티팩트 slug `85e5ea63-5951-4958-a154-f521a4b9b2f3`. 원본 그림은 ch11/got/(`11_11장그림.zip`).
+- **나라 순서 확정(2026-12-26):** 12장 영국 → 13장 러시아. 영국 구성 초안은 ch12/ch12_plan.md(가게 6곳·웹앱판 이웃·보너스 확정).
 - **다음 나라(12장)를 만들 때:** 11장과 같은 틀(가게 6·거리 소품 24·이웃 판별 6명씩·이야기 그림 판별 3장·테마곡). VILLAGES[2].chs에 12를 추가. 12장 마을에 데니스·카라가 "우연히" 돌아다니는 이스터에그 넣기(사용자 요청). 도구는 merge/tools/ch11을 복사해서 값만 바꾸면 됨.
 - **그 뒤로 미룬 것:** 설맞이 시즌(한복+한옥 정원) 상의, 리스 플러그인 이어하기.
 - 룰렛 버튼·상점 아이콘은 새로 뽑지 않기로 함. 거리 소품 비용 [8, 11, 15]는 올리지 않는 쪽(설문에서 한 장 분량 적당 87%).
@@ -263,3 +275,9 @@ sh build_debug.sh           # 디버그 → /home/claude/webapp_debug (미리보
 - 프롬프트는 md 파일로만 주지 말고 체크리스트 웹 페이지로 준다. 사용자가 직접 체크하면 끝난 프롬프트가 접히고 숨겨진다. 프롬프트마다 복사 버튼이 있다.
 - 만들기: `python3 tools/prompt_page.py chN/chN_prompts.md chN /home/claude/pp10/index.html [끝난 것 목록 파일]` → 아티팩트로 올린다(publish_files).
 - 체크 상태는 사용자 브라우저에 저장된다. 프롬프트를 고치면 같은 아티팩트에 다시 올린다(블록 제목을 바꾸지 않으면 체크가 유지된다).
+
+- **웹앱 마을 그림 로딩 개선(2026-12-26, 2.22.0에 포함, 배포됨).** 제보: 마을 그림이 길게는 3~4분. 원인은 1~11장 묶음 전부(약 230MB)를 하나씩 다 받아야 마을이 열리던 것.
+  - 웹앱만: 지금 볼 장(+공용 town, 1장, 새해 정원) 먼저 4개씩 받고 열기, 나머지는 뒤에서 받기(loadExtApp·extNeed·extGate·extWaitCh). 안 받은 장으로 가면 그 장만 기다림. 리스 플러그인은 그대로.
+  - 묶음 번호 고정: `merge/packlock.json`(배포된 묶음 기록)으로 안 바뀐 묶음은 같은 파일을 그대로 씀. 설맞이 때 새로 받을 양 102MB → 6.8MB. **웹앱을 배포할 때마다 `cd merge && python3 packlock.py /home/claude/webapp/img`를 돌리고 packlock.json도 assets-src에 커밋할 것.**
+  - 서비스워커는 .bin을 저장하지 않음(IndexedDB에만 저장).
+  - 잰 값(20Mbps): 마을 처음 열기 125초 → 약 20초, 다시 열기(느린 폰 흉내) 15초 → 약 4초, 다른 장으로 갈 때 최대 14초(미리 받았으면 1초 안).

@@ -118,6 +118,8 @@ const XMAS_CHAINS = ['xmas', 'xmasCocoa', 'xmasCandy'];
 const SEOL_CHAINS = ['seolTteok', 'seolHangwa', 'seolSikhye'];
 const SEASON_CHAINS = [...XMAS_CHAINS, ...SEOL_CHAINS];
 const SEASON_GEN1 = ['xmasCocoa', 'xmasCandy', ...SEOL_CHAINS];
+// 시즌 판 전용 생산기의 최고 단계 (설맞이는 3단계: 그림 <계열>-gen.webp, -gen2.webp, -gen3.webp)
+const SEASON_GEN_LV = c => SEOL_CHAINS.includes(c) ? 3 : 1;
 const SEASON_DIR = c => SEOL_CHAINS.includes(c) ? 'seol' : 'christmas';
 const CHAIN_KEYS = Object.keys(CHAINS);
 
@@ -407,7 +409,7 @@ const GEN_LV_NAMES = {
   pie: ['사과나무', '사과 바구니', '사과 수레', '밀대와 반죽', '파이 틀', '오븐', '벽돌 화덕', '파이 가게'],
   icecream: ['와플콘', '아이스크림 통', '아이스크림 메이커', '소프트콘 기계', '아이스바 냉동고', '아이스크림 수레', '젤라토 쇼케이스', '아이스크림 가게'],
 };
-const iconGen = (c, gl = 1) => SEASON_GEN1.includes(c) ? imgTag(`${SEASON_ART(SEASON_DIR(c))}${c}-gen.webp`) : (OVR.genLv && OVR.genLv[c]) ? imgTag(OVR.genLv[c][Math.min(gl, OVR.genLv[c].length) - 1]) : (OVR.genOne && OVR.genOne[c]) ? imgTag(OVR.genOne[c]) : svg(ART_GENS[c]);
+const iconGen = (c, gl = 1) => SEASON_GEN1.includes(c) ? imgTag(`${SEASON_ART(SEASON_DIR(c))}${c}-gen${Math.min(gl, SEASON_GEN_LV(c)) > 1 ? Math.min(gl, SEASON_GEN_LV(c)) : ''}.webp`) : (OVR.genLv && OVR.genLv[c]) ? imgTag(OVR.genLv[c][Math.min(gl, OVR.genLv[c].length) - 1]) : (OVR.genOne && OVR.genOne[c]) ? imgTag(OVR.genOne[c]) : svg(ART_GENS[c]);
 const hasGenArt = c => !!(OVR.genLv && OVR.genLv[c]);
 const genName = (c, gl = 1) => (GEN_LV_NAMES[c] && OVR.genLv && OVR.genLv[c]) ? GEN_LV_NAMES[c][gl - 1] : CHAINS[c].gen;
 const WALK = OVR.walk || {};
@@ -420,7 +422,9 @@ const STORY_IMG = OVR.story || null;
 const iconBag = (s) => OVR.bag ? imgTag(OVR.bag[s - 1]) : '🎁';
 // 입고 있는 옷(스킨)이 있으면 그 얼굴로 바꿔 보여 줌: SKIN_FACE[이웃 번호] = 옷 얼굴 번호
 const SKIN_FACE = {};
-const iconAnimal = (i, happy = true) => (i = SKIN_FACE[i] ?? i, OVR.animal) ? imgTag((!happy && OVR.animalDot && OVR.animalDot[i]) ? OVR.animalDot[i] : OVR.animal[i]) : svg(ANIMALS[i].art);
+// 솜이는 귀가 길어 같은 칸에 넣으면 머리가 작아 보임 → 얼굴을 7% 키움(기본·산타·한복). 마을에서 걷는 크기는 main.js WALK_SC
+const SOMI_FACE = new Set([1, 77, 79]);
+const iconAnimal = (i, happy = true) => (i = SKIN_FACE[i] ?? i, OVR.animal) ? imgTag((!happy && OVR.animalDot && OVR.animalDot[i]) ? OVR.animalDot[i] : OVR.animal[i]).replace('<img ', SOMI_FACE.has(i) ? '<img style="scale:1.07;transform-origin:50% 100%" ' : '<img ') : svg(ANIMALS[i].art);
 
 // ===================== CAFE SCENE =====================
 const SW = 2.5;
@@ -781,7 +785,7 @@ function townLot(area, L, pick) {
     if (!bl) return null;
     const g = (LOT_GROUND[ba] || LOT_GROUND.plaza)[bl];
     h += `<ellipse cx="750" cy="${P.gy - 70}" rx="620" ry="200" fill="${g[0]}" stroke="#5b3a32" stroke-width="7"/><ellipse cx="750" cy="${P.gy - 84}" rx="540" ry="150" fill="${g[1]}"/>`;
-    for (const [ak, sp] of pick ? pick.items : P.order.map(sp => ['plaza', sp])) { const Q = PAINT[ak], lv = L[sp] || 0; if (lv && Q) h += propSvg(Q, sp, lv, Q === P ? wl : L[Q.baseKey] || 0, Q.rect[sp][lv]); }
+    for (const [ak, sp] of pick ? pick.items : P.order.map(sp => ['plaza', sp])) { const Q = PAINT[ak], lv = L[sp] || 0; if (lv && Q) h += propSvg(Q, sp, lv, Q === P ? wl : L[Q.baseKey] || 0, ((Q.townRect || {})[sp] || Q.rect[sp])[lv]); }
   } else if (area === 'park') {
     h += `<ellipse cx="720" cy="${1000}" rx="700" ry="110" fill="#a8d77a" stroke="#5b3a32" stroke-width="7"/><ellipse cx="720" cy="${990}" rx="640" ry="80" fill="#bfe28e"/>`;
     if (wl) h += [[300, 985], [560, 1010], [900, 1012], [1140, 985]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="16" fill="#ffb3c1" stroke="#5b3a32" stroke-width="5"/><circle cx="${x}" cy="${y}" r="6" fill="#ffd75a"/>`).join('');

@@ -5,10 +5,10 @@
 윷판은 그림으로 받지 않고 게임 안에서 그립니다(칸 29개 위치를 정확히 맞춰야 해서). 그래서 멍석 바닥 한 장만 받습니다.
 
 
-## 1. 재료·생산기 시트 (시트 3장)
+## 1. 재료·생산기 시트 (시트 4장)
 
 
-### 1-1. 떡국 계열 (레퍼런스: ref_시즌재료_모음)
+### 1-1. 떡국 계열 (레퍼런스: ref_season_items)
 ```
 The attached images can be in any order. Use the sheet of Christmas cocoa and candy cane items only as the style reference: copy its thick dark brown outlines, soft pastel colors, rounded shapes and size per object, but none of its objects or colors.
 Cute cozy kawaii mobile game art in the exact style of the reference image: thick dark brown outlines (#5b3a32), soft pastel colors, flat cel shading with one soft shade per color and small soft highlights, clean simple rounded shapes, no texture, no grain.
@@ -24,7 +24,7 @@ A sheet of eight separate game item icons for a Korean Lunar New Year rice cake 
 No faces on any object. No hearts, no bows, no ribbons, no snow. Transparent background (PNG with a real alpha channel), no background color, no white box behind the objects, no shadows. No text, no letters, no numbers, no logos, no watermark, no frame or grid lines.
 ```
 
-### 1-2. 한과 계열 (레퍼런스: ref_시즌재료_모음)
+### 1-2. 한과 계열 (레퍼런스: ref_season_items)
 ```
 The attached images can be in any order. Use the sheet of Christmas cocoa and candy cane items only as the style reference: copy its thick dark brown outlines, soft pastel colors, rounded shapes and size per object, but none of its objects or colors.
 Cute cozy kawaii mobile game art in the exact style of the reference image: thick dark brown outlines (#5b3a32), soft pastel colors, flat cel shading with one soft shade per color and small soft highlights, clean simple rounded shapes, no texture, no grain.
@@ -39,7 +39,7 @@ A sheet of seven separate game item icons for traditional Korean Lunar New Year 
 No faces on any object. No hearts, no bows, no ribbons, no snow. Transparent background (PNG with a real alpha channel), no background color, no white box behind the objects, no shadows. No text, no letters, no numbers, no logos, no watermark, no frame or grid lines.
 ```
 
-### 1-3. 식혜 계열 (레퍼런스: ref_시즌재료_모음)
+### 1-3. 식혜 계열 (레퍼런스: ref_season_items)
 ```
 The attached images can be in any order. Use the sheet of Christmas cocoa and candy cane items only as the style reference: copy its thick dark brown outlines, soft pastel colors, rounded shapes and size per object, but none of its objects or colors.
 Cute cozy kawaii mobile game art in the exact style of the reference image: thick dark brown outlines (#5b3a32), soft pastel colors, flat cel shading with one soft shade per color and small soft highlights, clean simple rounded shapes, no texture, no grain.
@@ -54,62 +54,95 @@ No faces on any object. No hearts, no bows, no ribbons, no snow. Transparent bac
 ```
 
 
-## 2. 한옥 정원 (시트 3장)
-
-
-### 2-0. 한옥 마당 바탕 (레퍼런스: ref_광장바탕)
+### 1-4. 생산기 Lv.2·Lv.3 (레퍼런스: ref_generators_lv1)
 ```
-The attached images can be in any order. The reference shows two background panels of this game's town square, from the same camera: an empty ruined lot and the finished paved square. Copy their exact camera, horizon height, layout and sizes: the sky and soft far hills in the top part, a wide flat oval courtyard floor in the middle, and a straight strip of pale paving stones running across the very bottom.
+The attached images can be in any order. The reference shows three game "producer" objects side by side: a red wooden rice cake mill with a hopper of rice and a crank wheel, a black iron cauldron of bubbling amber syrup on a small clay stove, and a grey stone hand mill with a wooden handle and a wooden tray of powder. These are level 1. Draw level 2 and level 3 of each one in exactly the same art style, colors, outline weight and viewing angle, so that all three levels clearly look like the same object growing bigger and richer.
 Cute cozy kawaii mobile game art in the exact style of the reference image: thick dark brown outlines (#5b3a32), soft pastel colors, flat cel shading with one soft shade per color and small soft highlights, clean simple rounded shapes, no texture, no grain.
-A 2x2 grid sheet of four equal panels, each panel about 4 to 3, all showing the exact same place from the exact same front view: the same spot as the reference town square, now turned into the front yard of a Korean hanok house for the Lunar New Year. Only the yard changes between panels.
-Panel 1 (top left): a neat, empty hanok yard: a wide flat oval of smooth packed light-tan earth in the middle, edged with a ring of small round grey stones; behind it a low stone-and-clay wall with a small curved grey tiled top running across, with two small rounded pine shrubs at its left and right ends. Soft pale winter sky with one or two round white clouds and soft pale green far hills.
-Panel 2 (top right): exactly the same as panel 1, now festive: red and blue silk lanterns (cheongsachorong) hanging on a string along the top of the wall, a strip of five-colored cloth (obangsaek) draped along the wall, and a few pale pink plum blossom petals on the ground near the edges.
-Panel 3 (bottom left): exactly the same as panel 2.
-Panel 4 (bottom right): exactly the same as panel 2.
-IMPORTANT: the middle of the oval yard must stay completely EMPTY in every panel, because decorations will be placed there later: no objects, no jars, no trees, no gate, no stall, no mats in the yard. Only the wall, the two shrubs at the wall ends and the edge stones.
-No characters, no animals. No hearts, no bows, no snow. No text, no letters, no numbers, no logos, no watermark. No frame lines between panels other than the clean split of the grid.
+A sheet of six separate objects in a grid of 3 columns and 2 rows, each centered in its own cell with clear empty space around it, all drawn at a similar size, none touching or cut off. Each column is one object; the top row is level 2 and the bottom row is level 3:
+Column 1, the rice cake mill. Top (level 2): the same red mill, a little bigger, with a taller hopper heaped with more rice, TWO white rice cake sticks coming out side by side onto a longer wooden tray, and a small brass bell on the crank wheel. Bottom (level 3): the same mill, bigger again, with a small curved grey tiled roof over the hopper, three rice cake sticks coming out onto a tray stacked with more rice cakes, gold trim on the red body and a strip of five-colored cloth (soft red, yellow, green, blue, white) tied to the crank.
+Column 2, the syrup cauldron. Top (level 2): the same black cauldron on a wider clay stove with a brighter fire, more bubbling amber syrup, and a small bamboo tray of flower-shaped honey cookies resting beside the stove. Bottom (level 3): the same cauldron, bigger, with a gold rim and gold handle rings, on a two-tier clay stove with a small chimney, the wooden paddle with a red tassel, and a taller stack of honey cookies and pastel rice crackers on the tray beside it.
+Column 3, the stone hand mill. Top (level 2): the same grey stone mill sitting on a low wooden stand, with a small tied burlap sack beside it and a bigger wooden tray with more pale powder. Bottom (level 3): the same mill, bigger, on a sturdier wooden stand with a wide wooden catch-tray all around it full of pale powder, two sacks beside it, a red-and-gold tassel tied to the wooden handle and a small brown earthenware jar next to it.
+No faces on any object. No characters. No hearts, no bows, no ribbons, no snow. Transparent background (PNG with a real alpha channel), no background color, no white box behind the objects, no shadows. No text, no letters, no numbers, no logos, no watermark, no frame or grid lines.
 ```
 
 
+## 2. 한옥 정원 새 구성 (그림 5장)
 
-### 2-1. 대문·매화나무·연 걸이 (레퍼런스: ref_E_거리소품_모음)
+### 2-1. 새 배경 (GPT) (레퍼런스: ref_plaza_bg)
 ```
-The attached images can be in any order. Use the street decoration sheet only as the style reference.
-Cute cozy kawaii mobile game art in the exact style of the reference image: thick dark brown outlines (#5b3a32), soft pastel colors, flat cel shading with one soft shade per color and small soft highlights, clean simple rounded shapes, no texture, no grain.
-A sheet of decorations for a small Korean traditional hanok garden for the Lunar New Year, in a grid of 3 columns and 2 rows. Each column is one decoration. The top row is its plain version and the bottom row is the exact same decoration from the same front view at the same size and position, only more festive. Each object stands upright on its own, seen from the front, centered in its own cell with clear empty space around it, none touching or cut off. Each one has its own flat base where it meets the ground, and no ground patch under it:
-Column 1, a wide open hanok gate, about 4 to 3 (wider than tall), the biggest object on the sheet: two dark wooden pillars holding a small curved grey tiled roof on top, and a low stone-and-clay wall with a tiled top on the left and right of the pillars. The middle between the pillars is fully OPEN and empty, with no doors, so whatever stands behind it can be seen through. Top: plain and neat. Bottom: the same gate with a row of red and blue silk lanterns (cheongsachorong) hanging under the roof and a strip of five-colored cloth (obangsaek) along the top beam.
-Column 2, a plum blossom tree (maehwa), about 4 to 5 (a little taller than wide): a gently curving dark brown trunk with wide rounded branches. Top: the branches covered in soft white and pale pink plum blossoms. Bottom: the same tree, fuller with blossoms, plus a few small red-and-gold lucky pouches (bokjumeoni) hanging from the branches.
-Column 3, a kite stand, about 3 to 4 (taller than wide): a tall bamboo pole on a small stone stand with a Korean shield kite (bangpae-yeon, a rectangle with a round hole in the middle) tied near the top. Top: one plain white kite with a simple red circle. Bottom: the same pole with that kite plus a second smaller colorful kite and a long tail of five-colored cloth strips fluttering down.
-No characters, no animals. No hearts, no bows, no snow. Transparent background (PNG with a real alpha channel), no background color, no white box behind the objects, no shadows. No text, no letters, no numbers, no logos, no watermark, no frame or grid lines.
-```
-
-### 2-2. 장독대·떡 노점·윷놀이 멍석 (레퍼런스: ref_E_거리소품_모음)
-```
-The attached images can be in any order. Use the street decoration sheet only as the style reference.
-Cute cozy kawaii mobile game art in the exact style of the reference image: thick dark brown outlines (#5b3a32), soft pastel colors, flat cel shading with one soft shade per color and small soft highlights, clean simple rounded shapes, no texture, no grain.
-A sheet of decorations for a small Korean traditional hanok garden for the Lunar New Year, in a grid of 3 columns and 2 rows. Each column is one decoration. The top row is its plain version and the bottom row is the exact same decoration from the same front view at the same size and position, only more festive. Each object stands upright on its own, seen from the front, centered in its own cell with clear empty space around it, none touching or cut off. Each one has its own flat base where it meets the ground, and no ground patch under it:
-Column 1, a jar terrace (jangdokdae), about 1 to 1: a low platform of flat stones with five round brown earthenware jars (onggi) of different sizes, the big ones at the back and the small ones in front, each with a lid. Top: plain jars. Bottom: the same jars with a straw rope (geumjul) with tucked white paper strips tied around the biggest jar, and a small red-and-gold lucky pouch resting on one lid.
-Column 2, a rice cake stall, about 1 to 1: a small wooden market stall with a short curved grey tiled roof, a wooden counter with stacked trays of colorful rice cakes, a steaming steamer basket and a few bowls. Top: plain and neat. Bottom: the same stall with red and blue silk lanterns hanging from the roof corners, a strip of five-colored cloth along the roof edge and more rice cakes piled up.
-Column 3, a yut game mat, about 5 to 4 (wider than tall), low and flat: a round woven straw mat (meongseok) lying on the ground, seen at a gentle angle from the front, with four short round-backed wooden yut sticks scattered on it. Top: plain mat and sticks. Bottom: the same mat with a small low wooden tray holding a few game tokens, and a bright five-colored cloth border along the edge of the mat.
-No characters, no animals. No hearts, no bows, no snow. Transparent background (PNG with a real alpha channel), no background color, no white box behind the objects, no shadows. No text, no letters, no numbers, no logos, no watermark, no frame or grid lines.
+The reference shows two panels of this game's town square: an empty ruined lot and the finished paved square. Use the finished paved square as the guide for camera, horizon height, and the straight strip of pale paving stones across the very bottom.
+Cute cozy kawaii mobile game art in the exact style of the reference image: soft pastel colors, flat cel shading with one soft shade per color and small soft highlights, clean simple rounded shapes, no texture, no grain.
+One single picture, landscape 4:3, filling the whole canvas (not a grid, not several panels): the same spot on a calm Lunar New Year morning at sunrise, as an empty courtyard waiting to be decorated.
+BACK, very soft and quiet: a warm sunrise sky fading from pale peach pink near the hills up to creamy light yellow at the top, one large plain pale-apricot round sun half hidden behind the hills in the middle (a simple soft disc with no rays), two or three small round cream clouds near the left and right sides, and two layers of low rounded hills in dusty pink and pale lavender. Everything in the back is drawn as flat pale shapes with NO dark outlines, so it looks far away and stays behind the objects placed in front.
+MIDDLE: a low plain cream clay wall with a thin soft grey-lavender tiled top running straight across the whole width, low enough that its top is only a little above the middle of the picture. Draw it in pale colors with thin soft outlines, simple, with no stone pattern. Nothing stands in front of it or behind it.
+GROUND: a wide, open, flat courtyard floor of pale warm cream stone, with only a few very faint large rounded paving lines, brighter and lighter than brown earth, reaching from the wall down to the bottom paving strip.
+FRONT CORNERS: at the far left and far right just above the bottom paving strip, one low planter each, made of pale rounded stones, holding a small round green camellia bush with closed buds. They are small, take up no more than one sixth of the picture width each, and have thick dark brown outlines (#5b3a32).
+IMPORTANT: everything between the two planters and in front of the wall is completely EMPTY, because large objects will be placed there later: no house, no gate, no trees, no jars, no lanterns, no poles, no ring of stones, no mats.
+No characters, no animals. No hearts, no ribbon bows, no snow. No text, no letters, no numbers, no logos, no watermark, no frame.
 ```
 
-### 2-2b. (윷놀이 멍석 대신 널뛰기판으로 할 때만) 장독대·떡 노점·널뛰기판 (레퍼런스: ref_E_거리소품_모음)
+### 2-2. 새 배경 꾸민 판 (나노바나나) (레퍼런스: 2-1에서 고른 그림 하나만)
 ```
-The attached images can be in any order. Use the street decoration sheet only as the style reference.
-Cute cozy kawaii mobile game art in the exact style of the reference image: thick dark brown outlines (#5b3a32), soft pastel colors, flat cel shading with one soft shade per color and small soft highlights, clean simple rounded shapes, no texture, no grain.
-A sheet of decorations for a small Korean traditional hanok garden for the Lunar New Year, in a grid of 3 columns and 2 rows. Each column is one decoration. The top row is its plain version and the bottom row is the exact same decoration from the same front view at the same size and position, only more festive. Each object stands upright on its own, seen from the front, centered in its own cell with clear empty space around it, none touching or cut off. Each one has its own flat base where it meets the ground, and no ground patch under it:
-Column 1, a jar terrace (jangdokdae), about 1 to 1: a low platform of flat stones with five round brown earthenware jars (onggi) of different sizes, the big ones at the back and the small ones in front, each with a lid. Top: plain jars. Bottom: the same jars with a straw rope (geumjul) with tucked white paper strips tied around the biggest jar, and a small red-and-gold lucky pouch resting on one lid.
-Column 2, a rice cake stall, about 1 to 1: a small wooden market stall with a short curved grey tiled roof, a wooden counter with stacked trays of colorful rice cakes, a steaming steamer basket and a few bowls. Top: plain and neat. Bottom: the same stall with red and blue silk lanterns hanging from the roof corners, a strip of five-colored cloth along the roof edge and more rice cakes piled up.
-Column 3, a Korean seesaw jumping board (neolttwigi), about 5 to 4 (wider than tall), low: a long flat wooden plank resting across a rolled straw bundle in the middle, lying on the ground and seen at a gentle angle from the front. Top: a plain plank. Bottom: the same plank painted in soft five-colored stripes at both ends, with a short strip of five-colored cloth tied around the straw bundle.
-No characters, no animals. No hearts, no bows, no snow. Transparent background (PNG with a real alpha channel), no background color, no white box behind the objects, no shadows. No text, no letters, no numbers, no logos, no watermark, no frame or grid lines.
+Edit this picture. Change only the things listed here and keep everything else exactly the same: same camera, same colors, same sky, sun, hills, wall, floor, paving strip and same picture size.
+1. Add two long low flower beds at the foot of the wall, one on the left side and one on the right side. The left bed starts at the left edge of the picture and runs along the wall for about 30 percent of the picture width. The right bed is its mirror image, starting at the right edge. Each bed has a low edge of pale rounded stones like the ones on the front planters, and is filled with low round green leaves and small simple flowers in coral red, white and soft yellow. The plants reach only about halfway up the cream part of the wall and never touch the tiles. Each bed is shallow, reaching only a little way onto the floor. Draw them in slightly paler colors and with thinner brown outlines than the front planters, because they are further back.
+2. On the two camellia bushes in the front corners, open the buds into round coral-red camellia flowers with yellow centers, four or five flowers on each bush, and make the leaves one clean even green.
+3. On the stone edge of each front planter, add one small square Korean paper floor lantern with a dark wooden frame, softly glowing warm yellow, drawn with the same thick dark brown outline as the planter. Keep it no taller than the bush.
+4. High in the sky, add two small faraway kites, one on the upper left and one on the upper right, drawn as flat pale shapes without dark outlines, each with a short tail.
+Keep the wide middle of the courtyard, and the wall between the two flower beds, completely empty. No other new objects, no characters, no text, no letters, no watermark.
+```
+
+### 2-2b. 새 배경에 소나무 넣기 (나노바나나) (레퍼런스: 새배경_흙마당 하나만)
+```
+Edit this picture. Add only the pine trees described here and keep everything else exactly the same: same camera, same colors, same sky, clouds, sun, hills, kites, wall, flower beds, sandy yard, front planters, lanterns, paving strip and same picture size.
+Add two Korean pine trees standing BEHIND the wall, one at the far left edge and one at the far right edge of the picture, so that only their upper parts show above the wall tiles. The wall and its tiles stay complete and in front of them.
+Each pine has a short bent reddish-brown trunk and three flat, rounded, cloud-shaped layers of soft green needles, stacked with small gaps between them, like a garden pine. Smooth simple rounded shapes, no single needles.
+Size and position: the left pine covers about the leftmost 22 percent of the picture width, and its top reaches about one quarter of the way down from the top of the picture. The right pine is similar, at the rightmost 22 percent, but slightly lower and with a slightly different shape. They may cover parts of the hills, but not the sun and not the kites.
+Draw them in slightly muted soft green with medium-thin brown outlines, the same line thickness as the flower beds at the wall, because they stand in the back.
+No other new objects, no characters, no text, no letters, no watermark.
+```
+
+### 2-3. 한옥 (GPT) (레퍼런스: ref_props_set)
+```
+Use the street decoration sheet only as the style reference.
+Cute cozy kawaii mobile game art in the exact style of the reference image: soft pastel colors, flat cel shading with one soft shade per color and small soft highlights, clean simple rounded shapes, no texture, no grain. Thick dark brown outlines (#5b3a32) on every object.
+Two pictures of ONE object side by side on a wide landscape canvas, each filling its half with a little empty space around it, not touching each other. The left one is the plain version and the right one is the exact same object, same front view, same size, same outline and same position in its half, only more festive.
+The object is a small chubby Korean hanok house, seen straight from the front, wider than tall (about 4 to 3). It is the main centerpiece of the scene, so give it a big, bold, simple outline.
+- Roof: one big plump grey-blue tiled roof, gently curving up at both ends, about two fifths of the total height, with only a few wide simple tile rows and round tile ends along the front edge. Only one roof.
+- Body: warm honey-brown wooden pillars and cream walls. In the middle third is an open wooden floor porch (daecheong maru) that can be looked into. To the left and right of it is one room each, with a pair of paper doors in a simple square wooden lattice.
+- Base: a low wide pale stone platform with one flat stepping stone in front of the porch. The bottom edge is flat and level.
+Left (plain): the paper doors are plain cream and unlit, and the porch is clean and empty.
+Right (festive): the paper doors glow warm yellow from inside. One coral-red and blue silk lantern (cheongsachorong) hangs from the roof edge at each side of the porch, two lanterns in total. On the porch floor stands a small low wooden table with a steaming white bowl of rice cake soup and a small plate of orange persimmons, and one coral floor cushion lies on each side of the table. A pair of small round woven straw scoops (bokjori) hangs on the wall beside one door.
+No five-colored cloth, no separate side walls, no gate, no trees.
+Transparent background (PNG with a real alpha channel), no background color, no white box behind the objects, no shadows, no ground patch under them. No characters, no animals. No hearts, no ribbon bows, no snow. No text, no letters, no numbers, no logos, no watermark, no frame. No grid lines.
+```
+
+### 2-4. 매화나무·연 걸이 (GPT) (레퍼런스: ref_props_set)
+```
+Use the street decoration sheet only as the style reference.
+Cute cozy kawaii mobile game art in the exact style of the reference image: soft pastel colors, flat cel shading with one soft shade per color and small soft highlights, clean simple rounded shapes, no texture, no grain. Thick dark brown outlines (#5b3a32) on every object.
+A sheet with a grid of 2 columns and 2 rows. Each column is one decoration. The top row is its plain version and the bottom row is the exact same decoration, same front view, same size and same position in its cell, only more festive. Each object stands upright, centered in its own cell with clear empty space around it, none touching or cut off, with a flat level bottom edge.
+Column 1, a plum blossom tree, taller than wide (about 3 to 4): a short sturdy curved brown trunk, and a big full rounded crown made of three or four puffy cloud-like clusters of pale pink blossoms that hide most of the branches, with simple five-petal flowers in white and deeper pink scattered on the clusters. It must look soft and full, not like bare branches with separate flowers. Top: pale pink clusters with a few flowers. Bottom: the same tree with many more flowers, and three small coral-red lucky pouches (bokjumeoni) with golden strings hanging low from the crown, plus a few petals resting at the foot of the trunk.
+Column 2, a kite rack, a little taller than wide (about 5 to 6): a simple wooden A-frame rack with two legs on each side and one bar across the top, so it clearly looks like a rack and not like a signpost. Korean paper kites hang on it. Every kite must be recognizable as a kite: thin bamboo sticks crossing over the paper in an X, a slightly curved paper surface, and paper tails that sway. Top: one rectangular shield kite (bangpae-yeon) with a round hole in the center, white paper with a coral-red upper half. Bottom: the same rack and the same kite in the same place, plus one diamond-shaped ray kite (gaori-yeon) in sky blue and yellow with a long wavy tail in five colors (red, blue, yellow, white, green), and a round wooden kite reel (eolle) with white thread leaning against one leg.
+Transparent background (PNG with a real alpha channel), no background color, no white box behind the objects, no shadows, no ground patch under them. No characters, no animals. No hearts, no ribbon bows, no snow. No text, no letters, no numbers, no logos, no watermark, no frame. No grid lines.
+```
+
+### 2-5. 장독대·떡 노점·윷놀이 멍석 (GPT) (레퍼런스: ref_props_set)
+```
+Use the street decoration sheet only as the style reference.
+Cute cozy kawaii mobile game art in the exact style of the reference image: soft pastel colors, flat cel shading with one soft shade per color and small soft highlights, clean simple rounded shapes, no texture, no grain. Thick dark brown outlines (#5b3a32) on every object.
+A sheet with a grid of 3 columns and 2 rows. Each column is one decoration. The top row is its plain version and the bottom row is the exact same decoration, same front view, same size and same position in its cell, only more festive. Each object is centered in its own cell with clear empty space around it, none touching or cut off, with a flat level bottom edge.
+Column 1, a jar terrace, a little wider than tall: three big plump round Korean earthenware jars (onggi) in warm reddish brown with simple shiny highlights and lids, two behind and one in front, on one low pale stone slab. Only three jars, big and simple. Top: plain jars. Bottom: the same jars, with a twisted golden straw rope tied around the biggest jar with three small white paper strips tucked in it, one round persimmon-orange cloth cover tied over the lid of the front jar, and a sprig of pink plum blossom resting on another lid.
+Column 2, a rice cake stall, about as tall as wide: a small wooden market stall with a rounded scalloped FABRIC awning in coral-red and cream stripes (a cloth awning, not a tiled roof), two wooden posts and a wooden counter. Top: on the counter, one round bamboo steamer with a curl of steam and one plate of white rice cakes. Bottom: the same stall, with the steamer open and full of songpyeon in pink, green and white, a stacked plate of round rice cakes in soft pastel colors, a small tray of golden yakgwa cookies, and a mint-green cloth draped over the front of the counter.
+Column 3, a yut game mat, low and wide (about 2 to 1): an oval woven golden straw mat lying flat on the ground, seen from the front at a gentle angle, with four yut sticks on it. The yut sticks must be clearly readable as yut sticks and not as logs: they are slim and long, each one split in half lengthwise with pointed rounded ends. Two of them lie with the flat pale cream side up, each marked with three small dark X marks in a row. The other two lie with the smooth rounded brown side up. Top: plain mat and the four sticks. Bottom: the same mat and the same four sticks in the same places, with a coral-red and blue cloth edge around the mat and four small round game pieces beside the sticks, two coral-red and two blue.
+Apart from the X marks on the yut sticks, there are no marks or symbols anywhere.
+Transparent background (PNG with a real alpha channel), no background color, no white box behind the objects, no shadows, no ground patch under them. No characters, no animals. No hearts, no ribbon bows, no snow. No text, no letters, no numbers, no logos, no watermark, no frame. No grid lines.
 ```
 
 
 ## 3. 한복 옷 (시트 3장)
 
 
-### 3-1. 솜이 한복 걷기 시트 (레퍼런스: ref_walk_rabbit, ref_C_걷기_모음)
+### 3-1. 솜이 한복 걷기 시트 (레퍼런스: ref_walk_rabbit, ref_walk_set)
 ```
 The attached images can be in any order. One is the white bunny's own walking sheet: copy its face, proportions, size and poses exactly, only add the outfit. The other is a collection of other characters' walking sheets: use it only for the grid layout.
 Cute cozy kawaii mobile game art in the exact style of the reference image: thick dark brown outlines (#5b3a32), soft pastel colors, flat cel shading with one soft shade per color and small soft highlights, clean simple rounded shapes, no texture, no grain.
@@ -119,7 +152,7 @@ Bottom row: standing still with a gentle smile; holding up the lucky pouch in on
 Transparent background (PNG with a real alpha channel), no background color, no white box behind the character. No shadows, no props other than the ones described, no background objects. No text, no letters, no numbers, no logos, no watermark, no frame or border.
 ```
 
-### 3-2. 보리 한복 걷기 시트 (레퍼런스: ref_walk_bear, ref_C_걷기_모음)
+### 3-2. 보리 한복 걷기 시트 (레퍼런스: ref_walk_bear, ref_walk_set)
 ```
 The attached images can be in any order. One is the brown bear's own walking sheet: copy its face, proportions, size and poses exactly, only add the outfit. The other is a collection of other characters' walking sheets: use it only for the grid layout.
 Cute cozy kawaii mobile game art in the exact style of the reference image: thick dark brown outlines (#5b3a32), soft pastel colors, flat cel shading with one soft shade per color and small soft highlights, clean simple rounded shapes, no texture, no grain.
@@ -145,7 +178,7 @@ The outfit is gender-neutral and simple: no bows, no hat, no makeup, no eyelashe
 ## 4. 이야기 그림 (3장)
 
 
-### 4-1. 빵빵의 떡국 (레퍼런스: ref_G_일러스트, ref_이웃_떡국)
+### 4-1. 빵빵의 떡국 (레퍼런스: ref_illustration, ref_neighbors_tteokguk)
 ```
 The attached images can be in any order. One is a wide story illustration of this game: copy its art style, colors, line weight and level of detail. The other shows three neighbors standing side by side: a round pale blue pufferfish with darker blue spots, a cream belly, small blue fins, a little pink round snout and a small white chef hat; an orange tabby cat with darker orange stripes and a cream muzzle; and a sleepy brown sloth with dark eye patches, a small green leaf on its head and a mint-green scarf. Copy each of them exactly, with the same face, body shape and colors.
 Cute cozy kawaii mobile game story illustration, wide 3:2, in the exact style of the reference illustration: thick dark brown outlines (#5b3a32), soft pastel colors, flat cel shading, clean simple rounded shapes, no texture, no grain.
@@ -156,7 +189,7 @@ On the right, at the back, the sleepy sloth sits on the edge of the wooden porch
 Every character is fully inside the picture with its feet or base touching the ground or seat. No other characters, no humans. No hearts, no bows. No text, no letters, no numbers, no logos, no watermark, no frame or border.
 ```
 
-### 4-2. 둥실의 한과 (레퍼런스: ref_G_일러스트, ref_이웃_한과)
+### 4-2. 둥실의 한과 (레퍼런스: ref_illustration, ref_neighbors_hangwa)
 ```
 The attached images can be in any order. One is a wide story illustration of this game: copy its art style, colors, line weight and level of detail. The other shows three neighbors standing side by side: a soft pink jellyfish with a round dome head, a small white pearl on top and short wavy tentacles; a grey and white husky with a mint-green knit scarf and a big fluffy curled tail; and an orange fox with a cream muzzle and a white tail tip. Copy each of them exactly, with the same face, body shape and colors.
 Cute cozy kawaii mobile game story illustration, wide 3:2, in the exact style of the reference illustration: thick dark brown outlines (#5b3a32), soft pastel colors, flat cel shading, clean simple rounded shapes, no texture, no grain.
@@ -167,7 +200,7 @@ On the right, a little behind, the orange fox sits on the porch edge biting a pu
 Every character is fully inside the picture with its feet or base touching the ground or the floor. No other characters, no humans. No hearts, no bows. No text, no letters, no numbers, no logos, no watermark, no frame or border.
 ```
 
-### 4-3. 콩떡의 식혜 (레퍼런스: ref_G_일러스트, ref_이웃_식혜)
+### 4-3. 콩떡의 식혜 (레퍼런스: ref_illustration, ref_neighbors_sikhye)
 ```
 The attached images can be in any order. One is a wide story illustration of this game: copy its art style, colors, line weight and level of detail. The other shows three neighbors standing side by side: a cream puppy with one big brown floppy ear and a brown patch on its head; a green frog with a yellow straw explorer hat and a brown shoulder bag; and a lavender bat with big pink-lined ears, small wings and one tiny fang. Copy each of them exactly, with the same face, body shape and colors.
 Cute cozy kawaii mobile game story illustration, wide 3:2, in the exact style of the reference illustration: thick dark brown outlines (#5b3a32), soft pastel colors, flat cel shading, clean simple rounded shapes, no texture, no grain.
@@ -179,10 +212,23 @@ Every character is fully inside the picture. The puppy and the frog touch the gr
 ```
 
 
+### 4-4. 한옥 정원 완성 장면 (레퍼런스: ref_illustration, ref_garden_scene, ref_neighbors_garden)
+```
+The attached images can be in any order. One is a wide story illustration of this game: copy its art style, line weight and level of detail. One is an empty scene of a Korean hanok garden: this is the place where the picture happens, so use its house, decorations and colors. The last one shows three neighbors standing side by side: a brown bear in a navy vest hanbok with rainbow-striped sleeves, a cream bunny in a green hanbok with rainbow-striped sleeves, and a cream puppy with one big brown floppy ear and no clothes. Copy each of them exactly, with the same face, body shape, clothes and colors.
+Cute cozy kawaii mobile game story illustration, wide 3:2, in the exact style of the reference illustration: thick dark brown outlines (#5b3a32), soft pastel colors, flat cel shading, clean simple rounded shapes, no texture, no grain.
+The finished Lunar New Year garden at early evening, just as the lanterns are lit for the first time: a soft pink and lavender sky with a warm golden glow near the hills, and warm light from the paper doors, the hanging red and blue silk lanterns and the small floor lanterns. Draw it as a lively story scene from a slightly closer, three-quarter view, not as a flat front view. The hanok house with the blue-grey tiled roof and glowing paper doors stands at the back, with the plum blossom tree on the left, the clay jars below it, and the kites on their wooden pole on the right.
+In the front middle, a round straw mat with rainbow edges lies on the sandy ground, and the three friends play yut around it:
+- The puppy stands on the right side of the mat, mouth open in a happy cheer, one arm raised high, having just tossed the sticks. Four short wooden yut sticks fly in the air above the mat, some with the pale flat side showing small X marks and some with the round brown side.
+- The bunny stands on the left side of the mat, eyes closed in a big smile, pointing up with one paw at a glowing lantern hanging above.
+- The bear stands behind the mat in the middle, turned toward the viewer with a warm welcoming smile, both arms open wide.
+Every animal has a small dark nose above its mouth. Every character is fully inside the picture and its feet touch the ground. Nothing covers a face. Exactly three characters, no other animals, no humans. No hearts, no ribbon bows, no snow. No text, no letters, no numbers, no logos, no watermark, no frame or border.
+```
+
+
 ## 5. 아이콘·윷놀이 (시트 3장)
 
 
-### 5-1. 버튼·재화 아이콘 6개 (레퍼런스: ref_버튼아이콘)
+### 5-1. 버튼·재화 아이콘 6개 (레퍼런스: ref_button_icons)
 ```
 The attached images can be in any order. Use the sheet of four game button icons only as the style reference: copy its outlines, colors, bold simple shapes and size per icon.
 Cute cozy kawaii mobile game art in the exact style of the reference image: thick dark brown outlines (#5b3a32), soft pastel colors, flat cel shading with one soft shade per color and small soft highlights, clean simple rounded shapes, no texture, no grain.
@@ -196,7 +242,7 @@ A sheet of six separate game icons for the Korean Lunar New Year season, in a gr
 No faces. No hearts, no bows, no ribbons, no snow. Transparent background (PNG with a real alpha channel), no background color, no white box behind the icons. No text, no letters, no numbers, no logos, no watermark, no frame or grid lines.
 ```
 
-### 5-2. 윷가락 (레퍼런스: ref_버튼아이콘)
+### 5-2. 윷가락 (레퍼런스: ref_button_icons)
 ```
 The attached images can be in any order. Use the sheet of four game button icons only as the style reference: copy its outlines, colors and bold simple shapes.
 Cute cozy kawaii mobile game art in the exact style of the reference image: thick dark brown outlines (#5b3a32), soft pastel colors, flat cel shading with one soft shade per color and small soft highlights, clean simple rounded shapes, no texture, no grain.
@@ -207,7 +253,7 @@ Three separate drawings of the same single Korean yut stick, side by side in one
 No faces. No hearts, no bows, no snow. Transparent background (PNG with a real alpha channel), no background color, no white box behind the sticks, no shadows. No text, no letters, no numbers, no logos, no watermark, no frame or border.
 ```
 
-### 5-3. 윷놀이 멍석 바닥 (레퍼런스: ref_E_거리소품_모음)
+### 5-3. 윷놀이 멍석 바닥 (레퍼런스: ref_props_set)
 ```
 The attached images can be in any order. Use the street decoration sheet only as the style reference.
 Cute cozy kawaii mobile game art in the exact style of the reference image: thick dark brown outlines (#5b3a32), soft pastel colors, flat cel shading with one soft shade per color and small soft highlights, clean simple rounded shapes, no texture, no grain.

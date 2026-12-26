@@ -27,6 +27,11 @@ if os.environ.get('MC_EXT'):
     shop_ch = lambda a: area_ch.get(a, 1)
     walk_ch = {k: shop_ch(a) for k, a in re.findall(r"key: '(\w+)', name: '[^']*', art: [^,]+, ch2: '(\w+)'", art)}
     groups, n = {}, [0]
+    # 이미 배포된 묶음(packlock.json)에 있는 그림은 그때 번호를 그대로 씀. 새 그림은 내용으로 번호를 붙여, 그림이 늘어도 다른 묶음이 바뀌지 않음
+    LOCK = json.load(open('packlock.json')) if os.path.exists('packlock.json') else {}
+    LT = {}
+    for pn, its in LOCK.items():
+        for t, h in its: LT.setdefault((pn.split('-')[0], h), []).append(t)
     # MC_EXT_URL=1: 묶음 파일 대신 그림을 한 장씩 파일로 두고, 주소('~이름')를 바로 씀
     URLMODE = os.environ.get('MC_EXT_URL')
     FDIR = os.path.join(OUT, 'f')
@@ -40,14 +45,25 @@ if os.environ.get('MC_EXT'):
         if g == 'common' or not (isinstance(s, str) and len(s) > 200): return s
         b = base64.b64decode(s.split(',')[-1])
         if URLMODE: return one(b)
-        n[0] += 1; t = '@%d' % n[0]
-        groups.setdefault(g, []).append((t, b))
+        h = hashlib.sha1(b).hexdigest(); old = LT.get((g, h))
+        t = old.pop(0) if old else '@h' + h[:12]
+        gl = groups.setdefault(g, [])
+        if all(x[0] != t for x in gl): gl.append((t, b))
         return t
     def deep(v, g):
         if isinstance(v, list): return [deep(x, g) for x in v]
         if isinstance(v, dict): return {k: deep(x, g) for k, x in v.items()}
         return take(v, g)
-    for a in list(P): P[a] = deep(P[a], 'ch%d' % shop_ch(a))
+    for a in list(P):
+        raw = P[a].get('base'), P[a].get('fg')
+        P[a] = deep(P[a], 'garden' if a == 'garden' else 'ch%d' % shop_ch(a))
+        # 새해 한옥 정원은 꾸미기 전·1단계 배경이 같은 그림이라 한 번만 담음
+        if a == 'garden' and not URLMODE:
+            for t, (l, u) in (('base', (raw[0], lambda x: x)), ('fg', (raw[1], lambda x: x['u']))):
+                if u(l[0]) == u(l[1]):
+                    g = groups['garden']; dead = u(P[a][t][1]); g[:] = [x for x in g if x[0] != dead or dead == u(P[a][t][0])]
+                    if t == 'base': P[a][t][1] = P[a][t][0]
+                    else: P[a][t][1]['u'] = P[a][t][0]['u']
     O['walk'] = {k: deep(v, 'ch%d' % walk_ch.get(k, 1)) for k, v in O['walk'].items()}
     O['st'] = {k: deep(v, 'ch%s' % (re.match(r'c(\d+)_', k).group(1) if re.match(r'c(\d+)_', k) else 1)) for k, v in O['st'].items()}
     # 마을 화면에서만 쓰는 그림(길·풀·물 무늬, 사계절 카드, 잔해, 룰렛·뽑기·앨범 아이콘)도 묶음 파일로
@@ -83,11 +99,17 @@ if os.environ.get('MC_EXT'):
     PART = 600 * 1024
     for g, items in sorted(groups.items()):
         parts, cur, sz = [], [], 0
+        # 그림이 모두 그대로인 배포 묶음은 같은 파일로 다시 만듦
+        have = dict(items); mine = {pn: its for pn, its in LOCK.items() if pn.split('-')[0] == g}; used = set(); keep = []
+        for pn, its in mine.items():
+            if all(t in have for t, _ in its): keep.append((pn, [(t, have[t]) for t, _ in its])); used |= {t for t, _ in its}
+        items = [x for x in items if x[0] not in used]
         for t, b in items:
             if cur and sz + len(b) > PART: parts.append(cur); cur, sz = [], 0
             cur.append((t, b)); sz += len(b)
         if cur: parts.append(cur)
-        for pi, part in enumerate(parts, 1):
+        n0 = max([int(pn.split('-')[1].split('.')[0]) for pn in mine] or [0])
+        for pi, part, pn in [(int(pn.split('-')[1].split('.')[0]), p, pn) for pn, p in keep] + [(n0 + i, p, None) for i, p in enumerate(parts, 1)]:
             idx, off, body = [], 0, b''
             for t, b in part:
                 mime = 'image/png' if b[:4] == b'\x89PNG' else 'image/webp'
@@ -95,6 +117,7 @@ if os.environ.get('MC_EXT'):
             head = json.dumps(idx, separators=(',', ':')).encode()
             data = b'MCB1' + len(head).to_bytes(4, 'little') + head + body
             name = '%s-%d.%s.bin' % (g, pi, hashlib.sha1(data).hexdigest()[:10])
+            assert pn is None or pn == name, (pn, name)
             open(os.path.join(OUT, name), 'wb').write(data)
             EXT['%s-%d' % (g, pi)] = name
             print('ext', name, len(part), 'imgs', len(data) // 1024, 'KB', file=sys.stderr)
