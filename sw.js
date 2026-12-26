@@ -1,6 +1,6 @@
 const CACHE_PREFIX = 'sweet-merge-cafe-';
-const V = CACHE_PREFIX + '2.21.100';
-const FILES = ['./', './index.html', './face.js?v=2.21.100', './game.js?v=2.21.100', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
+const V = CACHE_PREFIX + '2.22.0';
+const FILES = ['./', './index.html', './face.js?v=2.22.0', './game.js?v=2.22.0', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(cache => cache.addAll(
     FILES.map(path => new Request(new URL(path, self.registration.scope), { cache: 'reload' }))
@@ -15,7 +15,7 @@ self.addEventListener('fetch', e => {
   const request = e.request;
   const url = new URL(request.url);
   if (request.method !== 'GET' || !url.href.startsWith(self.registration.scope)) return;
-  if (request.headers.has('range') || url.pathname.includes('/bgm/')) return;
+  if (request.headers.has('range') || url.pathname.includes('/bgm/') || url.pathname.endsWith('.bin')) return;
   e.respondWith(caches.open(V).then(async cache => {
     const cached = await cache.match(request);
     if (cached) return cached;
